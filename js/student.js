@@ -515,7 +515,11 @@
       const sel = state.fixed.get(c.code);
       const on = !!sel;
       let section = '';
-      if (on && c.options.length > 1) {
+      if (on && c.options.length > 1 && !sel.option) {
+        // Just ticked (or dropped on the timetable): the sections as a list, as in step 2; pointing
+        // at one shows it dashed on the timetable.
+        section = `<span class="dd-label">Choose your section</span>${optionsHtml(c, '', list.filter(e => e.course !== c))}`;
+      } else if (on && c.options.length > 1) {
         section = `<select class="pc-sec${sel.option ? '' : ' pending'}" data-code="${esc(c.code)}" aria-label="Your section of ${esc(c.name)}">` +
           `<option value="">Choose your section…</option>` +
           c.options.map(o => {
@@ -527,7 +531,7 @@
       }
       const n = c.options.length;
       // An unticked course can also be dragged onto the timetable to tick it.
-      return `<div class="pc-row${on ? ' on' : ''}"${on ? '' : ` draggable="true" data-code="${esc(c.code)}"`}>
+      return `<div class="pc-row${on ? ' on' : ''}" data-code="${esc(c.code)}"${on ? '' : ' draggable="true"'}>
         <label><input type="checkbox" data-code="${esc(c.code)}"${on ? ' checked' : ''}>
           <span><b>${esc(c.name)}</b><small>${n === 1 ? esc(slotText(c.options[0])) : `${n} sections`}</small></span></label>
         ${section}</div>`;
@@ -1004,6 +1008,12 @@
     const act = e.target.closest('button[data-act]');
     if (act && act.dataset.act === 'confirm') { goToStep(2); return; }
     if (act && act.dataset.act === 'skip') { goToStep(2); return; }
+    const pcSec = e.target.closest('.pc-row .sec');
+    if (pcSec) {
+      const sel = state.fixed.get(pcSec.closest('.pc-row').dataset.code);
+      if (sel) { sel.option = pcSec.dataset.opt; state.preview = null; update(); }
+      return;
+    }
     const card = e.target.closest('.course-card');
     if (!card) return;
     const sec = e.target.closest('.sec');
@@ -1026,7 +1036,7 @@
       toggleFixed(t.dataset.code, t.checked);
       const box = document.querySelector(`.pc-row input[data-code="${CSS.escape(t.dataset.code)}"]`);
       if (box) box.focus({ preventScroll: true });
-      const sel = document.querySelector(`.pc-sec[data-code="${CSS.escape(t.dataset.code)}"]`);
+      const sel = document.querySelector(`.pc-row[data-code="${CSS.escape(t.dataset.code)}"] .sec`);
       if (sel && t.checked) sel.focus({ preventScroll: true });
     } else if (t.classList.contains('pc-sec')) {
       const sel = state.fixed.get(t.dataset.code);
