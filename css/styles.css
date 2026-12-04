@@ -1170,3 +1170,9 @@ a { color: var(--blue-ink); }
 }
 .pc-row[draggable] { cursor: grab; }
 .pc-row.dragging { opacity: .4; }
+/* Undergraduate step 2: course cards with a tick box (no "+ Add"), like the step 1 rows. */
+.cc-tick { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+.cc-tick input { width: 17px; height: 17px; margin: 2px 0 0; accent-color: var(--blue); flex-shrink: 0; cursor: pointer; }
+.cc-tick h3 { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.25; }
+.cc-tick .cc-meta { display: block; }
+.tick-card.is-added { border-color: var(--blue); background: var(--surface); }

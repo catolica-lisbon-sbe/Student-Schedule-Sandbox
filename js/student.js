@@ -578,6 +578,7 @@
 
   // A course not added yet: its name, "+ Add" and one short line (period, sections).
   function cardHtml(course, list) {
+    if (site.twoSteps) return tickCardHtml(course, list);
     // "+ Add" on a course with several sections: pick the section here; the course is added on pick.
     if (state.picking === course.code) {
       return `<article class="course-card picking" data-code="${esc(course.code)}">
@@ -603,6 +604,21 @@
       <div class="cc-meta">${esc([periods, what].filter(Boolean).join(' · '))}</div></article>`;
   }
 
+  // Undergraduate step 2: a tick box instead of "+ Add" (owner's choice, as in step 1). Ticking a
+  // course with several sections shows its sections; it is added when one is picked. Unticking
+  // removes it (or cancels the pick).
+  function tickCardHtml(course, list) {
+    const picking = state.picking === course.code;
+    const added = state.selections.has(course.code);
+    const n = course.options.length;
+    const periods = course.units.map(u => unitNames.get(u) || u).join(' / ');
+    const what = n === 1 ? slotText(course.options[0]) : `${n} sections`;
+    return `<article class="course-card tick-card${added ? ' is-added' : ''}${picking ? ' picking' : ''}"${added || picking ? '' : ' draggable="true"'} data-code="${esc(course.code)}">
+      <label class="cc-tick"><input type="checkbox" class="cc-check" data-code="${esc(course.code)}"${added || picking ? ' checked' : ''}>
+        <span><h3>${esc(course.name)}</h3><span class="cc-meta">${esc([periods, what].filter(Boolean).join(' · '))}</span></span></label>
+      ${picking ? `<div class="cc-body"><span class="dd-label">Choose your section</span>${optionsHtml(course, '', list)}</div>` : ''}</article>`;
+  }
+
   /* ---------- Rendering: Your courses (tiles above the timetable) ---------- */
 
   // One small tile per added course, in the course colour: short name, full name, section
@@ -613,7 +629,7 @@
     if (state.open && !state.selections.has(state.open)) state.open = '';
     $('mine').innerHTML = added.length
       ? `<div class="tiles">${added.map(e => tileHtml(e, list, clashes)).join('')}</div>`
-      : `<p class="mine-empty">None yet. Press “+ Add” on a course in the list.</p>`;
+      : `<p class="mine-empty">${site.twoSteps ? 'None yet. Tick a course in the list.' : 'None yet. Press “+ Add” on a course in the list.'}</p>`;
     // An open dropdown that would run off the right edge opens towards the left instead.
     const pop = document.querySelector('.tile.open .sec-list');
     if (pop && pop.getBoundingClientRect().right > document.documentElement.clientWidth - 8) pop.parentNode.classList.add('to-left');
@@ -760,7 +776,7 @@
       if (!list.length && !ghost) {
         html += state.selections.size
           ? `<div class="tt-empty">Pick a section for your courses<br>to see them here.</div>`
-          : `<div class="tt-empty">Your timetable is empty.<br>Add courses with “+ Add” or drag them here.</div>`;
+          : `<div class="tt-empty">Your timetable is empty.<br>${site.twoSteps ? 'Tick courses in the list or drag them here.' : 'Add courses with “+ Add” or drag them here.'}</div>`;
       } else if (!shownCount && !ghost) {
         html += `<div class="tt-empty">None of your courses have classes in this ${term ? 'trimester' : 'period'}.</div>`;
       }
@@ -1049,6 +1065,14 @@
       // Courses of another program are unticked.
       [...state.fixed.keys()].forEach(code => { if (!data.byCode.get(code).programmes.includes(state.myProgram)) state.fixed.delete(code); });
       update();
+    } else if (t.classList.contains('cc-check')) {
+      const code = t.dataset.code;
+      if (t.checked) addCourse(code);
+      else if (state.picking === code) { state.picking = ''; state.preview = null; update(); }
+      else removeCourse(code);
+      const box = document.querySelector(`.cc-check[data-code="${CSS.escape(code)}"]`);
+      const first = document.querySelector(`.course-card.picking[data-code="${CSS.escape(code)}"] .sec`);
+      if (first) first.focus({ preventScroll: true }); else if (box) box.focus({ preventScroll: true });
     } else if (t.type === 'checkbox' && t.dataset.code) {
       toggleFixed(t.dataset.code, t.checked);
       const box = document.querySelector(`.pc-row input[data-code="${CSS.escape(t.dataset.code)}"]`);

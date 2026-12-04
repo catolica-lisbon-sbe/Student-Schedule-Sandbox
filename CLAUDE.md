@@ -108,7 +108,8 @@ Undergraduate Programs. The root `index.html` and `admin.html` only redirect to 
 - **Two steps (undergraduate only, `twoSteps` in `js/site.js`, Dec 2026):** step 1 = the student picks their
   program and ticks the program courses Student Affairs enrolled them in, with their section (a missing
   section blocks going on); those courses are **locked** (padlock, no ×, not draggable) and shared by
-  **every draft** (`fixed`, `myProgram`, `step` in the saved data). Step 2 = course list with "Electives"
+  **every draft** (`fixed`, `myProgram`, `step` in the saved data). Step 2 = course list (a **tick box** on each card instead of "+ Add", owner's choice; ticking a course with several
+  sections shows them, added on pick; unticking removes) with "Electives"
   first, then "Other courses" (a course can be compulsory in one program and elective in another).
   The steps are called "Mandatory" and "Electives"; "Mandatory · Edit" reopens step 1. Mandatory courses show a padlock;
   in step 1 they also get a × (chips and blocks) to remove them, in step 2 they cannot be removed. In step 1 an unticked course can also be dragged onto the timetable
