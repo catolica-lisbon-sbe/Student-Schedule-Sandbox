@@ -1034,7 +1034,7 @@ a { color: var(--blue-ink); }
 /* Step 1: tick the program courses Student Affairs enrolled you in (locked in every draft);
    step 2: add electives. The step bar sits under the Course List bar. */
 .stepper { display: none; }
-[data-site="undergraduate"] .stepper { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 10px 12px 0; }
+[data-site] .stepper { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 10px 12px 0; }
 .step {
   display: flex; align-items: center; gap: 7px; min-width: 0; padding: 6px 8px; cursor: pointer;
   border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--muted);
@@ -1116,14 +1116,14 @@ a { color: var(--blue-ink); }
 /* ---------- Trimmed page (undergraduate, site.trim, Dec 2026: "only what's needed") ---------- */
 /* Section titles are quiet (design system SectionHeading): a small mono label over a thin blue
    line, instead of solid blue bars; the blue is kept for the day row and the main buttons. */
-[data-site="undergraduate"] .panel > .bar {
+[data-site] .panel > .bar {
   background: none; color: var(--text); text-align: left; margin: 0 14px; padding: 12px 0 7px;
   border-bottom: 1px solid var(--blue); border-radius: 0;
 }
-[data-site="undergraduate"] .sidebar.drop-remove .bar { background: none; color: var(--remove); border-bottom: 2px solid var(--remove); }
-[data-site="undergraduate"] .tt-term h3 { border-bottom-width: 1px; }
+[data-site] .sidebar.drop-remove .bar { background: none; color: var(--remove); border-bottom: 2px solid var(--remove); }
+[data-site] .tt-term h3 { border-bottom-width: 1px; }
 /* Search on its own, with Period and Program behind one "Filter" button. */
-[data-site="undergraduate"] .filters { grid-template-columns: minmax(0, 1fr); }
+[data-site] .filters { grid-template-columns: minmax(0, 1fr); }
 .search-row { display: flex; gap: 6px; }
 .search-row input {
   flex: 1; min-width: 0; padding: 7px 9px; border: 1px solid var(--border); border-radius: var(--radius);
@@ -1138,35 +1138,35 @@ a { color: var(--blue-ink); }
 
 /* ---------- Chips and solid blocks (undergraduate, owner's choice "B + 2", Dec 2026) ---------- */
 /* Your courses: one compact strip of chips (course colour outline, short name + section). */
-[data-site="undergraduate"] .tiles { display: flex; flex-wrap: wrap; gap: 6px; }
-[data-site="undergraduate"] .tile {
+[data-site] .tiles { display: flex; flex-wrap: wrap; gap: 6px; }
+[data-site] .tile {
   display: inline-flex; align-items: center; gap: 6px; padding: 4px 6px 4px 9px; font-size: 13px;
   background: var(--surface); border: 1.5px solid var(--course-color); border-left-width: 1.5px; border-radius: var(--radius);
 }
-[data-site="undergraduate"] .tile > b { font-size: 13px; white-space: nowrap; }
-[data-site="undergraduate"] .tile .one { margin: 0; font-weight: 400; color: var(--text-2); white-space: nowrap; }
-[data-site="undergraduate"] .tile .dd-btn {
+[data-site] .tile > b { font-size: 13px; white-space: nowrap; }
+[data-site] .tile .one { margin: 0; font-weight: 400; color: var(--text-2); white-space: nowrap; }
+[data-site] .tile .dd-btn {
   width: auto; margin: 0; padding: 1px 4px; gap: 5px; border-color: transparent; background: none; color: var(--text-2);
 }
-[data-site="undergraduate"] .tile .dd-btn:hover { border-color: var(--border); }
-[data-site="undergraduate"] .tile .dd-btn.pending { border-color: var(--purple-ink); color: var(--text); }
-[data-site="undergraduate"] .tile-info, [data-site="undergraduate"] .tile-note { display: none; }
-[data-site="undergraduate"] .tile.conflict { box-shadow: none; border-color: var(--red); }
-[data-site="undergraduate"] .tile.conflict > b { color: var(--red-ink); }
-[data-site="undergraduate"] .tile.conflict > b::before { content: "⚠ "; }
-[data-site="undergraduate"] .tile-x, [data-site="undergraduate"] .tile-lock { position: static; order: 9; flex: none; }
-[data-site="undergraduate"] .tile-x { width: 18px; height: 18px; background: none; }
-[data-site="undergraduate"] .tile .sec-list { left: -2px; }
+[data-site] .tile .dd-btn:hover { border-color: var(--border); }
+[data-site] .tile .dd-btn.pending { border-color: var(--purple-ink); color: var(--text); }
+[data-site] .tile-info, [data-site] .tile-note { display: none; }
+[data-site] .tile.conflict { box-shadow: none; border-color: var(--red); }
+[data-site] .tile.conflict > b { color: var(--red-ink); }
+[data-site] .tile.conflict > b::before { content: "⚠ "; }
+[data-site] .tile-x, [data-site] .tile-lock { position: static; order: 9; flex: none; }
+[data-site] .tile-x { width: 18px; height: 18px; background: none; }
+[data-site] .tile .sec-list { left: -2px; }
 /* Grid: blocks filled with the type colour (program blue, electives green), text in its pair. */
-[data-site="undergraduate"] .event:not(.ghost) { background: var(--ev-fg); color: var(--ev-on); border-left: 0; }
-[data-site="undergraduate"] .event:not(.ghost) b { color: inherit; }
-[data-site="undergraduate"] .event .ev-lock { color: inherit; opacity: .85; }
-[data-site="undergraduate"] .event.clash:not(.ghost) { background: var(--red); color: #FFFFFF; box-shadow: none; }
-[data-site="undergraduate"] .event.clash .warn { color: inherit; }
+[data-site] .event:not(.ghost) { background: var(--ev-fg); color: var(--ev-on); border-left: 0; }
+[data-site] .event:not(.ghost) b { color: inherit; }
+[data-site] .event .ev-lock { color: inherit; opacity: .85; }
+[data-site] .event.clash:not(.ghost) { background: var(--red); color: #FFFFFF; box-shadow: none; }
+[data-site] .event.clash .warn { color: inherit; }
 @media screen {
-  :root[data-theme="dark"][data-site="undergraduate"] .tile { background: var(--surface); }
-  :root[data-theme="dark"][data-site="undergraduate"] .event:not(.ghost):not(.clash) { background: var(--ev-fg); }
-  :root[data-theme="dark"][data-site="undergraduate"] .event.clash:not(.ghost) { background: var(--red); }
+  :root[data-theme="dark"][data-site] .tile { background: var(--surface); }
+  :root[data-theme="dark"][data-site] .event:not(.ghost):not(.clash) { background: var(--ev-fg); }
+  :root[data-theme="dark"][data-site] .event.clash:not(.ghost) { background: var(--red); }
 }
 .pc-row[draggable] { cursor: grab; }
 .pc-row.dragging { opacity: .4; }
@@ -1180,7 +1180,7 @@ a { color: var(--blue-ink); }
 /* ---------- Two clear steps (undergraduate, Dec 2026) ---------- */
 /* Step 1 "Mandatory" in Institutional Blue, step 2 "Electives" in Verde Licenciaturas, the colours of
    their blocks on the timetable. Each step is a larger tab: "STEP n" over its name, arrow between. */
-[data-site="undergraduate"] .stepper { grid-template-columns: 1fr auto 1fr; align-items: stretch; gap: 6px; padding: 12px 12px 2px; }
+[data-site] .stepper { grid-template-columns: 1fr auto 1fr; align-items: stretch; gap: 6px; padding: 12px 12px 2px; }
 .step-arrow { align-self: center; color: var(--muted); font-size: 16px; }
 .step { --st: var(--blue); --st-ink: var(--blue-ink); --st-tint: var(--blue-tint); --st-on: var(--on-blue);
   padding: 8px 10px; border-width: 1px; border-bottom-width: 3px; font-family: var(--font-sans); font-size: 15px; font-weight: 700;
@@ -1206,11 +1206,11 @@ a { color: var(--blue-ink); }
 .course-card.tick-card.is-added, .course-card.tick-card.picking { background: var(--surface); border-color: var(--purple); }
 .tick-card .cc-body { margin-top: 6px; }
 /* Full course names on the undergraduate timetable: up to three lines, then "…" (the full name is in the tooltip). */
-[data-site="undergraduate"] .event b { font-size: 11px; line-height: 1.15; overflow-wrap: normal; word-break: normal; hyphens: none;
+[data-site] .event b { font-size: 11px; line-height: 1.15; overflow-wrap: normal; word-break: normal; hyphens: none;
   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 /* Steps as consecutive process arrows (owner, Dec 2026): two chevrons that fit into each other.
    Current step filled in its colour, done step tinted, the other grey. */
-[data-site="undergraduate"] .stepper { grid-template-columns: 1fr 1fr; gap: 0; }
+[data-site] .stepper { grid-template-columns: 1fr 1fr; gap: 0; }
 .step-arrow { display: none; }
 .step { border: 0; border-radius: 0; padding: 9px 24px 9px 12px; background: var(--grey); color: var(--muted); }
 .step[data-step="1"] { clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%); border-radius: var(--radius) 0 0 var(--radius); }
@@ -1231,7 +1231,7 @@ a { color: var(--blue-ink); }
 .step[data-step="1"] { --st: var(--mand); --st-ink: var(--mand-ink); --st-tint: var(--mand-tint); --st-on: var(--mand-on); }
 .step[data-step="2"] { --st: var(--elec); --st-ink: var(--elec-ink); --st-tint: var(--elec-tint); --st-on: var(--elec-on); }
 .step[data-step="2"] { padding-left: 26px; }
-[data-site="undergraduate"] .step1 .list-divider { color: var(--mand-ink); border-bottom-color: var(--mand); }
+[data-site] .step1 .list-divider { color: var(--mand-ink); border-bottom-color: var(--mand); }
 .list-divider.elec { color: var(--elec-ink); border-bottom-color: var(--elec); }
 .pc-row.on { border-color: var(--mand); }
 .pc-row input[type="checkbox"] { accent-color: var(--mand-ink); }
@@ -1244,19 +1244,19 @@ a { color: var(--blue-ink); }
 
 /* Exam chips like the "Your courses" chips (undergraduate, owner, Dec 2026): outlined in the course's
    colour (green mandatory, orange electives) on white, padlock or ×; an exam overlap is red with ⚠. */
-[data-site="undergraduate"] .ex-chip {
+[data-site] .ex-chip {
   display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px 3px 8px; font-size: 13px; font-weight: 600;
   background: var(--surface); color: var(--text); border: 1.5px solid var(--chip-fg); border-radius: var(--radius); overflow: visible;
 }
-[data-site="undergraduate"] .ex-chip .ev-remove { position: static; transform: none; flex: none; width: 18px; height: 18px; line-height: 18px; background: none; }
-[data-site="undergraduate"] .ex-chip .ev-remove:hover { background: var(--remove); color: var(--on-remove); }
-[data-site="undergraduate"] .ex-chip.clash { box-shadow: none; border-color: var(--red); color: var(--red-ink); }
+[data-site] .ex-chip .ev-remove { position: static; transform: none; flex: none; width: 18px; height: 18px; line-height: 18px; background: none; }
+[data-site] .ex-chip .ev-remove:hover { background: var(--remove); color: var(--on-remove); }
+[data-site] .ex-chip.clash { box-shadow: none; border-color: var(--red); color: var(--red-ink); }
 .ex-lock { display: inline-flex; color: var(--text-2); }
-@media screen { :root[data-theme="dark"][data-site="undergraduate"] .ex-chip { background: var(--surface); } }
+@media screen { :root[data-theme="dark"][data-site] .ex-chip { background: var(--surface); } }
 /* Footer disclaimer, quiet like the rest of the trimmed page (undergraduate, owner, Dec 2026): no tinted
    band; "Disclaimer" as a small mono label, the sentence in muted text. */
-[data-site="undergraduate"] .beta-note { background: none; border: 0; padding: 18px 20px 0; font-size: 13px; color: var(--muted); }
-[data-site="undergraduate"] .beta-note strong {
+[data-site] .beta-note { background: none; border: 0; padding: 18px 20px 0; font-size: 13px; color: var(--muted); }
+[data-site] .beta-note strong {
   margin-right: 6px; font-family: var(--font-mono); font-size: 11px; font-weight: 500; text-transform: uppercase;
   letter-spacing: .08em; color: var(--text);
 }
@@ -1273,16 +1273,24 @@ a { color: var(--blue-ink); }
 }
 @keyframes step-in { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: none; } }
 /* Exam season headings like the trimester headings (owner, Dec 2026): blue mono capitals over a thin blue line. */
-[data-site="undergraduate"] .ex-season h4 { color: var(--text); padding: 0 2px 4px; border-bottom: 1px solid var(--blue); margin-bottom: 8px; }
-[data-site="undergraduate"] .ex-season h4 small { color: var(--blue-ink); font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
+[data-site] .ex-season h4 { color: var(--text); padding: 0 2px 4px; border-bottom: 1px solid var(--blue); margin-bottom: 8px; }
+[data-site] .ex-season h4 small { color: var(--blue-ink); font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
 /* "EXAMS" set like the panel titles ("WEEKLY TIMETABLE"): 12px mono capitals, semibold, black, thin blue line. */
-[data-site="undergraduate"] .ex-season h4 { font-size: 12px; font-weight: 600; letter-spacing: .06em; color: var(--text); padding: 0 0 7px; }
-[data-site="undergraduate"] .ex-season h4 small { font-size: 12px; font-weight: 600; letter-spacing: .06em; }
+[data-site] .ex-season h4 { font-size: 12px; font-weight: 600; letter-spacing: .06em; color: var(--text); padding: 0 0 7px; }
+[data-site] .ex-season h4 small { font-size: 12px; font-weight: 600; letter-spacing: .06em; }
 /* More room between the step arrows and the list under them (owner). */
-[data-site="undergraduate"] .stepper { padding-bottom: 14px; }
+[data-site] .stepper { padding-bottom: 14px; }
 /* A finished step stays in its full colour, without a tick (owner). */
 .step.done { background: var(--st); color: var(--st-on); }
 /* A finished Mandatory step shows a padlock: those courses are now locked (owner). */
 .step-lock { display: none; position: relative; z-index: 1; }
 .step.done .step-lock { display: inline-flex; }
 .step-lock .lock-ic { width: 13px; height: 13px; }
+
+/* Master: mandatory courses in Master purple (owner, 5 Dec 2026); undergraduate keeps Verde Licenciaturas. */
+:root[data-site="master"] { --mand: #B78BFC; --mand-ink: #6E45D6; --mand-tint: #F1E9FE; --mand-on: #2A1458; }
+@media screen { :root[data-site="master"][data-theme="dark"] { --mand-ink: #CDB0FF; --mand-tint: #2E2445; } }
+/* Step 1 program list: long program names (Master) never widen the panel. */
+.step1 { min-width: 0; }
+.step1 .field, #my-program { min-width: 0; max-width: 100%; }
+#my-program { width: 100%; text-overflow: ellipsis; }

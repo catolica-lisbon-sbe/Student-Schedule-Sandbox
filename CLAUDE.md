@@ -103,8 +103,13 @@ Undergraduate Programs. The root `index.html` and `admin.html` only redirect to 
   buttons beside the stamp (owner put them back); search plus one "Filter" button for Period and Program; tiles show
   short name and section only (full name on hover, exams only in the exam lists); the banner appears only
   when something is wrong (overlaps, missing sections); no "Press + Add…" hint; no "Times to be confirmed" (removed by the owner); no "No exam date found for …" line; footer "**Disclaimer:** This is a beta planning tool, not an enrollment platform. Timetables are subject to changes. Always confirm on the official platforms." (owner's words), shown quietly (mono "DISCLAIMER" label, muted text, no tinted band); step 1 says
-  "Tick your courses and section, then go to Electives." Master keeps the fuller page until the owner decides.
-- **Two steps (undergraduate only, `twoSteps` in `js/site.js`, Dec 2026):** step 1 = the student picks their
+  "Tick your courses and section, then go to Electives." Master has the same trimmed page since 5 Dec 2026.
+- **Master = same new design (owner, 5 Dec 2026, "apply the same changes to master"):** `master/index.html` is the
+  undergraduate page with `data-site="master"` and the "Master Programs" tag; `js/site.js` gives master the same flags
+  (`twoSteps`, `trim`, `typeColors`, `fullNames`). Mandatory courses are **Master purple `#B78BFC`** there (green on
+  undergraduate); electives light orange on both. The new-design CSS uses `[data-site]` (both sites); only the accent
+  tokens (`--purple*` green on undergraduate, `--mand*` purple on master) differ. Electives on master = `ELEC_MSC_MAN`.
+- **Two steps (both sites since 5 Dec; first built on undergraduate, `twoSteps` in `js/site.js`, Dec 2026):** step 1 = the student picks their
   program (or "All programs": every program's courses) and ticks the program courses Student Affairs enrolled them in, with their section (a missing
   section blocks going on); those courses are **locked** (padlock, no ×, not draggable) and shared by
   **every draft** (`fixed`, `myProgram`, `step` in the saved data). Step 2 = course list (a **tick box** on each card instead of "+ Add", owner's choice; ticking a course with several
@@ -124,7 +129,7 @@ Undergraduate Programs. The root `index.html` and `admin.html` only redirect to 
   are one strip of outlined chips (short name + section, ⚠ and red outline on overlap, lock or ×); grid blocks are
   filled with the type colour (text colour = third value in `TYPE_COLORS`), overlapping blocks solid raspberry.
   Exam chips look like the "Your courses" chips (outlined in the type colour, same padlock/× rule, red outline on a same-day exam; the ⚠ only on the date).
-  Blocks show the **full course name** (`fullNames` in `js/site.js`, up to three lines, 11px); Master keeps short names. Master still has the single list.
+  Blocks show the **full course name** (`fullNames` in `js/site.js`, up to three lines, 11px). Master still has the single list.
 - Some notes below describe the old pages (e.g. "added courses pinned at the top"); the preview and new versions differ:
   "Your courses" tiles above the timetable, and added courses also stay in the course list with a black
   "Added ✓" / "Remove ✕" button; section lists never grow wider than the course card. Subtitle, in bold:

@@ -16,6 +16,12 @@
       hiddenPrograms: [],               // program codes left out of the Program dropdown
       startHint: '<strong>If the Master Affairs team has already enrolled you in a section, pick that section.</strong> ' +
         'You can only choose your own section for electives.',
+      // Same new design as undergraduate (owner, 5 Dec 2026): two steps, trimmed page, colours by type
+      // (mandatory = Master purple, electives = light orange), full names on the timetable.
+      twoSteps: true,
+      trim: true,
+      typeColors: { program: ['#B78BFC', '#F1E9FE', '#2A1458'], elective: ['#F5B26E', '#FEF4E8', '#131313'] },
+      fullNames: true,
     },
     undergraduate: {
       id: 'undergraduate',
@@ -31,9 +37,9 @@
       // Trimmed page (owner's choice, Dec 2026, "only what's needed"): Print and Clear all in the
       // draft menu, filters behind one button, short tiles, a banner only when something is wrong.
       trim: true,
-      // One colour per kind of course (owner's choice, Dec 2026): program courses (locked) blue,
-      // electives green, instead of one colour per course.
-      typeColors: true,
+      // One colour per kind of course (owner's choice, Dec 2026): mandatory = Verde Licenciaturas,
+      // electives = light orange; [fill, tint, text on the fill]. Blue stays for buttons and commands.
+      typeColors: { program: ['#6CC9CC', '#E2F5F5', '#0B3D3E'], elective: ['#F5B26E', '#FEF4E8', '#131313'] },
       // Timetable blocks show the full course name, not the short one (owner, Dec 2026).
       fullNames: true,
     },
