@@ -511,16 +511,35 @@
   // The two steps above the course list; the done step can be reopened to change it.
   function renderSteps() {
     const one = state.step === 1;
-    $('stepper').innerHTML =
-      `<button type="button" class="step${one ? ' on' : ' done'}" data-step="1"${one ? ' aria-current="step"' : ' title="Edit your mandatory courses"'}>` +
-        `${one ? '' : '<span class="num">✓</span>'}<span class="st">Mandatory</span></button>` +
-      `<span class="step-arrow" aria-hidden="true">→</span>` +
-      `<button type="button" class="step${one ? '' : ' on'}" data-step="2"${one ? '' : ' aria-current="step"'}>` +
-        `<span class="st">Electives</span></button>`;
-    $('stepper').dataset.step = state.step;
+    const box = $('stepper');
+    // Built once and then updated, so the progress fill can glide (CSS transition).
+    if (!box.firstChild) {
+      box.innerHTML =
+        `<button type="button" class="step" data-step="1"><span class="num">✓</span><span class="st">Mandatory</span></button>` +
+        `<button type="button" class="step" data-step="2"><span class="st">Electives</span></button>`;
+    }
+    const [b1, b2] = box.querySelectorAll('.step');
+    // Progress (owner's choice "B"): Mandatory fills as ticked courses get their section; when all
+    // ticked courses have one (and none is waiting), Electives lights up as the next step.
+    const ticked = [...state.fixed.values()];
+    const withSection = ticked.filter(sel => sel.option).length;
+    const waiting = ticked.length - withSection + (state.pickFixed ? 1 : 0);
+    const total = withSection + waiting;
+    const ready = withSection > 0 && waiting === 0;
+    b1.className = `step${one ? ' on' : ' done'}`;
+    b1.style.setProperty('--fill', one ? (ready ? 1 : total ? withSection / total * 0.85 : 0) : 1);
+    b1.toggleAttribute('aria-current', one);
+    if (one) b1.setAttribute('aria-current', 'step');
+    b1.title = one ? '' : 'Edit your mandatory courses';
+    b2.className = `step${one ? '' : ' on'}${one && ready ? ' ready' : ''}`;
+    b2.toggleAttribute('aria-current', !one);
+    if (!one) b2.setAttribute('aria-current', 'step');
+    b2.title = one && ready ? 'Next: add your electives' : '';
+    box.dataset.step = state.step;
     $('sidebar-bar').textContent = barText();
     $('sidebar').classList.toggle('step-1', one);
   }
+
 
   function barText() {
     if (!site.twoSteps) return 'Course List';
