@@ -1082,7 +1082,7 @@ a { color: var(--blue-ink); }
    (program, Beta in the program colour); the description under a thin line; the program line
    (Master purple, Undergraduate green) under the header tells the two sites apart. */
 .app-header .inner { display: block; max-width: 1440px; padding: 16px 20px 24px; }
-.th-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 20px; }
+.th-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding-bottom: 20px; }
 .app-header .logo { width: 200px; min-width: 0; }
 .app-header .theme-toggle { position: static; align-self: center; }
 .th-title-row { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 8px 12px; }   /* no line under the title: the program line is enough (owner) */
