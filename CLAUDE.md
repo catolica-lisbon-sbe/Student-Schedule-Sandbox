@@ -105,7 +105,7 @@ Undergraduate Programs. The root `index.html` and `admin.html` only redirect to 
   when something is wrong (overlaps, missing sections); no "Press + Add…" hint; no "Times to be confirmed" (removed by the owner); no "No exam date found for …" line; footer "**Disclaimer:** This is a beta planning tool, not an enrollment platform. Timetables are subject to changes. Always confirm on the official platforms." (owner's words), shown quietly (mono "DISCLAIMER" label, muted text, no tinted band); step 1 says
   "Tick your courses and section, then go to Electives." Master keeps the fuller page until the owner decides.
 - **Two steps (undergraduate only, `twoSteps` in `js/site.js`, Dec 2026):** step 1 = the student picks their
-  program and ticks the program courses Student Affairs enrolled them in, with their section (a missing
+  program (or "All programs": every program's courses) and ticks the program courses Student Affairs enrolled them in, with their section (a missing
   section blocks going on); those courses are **locked** (padlock, no ×, not draggable) and shared by
   **every draft** (`fixed`, `myProgram`, `step` in the saved data). Step 2 = course list (a **tick box** on each card instead of "+ Add", owner's choice; ticking a course with several
   sections shows them, added on pick; unticking removes) with "Electives"

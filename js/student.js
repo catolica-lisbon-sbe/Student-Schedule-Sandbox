@@ -137,9 +137,14 @@
   // Programs a student can belong to in step 1 (electives are not a program).
   const isElective = c => c.programmes.some(p => /^ELEC/i.test(p));
   const ownPrograms = data.programmes.filter(p => !/^ELEC/i.test(p.code));
+  // Step 1 "All programs" (owner): the courses of every program, for students who don't find theirs.
+  const ALL_PROGRAMS = '*';
+  const inMyProgram = c => state.myProgram === ALL_PROGRAMS
+    ? c.programmes.some(code => ownPrograms.some(p => p.code === code))
+    : c.programmes.includes(state.myProgram);
   if (site.twoSteps) {
     state.fixed = restoreSelections(saved.fixed);
-    if (ownPrograms.some(p => p.code === saved.myProgram)) state.myProgram = saved.myProgram;
+    if (saved.myProgram === ALL_PROGRAMS || ownPrograms.some(p => p.code === saved.myProgram)) state.myProgram = saved.myProgram;
     state.step = saved.step === 2 ? 2 : 1;
   }
 
@@ -541,7 +546,7 @@
   // once ticked, the section Student Affairs gave them.
   function renderStep1(list) {
     const progs = `<label class="field">Your program
-        <select id="my-program"><option value="">Choose your program…</option>${ownPrograms.map(p =>
+        <select id="my-program"><option value="">Choose your program…</option><option value="${ALL_PROGRAMS}"${state.myProgram === ALL_PROGRAMS ? ' selected' : ''}>All programs</option>${ownPrograms.map(p =>
           `<option value="${esc(p.code)}"${p.code === state.myProgram ? ' selected' : ''}>${esc(p.label)}</option>`).join('')}</select>
       </label>`;
     if (!state.myProgram) {
@@ -549,7 +554,7 @@
         `<button type="button" class="pc-skip" data-act="skip">I have no program courses: go to electives</button></div>`;
       return;
     }
-    const courses = data.courses.filter(c => c.programmes.includes(state.myProgram));
+    const courses = data.courses.filter(inMyProgram);
     const order = u => { const i = data.units.findIndex(x => x.code === u); return i < 0 ? 99 : i; };
     const groups = new Map();
     courses.slice().sort((a, b) => order(a.units[0]) - order(b.units[0]) || a.name.localeCompare(b.name)).forEach(c => {
@@ -1094,7 +1099,7 @@
     if (t.id === 'my-program') {
       state.myProgram = t.value;
       // Courses of another program are unticked.
-      [...state.fixed.keys()].forEach(code => { if (!data.byCode.get(code).programmes.includes(state.myProgram)) state.fixed.delete(code); });
+      [...state.fixed.keys()].forEach(code => { if (!inMyProgram(data.byCode.get(code))) state.fixed.delete(code); });
       update();
     } else if (t.classList.contains('cc-check')) {
       const code = t.dataset.code;
