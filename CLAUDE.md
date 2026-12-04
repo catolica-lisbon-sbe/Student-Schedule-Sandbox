@@ -39,7 +39,7 @@ Say "overlap" (never "clash") in anything users see; internal names (`clash`, `f
 - Must stay mobile friendly (timetable shows one day at a time with day tabs below 860px).
 - **Light / dark theme** (`js/theme.js`, loaded in `<head>` of both pages): a "Dark"/"Light" tab on the
   purple header line, left of "Beta version" (icon only below 520px). Default = the device setting; the
-  student's choice is saved in localStorage `scheduleSandbox.theme`. Dark colours are token overrides
+  student's choice is saved in localStorage `scheduleSandbox.theme` (preview) or the Studio tools' shared `studio-theme` (new versions). Dark colours are token overrides
   under `:root[data-theme="dark"]` inside `@media screen` at the end of `styles.css`, so **print is always
   light**. Brand blue and Master purple stay; course tints become `color-mix` of the course colour with
   the dark surface. Use tokens, not hard-coded colours: `--text` for text (`--ink` stays black for text on
