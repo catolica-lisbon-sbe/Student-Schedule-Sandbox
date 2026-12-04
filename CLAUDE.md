@@ -98,7 +98,7 @@ Undergraduate Programs. The root `index.html` and `admin.html` only redirect to 
   line, owner: too much with the program line); the **4px program line** under the header (green on Undergraduate, purple on Master) stays to tell the
   sites apart. No breadcrumb or version. The old "Beta version" tab on the line is gone.
 - **Trimmed page (undergraduate only, `trim` in `js/site.js`, Dec 2026, owner: "only what's needed, like
-  Japanese design"):** quiet section titles (mono label over a thin blue line, no blue bars); "Timetable"
+  Japanese design"):** quiet section titles (mono label over a thin blue line, no blue bars); "Weekly timetable"
   as the timetable title; header text as on Master (below); Print / PDF and Clear all stay as
   buttons beside the stamp (owner put them back); search plus one "Filter" button for Period and Program; tiles show
   short name and section only (full name on hover, exams only in the exam lists); the banner appears only
