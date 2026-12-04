@@ -1225,7 +1225,7 @@ a { color: var(--blue-ink); }
 /* ---------- Mandatory green, electives purple (undergraduate, owner, Dec 2026) ---------- */
 /* Blue stays for buttons and commands; mandatory courses are Verde Licenciaturas, electives brand orange
    (Inovação #ED9438; purple is the Master colour), everywhere: steps, list, chips, timetable blocks (TYPE_COLORS) and exam chips. */
-:root { --mand: #05217F; --mand-ink: #05217F; --mand-tint: #E2E6F2; --mand-on: #FFFFFF;
+:root { --mand: #22409E; --mand-ink: #22409E; --mand-tint: #E2E6F2; --mand-on: #FFFFFF;
   --elec: #6CC9CC; --elec-ink: #1F7F82; --elec-tint: #E2F5F5; --elec-on: #0B3D3E; }
 @media screen { :root[data-theme="dark"] { --mand-ink: #A9B8F0; --mand-tint: #1C2440; --elec-ink: #8FDCDE; --elec-tint: #183A3B; } }
 .step[data-step="1"] { --st: var(--mand); --st-ink: var(--mand-ink); --st-tint: var(--mand-tint); --st-on: var(--mand-on); }
