@@ -734,7 +734,8 @@
     const current = list.find(e => e.course === course);
     if (current && current.option === option) return null;
     const sel = state.fixed.get(course.code) || state.selections.get(course.code);
-    const color = colorFor(sel, state.fixed.has(course.code));
+    // Dashed in the colour the course will take: mandatory while it is picked in step 1.
+    const color = colorFor(sel, state.fixed.has(course.code) || state.pickFixed === course.code);
     return { course, option, color, fits: optionFits(course, option, list) };
   }
 
