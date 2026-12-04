@@ -899,9 +899,15 @@
   // (it removes the course) and, like a block, it can be dragged back to the course list.
   function examChip(it, clash) {
     const locked = state.fixed.has(it.course.code);
-    return `<span class="ex-chip${clash ? ' clash' : ''}${locked ? ' locked' : ''}"${locked ? '' : ' draggable="true"'} data-code="${esc(it.course.code)}" style="--chip-fg:${it.color[0]};--chip-bg:${it.color[1]}"
-      title="${esc(it.course.name)} – ${esc(seasonName(it.exam))} exam">${esc(it.course.name)}${locked ? (site.typeColors ? `<span class="ex-lock" aria-label="Mandatory course">${LOCK}</span>` : '') : `<button class="ev-remove" data-code="${esc(it.course.code)}" title="Remove ${esc(it.course.name)} from my timetable" aria-label="Remove ${esc(it.course.name)}">×</button>`}</span>`;
+    // Same rule as the "Your courses" chips: a padlock on mandatory courses, which also get the ×
+    // (and can be dragged off) in step 1 only; electives always have the ×.
+    const removable = !locked || (site.twoSteps && state.step === 1);
+    const x = `<button class="ev-remove" data-code="${esc(it.course.code)}" title="Remove ${esc(it.course.name)} from my timetable" aria-label="Remove ${esc(it.course.name)}">×</button>`;
+    const lock = locked && site.typeColors ? `<span class="ex-lock" aria-label="Mandatory course">${LOCK}</span>` : '';
+    return `<span class="ex-chip${clash ? ' clash' : ''}${locked ? ' locked' : ''}"${removable ? ' draggable="true"' : ''} data-code="${esc(it.course.code)}" style="--chip-fg:${it.color[0]};--chip-bg:${it.color[1]}"
+      title="${esc(it.course.name)} – ${esc(seasonName(it.exam))} exam">${esc(it.course.name)}${lock}${removable ? x : ''}</span>`;
   }
+
 
   function dayLabel(d) {
     return `${E.weekdayShort(d)} ${S.shortDate(d)}`;

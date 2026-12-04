@@ -123,7 +123,7 @@ Undergraduate Programs. The root `index.html` and `admin.html` only redirect to 
   **Chips and solid blocks** (owner's choice "B + 2", Dec 2026, CSS at the end of `styles.css`): "Your courses"
   are one strip of outlined chips (short name + section, ⚠ and red outline on overlap, lock or ×); grid blocks are
   filled with the type colour (text colour = third value in `TYPE_COLORS`), overlapping blocks solid raspberry.
-  Exam chips look like the "Your courses" chips (outlined in the type colour, padlock or ×, red with ⚠ on a same-day exam).
+  Exam chips look like the "Your courses" chips (outlined in the type colour, same padlock/× rule, red with ⚠ on a same-day exam).
   Blocks show the **full course name** (`fullNames` in `js/site.js`, up to three lines, 11px); Master keeps short names. Master still has the single list.
 - Some notes below describe the old pages (e.g. "added courses pinned at the top"); the preview and new versions differ:
   "Your courses" tiles above the timetable, and added courses also stay in the course list with a black
