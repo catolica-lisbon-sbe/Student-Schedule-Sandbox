@@ -1176,3 +1176,32 @@ a { color: var(--blue-ink); }
 .cc-tick h3 { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.25; }
 .cc-tick .cc-meta { display: block; }
 .tick-card.is-added { border-color: var(--blue); background: var(--surface); }
+
+/* ---------- Two clear steps (undergraduate, Dec 2026) ---------- */
+/* Step 1 "Mandatory" in Institutional Blue, step 2 "Electives" in Verde Licenciaturas, the colours of
+   their blocks on the timetable. Each step is a larger tab: "STEP n" over its name, arrow between. */
+[data-site="undergraduate"] .stepper { grid-template-columns: 1fr auto 1fr; align-items: stretch; gap: 6px; padding: 12px 12px 2px; }
+.step-arrow { align-self: center; color: var(--muted); font-size: 16px; }
+.step { --st: var(--blue); --st-ink: var(--blue-ink); --st-tint: var(--blue-tint); --st-on: var(--on-blue);
+  padding: 8px 10px; border-width: 1px; border-bottom-width: 3px; font-family: var(--font-sans); font-size: 15px; font-weight: 700;
+  text-transform: none; letter-spacing: 0; color: var(--muted); }
+.step[data-step="2"] { --st: var(--purple); --st-ink: var(--purple-ink); --st-tint: var(--purple-tint); --st-on: #0B3D3E; }
+.step .st { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+.step .st small { font-family: var(--font-mono); font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; }
+.step .num { width: 22px; height: 22px; font-size: 12px; font-family: var(--font-mono); }
+.step.on { border-color: var(--st); background: var(--st-tint); color: var(--st-ink); }
+.step.on .num { background: var(--st); border-color: var(--st); color: var(--st-on); }
+.step.done { color: var(--st-ink); border-bottom-color: var(--st); }
+.step.done .num { background: var(--st); border-color: var(--st); color: var(--st-on); }
+.step:hover { border-color: var(--st); }
+@media screen { :root[data-theme="dark"] .step.on { background: color-mix(in srgb, var(--st) 18%, var(--surface)); } }
+/* Step 1 list in blue, step 2 list in green. */
+.list-divider.elec { color: var(--purple-ink); border-bottom-color: var(--purple); }
+/* Elective cards: the same template as the mandatory rows of step 1, ticked ones outlined in green. */
+.course-card.tick-card { border: 1px solid var(--card-line); border-radius: var(--radius-card); background: var(--grey);
+  padding: 8px 10px; box-shadow: none; }
+.tick-card .cc-tick h3 { font-size: 14px; font-weight: 600; line-height: 1.25; }
+.tick-card .cc-meta { font-size: 12px; color: var(--muted); margin-top: 0; }
+.tick-card .cc-tick input { accent-color: var(--purple-ink); }
+.course-card.tick-card.is-added, .course-card.tick-card.picking { background: var(--surface); border-color: var(--purple); }
+.tick-card .cc-body { margin-top: 6px; }

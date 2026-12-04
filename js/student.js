@@ -487,8 +487,8 @@
     const electives = shown.filter(isElective);
     const others = shown.filter(c => !isElective(c));
     $('course-list').innerHTML = (shown.length ? '' : none) +
-      (electives.length ? `<div class="list-divider">Electives · ${electives.length}</div>` + electives.map(c => cardHtml(c, list)).join('') : '') +
-      (others.length ? `<div class="list-divider">Other courses · ${others.length}</div>` + others.map(c => cardHtml(c, list)).join('') : '');
+      (electives.length ? `<div class="list-divider elec">Electives · ${electives.length}</div>` + electives.map(c => cardHtml(c, list)).join('') : '') +
+      (others.length ? `<div class="list-divider elec">Other courses · ${others.length}</div>` + others.map(c => cardHtml(c, list)).join('') : '');
   }
 
   // The two steps above the course list; the done step can be reopened to change it.
@@ -496,9 +496,10 @@
     const one = state.step === 1;
     $('stepper').innerHTML =
       `<button type="button" class="step${one ? ' on' : ' done'}" data-step="1"${one ? ' aria-current="step"' : ''}>` +
-        `<span class="num">${one ? '1' : '✓'}</span>Mandatory${one ? '' : ' <small>· Edit</small>'}</button>` +
+        `<span class="num">${one ? '1' : '✓'}</span><span class="st"><small>Step 1${one ? '' : ' · Edit'}</small>Mandatory</span></button>` +
+      `<span class="step-arrow" aria-hidden="true">→</span>` +
       `<button type="button" class="step${one ? '' : ' on'}" data-step="2"${one ? '' : ' aria-current="step"'}>` +
-        `<span class="num">2</span>Electives</button>`;
+        `<span class="num">2</span><span class="st"><small>Step 2</small>Electives</span></button>`;
     $('sidebar-bar').textContent = barText();
     $('sidebar').classList.toggle('step-1', one);
   }
