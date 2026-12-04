@@ -67,27 +67,24 @@ Undergraduate Programs. The root `index.html` and `admin.html` only redirect to 
 - Undergraduate groups look like `Y1_LIC_GEST_SECTION_2`, `Y2_IUP_BA_SECTION_REOFFER_1`, `Y1_PPE`;
   `programmeOf` drops the year and section → `LIC_GEST`, `IUP_BA`, `PPE` (names in `PROGRAM_NAMES`, shown on the admin page).
 
-## Preview = the version being worked on (since Nov 2026)
-- `preview/master/` and `preview/undergraduate/` hold the **new student page design** (hidden, `noindex`, not
-  linked), live at `…/Student-Schedule-Sandbox/preview/undergraduate/` and `…/preview/master/`.
-  **All student-page changes go here** (owner's choice); the regular `master/` and `undergraduate/` pages
-  are what students use today and are only changed when the owner asks.
-- The preview has its **own copies** of the code: `preview/js/` (student, site, parser, exams, theme) and
-  `preview/css/styles.css`, shared by both preview sites. Data, fonts and logos come from the root
-  (`../../<site>/data/…`, `../../assets/…`). A data-rule fix in `js/parser.js` / `js/exams.js` must also go
-  into the `preview/js/` copy (they already differ slightly). Admin pages have no preview: they stay at the root.
-- Cache busting: bump `?v=` in both `preview/*/index.html` when preview CSS/JS changes.
-- **Going live** (owner's plan): when the preview is ready for students, it replaces the regular pages and
-  "preview" is dropped from the address (`…/undergraduate/`, `…/master/`). Then the preview code becomes
-  the root `js/`/`css/` (check the admin pages still work with it) and `preview/` is removed.
-- Some notes below describe the regular pages (e.g. "added courses pinned at the top"); the preview differs:
+## Three versions (since 4 Dec 2026)
+- `preview/master/` and `preview/undergraduate/` = the **November 2026 design that teams are testing**. Leave it
+  as it is (owner's choice, 4 Dec 2026): it keeps its own code in `preview/js/` and `preview/css/styles.css`, data,
+  fonts and logos from the root (`../../<site>/data/…`, `../../assets/…`). A data-rule fix in `js/parser.js` /
+  `js/exams.js` must also go into the `preview/js/` copy. Bump `?v=` in both `preview/*/index.html` when it changes.
+- `master/` and `undergraduate/` (the student addresses) = the **new versions the owner works on now**: they
+  started as a copy of the preview (its `student.js` and `styles.css` became the root `js/`/`css/`), and the
+  Automation Studio design system (`01_PROJECTS\Design System\automation-studio-ds`) is applied here.
+  Students see these addresses, so every push is visible to them. Admin pages use the same root code
+  (checked 4 Dec: upload, Bullet load, "Preview in the student view").
+- Some notes below describe the old pages (e.g. "added courses pinned at the top"); the preview and new versions differ:
   "Your courses" tiles above the timetable, and added courses also stay in the course list with a black
   "Added ✓" / "Remove ✕" button; section lists never grow wider than the course card. Subtitle, in bold:
   "This does not replace your enrollment on Fenix." (owner's words) under the original subtitle "Plan your classes and exams, try different schedule options, and avoid overlaps before enrollment."
   (only the bold line on phones; both lines when printed). Footer note (owner's text, lines balanced with
   `text-wrap: balance`): "**Disclaimer:** Schedule Sandbox is a beta planning tool, created for your convenience. … The timetables shown are not
   binding and may change later."
-- **Printing (preview)**: one A4 landscape page per part: page 1 = compact header + both trimester grids
+- **Printing**: one A4 landscape page per part: page 1 = compact header + both trimester grids
   (blocks 56px, names 13px); page 2 = exam lists, overlap/exam warnings (moved after the grids), course list,
   disclaimer. The course list has a "Your courses" heading. The phone rules also apply when printing, so the print CSS forces the timetable to show
   (it was hidden in Chrome, which printed only the header). Checked with Chrome "print to PDF".
