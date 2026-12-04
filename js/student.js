@@ -95,6 +95,9 @@
     // A course with several sections whose card shows "Choose your section" before it is
     // added: it moves to Your courses only once a section is picked. Not saved.
     picking: '',
+    // Step 1: a mandatory course with several sections waiting for its section (not saved): it
+    // is added only once a section is chosen.
+    pickFixed: '',
     // The added course whose section dropdown is open in Your courses. Not saved.
     open: '',
     // The section being tried on the timetable while pointing at it: { code, option }. Not saved.
@@ -332,17 +335,31 @@
   function toggleFixed(code, on) {
     const course = data.byCode.get(code);
     if (!course || !course.options.length) return;
-    if (on) {
-      state.drafts.forEach(d => d.selections.delete(code));
-      if (!state.fixed.has(code)) state.fixed.set(code, { option: firstOption(course), color: freeColor() });
+    if (on && !state.fixed.has(code) && course.options.length > 1) {
+      state.pickFixed = code;          // added when the section is picked (addFixed)
+    } else if (on) {
+      addFixed(code, firstOption(course));
+      return;
     } else {
+      if (state.pickFixed === code) state.pickFixed = '';
       state.fixed.delete(code);
     }
     state.preview = null;
     update();
   }
 
+  function addFixed(code, option) {
+    state.drafts.forEach(d => d.selections.delete(code));
+    const sel = state.fixed.get(code);
+    if (sel) sel.option = option;
+    else state.fixed.set(code, { option, color: freeColor() });
+    if (state.pickFixed === code) state.pickFixed = '';
+    state.preview = null;
+    update();
+  }
+
   function goToStep(step) {
+    state.pickFixed = '';
     if (step === 2) {
       const missing = [...state.fixed].filter(([, sel]) => !sel.option).map(([code]) => data.byCode.get(code).name);
       const err = $('pc-error');
@@ -513,9 +530,10 @@
     });
     const row = c => {
       const sel = state.fixed.get(c.code);
-      const on = !!sel;
+      const picking = state.pickFixed === c.code;
+      const on = !!sel || picking;
       let section = '';
-      if (on && c.options.length > 1 && !sel.option) {
+      if (picking || (sel && c.options.length > 1 && !sel.option)) {
         // Just ticked (or dropped on the timetable): the sections as a list, as in step 2; pointing
         // at one shows it dashed on the timetable.
         section = `<span class="dd-label">Choose your section</span>${optionsHtml(c, '', list.filter(e => e.course !== c))}`;
@@ -1010,8 +1028,7 @@
     if (act && act.dataset.act === 'skip') { goToStep(2); return; }
     const pcSec = e.target.closest('.pc-row .sec');
     if (pcSec) {
-      const sel = state.fixed.get(pcSec.closest('.pc-row').dataset.code);
-      if (sel) { sel.option = pcSec.dataset.opt; state.preview = null; update(); }
+      addFixed(pcSec.closest('.pc-row').dataset.code, pcSec.dataset.opt);
       return;
     }
     const card = e.target.closest('.course-card');
@@ -1219,6 +1236,7 @@
       fixed: withFixed ? new Map(state.fixed) : null, step: state.step };
     draft.selections.clear();
     if (withFixed) { state.fixed.clear(); state.step = 1; }
+    state.pickFixed = '';
     state.picking = state.open = '';
     state.preview = null;
     update();
