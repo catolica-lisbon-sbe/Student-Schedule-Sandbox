@@ -1208,3 +1208,16 @@ a { color: var(--blue-ink); }
 /* Full course names on the undergraduate timetable: up to three lines, then "…" (the full name is in the tooltip). */
 [data-site="undergraduate"] .event b { font-size: 11px; line-height: 1.15; overflow-wrap: break-word;
   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+/* Steps as consecutive process arrows (owner, Dec 2026): two chevrons that fit into each other.
+   Current step filled in its colour, done step tinted, the other grey. */
+[data-site="undergraduate"] .stepper { grid-template-columns: 1fr 1fr; gap: 0; }
+.step-arrow { display: none; }
+.step { border: 0; border-radius: 0; padding: 9px 24px 9px 12px; background: var(--grey); color: var(--muted); }
+.step[data-step="1"] { clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%); border-radius: var(--radius) 0 0 var(--radius); }
+.step[data-step="2"] { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 14px 50%); margin-left: -11px; padding-left: 26px; border-radius: 0 var(--radius) var(--radius) 0; }
+.step.on { background: var(--st); color: var(--st-on); }
+.step.on .num { background: var(--st-on); border-color: var(--st-on); color: var(--st); }
+.step.done { background: var(--st-tint); color: var(--st-ink); }
+.step:not(.on):hover { background: var(--st-tint); color: var(--st-ink); }
+.step:focus-visible { outline: 0; box-shadow: inset 0 0 0 2px var(--ring); }
+@media screen { :root[data-theme="dark"] .step.on { background: var(--st); } }
