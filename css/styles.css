@@ -1221,3 +1221,19 @@ a { color: var(--blue-ink); }
 .step:not(.on):hover { background: var(--st-tint); color: var(--st-ink); }
 .step:focus-visible { outline: 0; box-shadow: inset 0 0 0 2px var(--ring); }
 @media screen { :root[data-theme="dark"] .step.on { background: var(--st); } }
+
+/* ---------- Mandatory green, electives purple (undergraduate, owner, Dec 2026) ---------- */
+/* Blue stays for buttons and commands; mandatory courses are Verde Licenciaturas, electives Master
+   purple, everywhere: steps, list, chips, timetable blocks (TYPE_COLORS) and exam chips. */
+:root { --mand: #6CC9CC; --mand-ink: #1F7F82; --mand-tint: #E2F5F5; --mand-on: #0B3D3E;
+  --elec: #B78BFC; --elec-ink: #6E45D6; --elec-tint: #F1E9FE; --elec-on: #2A1458; }
+@media screen { :root[data-theme="dark"] { --mand-ink: #8FDCDE; --mand-tint: #183A3B; --elec-ink: #CDB0FF; --elec-tint: #2E2445; } }
+.step[data-step="1"] { --st: var(--mand); --st-ink: var(--mand-ink); --st-tint: var(--mand-tint); --st-on: var(--mand-on); }
+.step[data-step="2"] { --st: var(--elec); --st-ink: var(--elec-ink); --st-tint: var(--elec-tint); --st-on: var(--elec-on); }
+.step[data-step="2"] { padding-left: 26px; }
+[data-site="undergraduate"] .step1 .list-divider { color: var(--mand-ink); border-bottom-color: var(--mand); }
+.list-divider.elec { color: var(--elec-ink); border-bottom-color: var(--elec); }
+.pc-row.on { border-color: var(--mand); }
+.pc-row input[type="checkbox"] { accent-color: var(--mand-ink); }
+.tick-card .cc-tick input { accent-color: var(--elec-ink); }
+.course-card.tick-card.is-added, .course-card.tick-card.picking { border-color: var(--elec); }

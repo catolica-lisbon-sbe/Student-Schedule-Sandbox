@@ -20,7 +20,8 @@
   ];
   // site.typeColors: program courses in Institutional Blue, electives in Verde Licenciaturas.
   // Third value = text on the solid colour (grid blocks are filled on undergraduate).
-  const TYPE_COLORS = { program: ['#0061FF', '#E5EFFF', '#FFFFFF'], elective: ['#6CC9CC', '#E2F5F5', '#0B3D3E'] };
+  // Mandatory = Verde Licenciaturas, electives = Master purple; blue is kept for buttons and commands.
+  const TYPE_COLORS = { program: ['#6CC9CC', '#E2F5F5', '#0B3D3E'], elective: ['#B78BFC', '#F1E9FE', '#2A1458'] };
   function colorFor(sel, locked) {
     if (site.typeColors) return locked ? TYPE_COLORS.program : TYPE_COLORS.elective;
     return COLORS[(sel ? sel.color : freeColor()) % COLORS.length];
@@ -500,10 +501,10 @@
     const one = state.step === 1;
     $('stepper').innerHTML =
       `<button type="button" class="step${one ? ' on' : ' done'}" data-step="1"${one ? ' aria-current="step"' : ' title="Edit your mandatory courses"'}>` +
-        `<span class="num">${one ? '1' : '✓'}</span><span class="st">Mandatory</span></button>` +
+        `${one ? '' : '<span class="num">✓</span>'}<span class="st">Mandatory</span></button>` +
       `<span class="step-arrow" aria-hidden="true">→</span>` +
       `<button type="button" class="step${one ? '' : ' on'}" data-step="2"${one ? '' : ' aria-current="step"'}>` +
-        `<span class="num">2</span><span class="st">Electives</span></button>`;
+        `<span class="st">Electives</span></button>`;
     $('sidebar-bar').textContent = barText();
     $('sidebar').classList.toggle('step-1', one);
   }
