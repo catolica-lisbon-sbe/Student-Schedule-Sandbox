@@ -404,7 +404,10 @@
       `<hr><button role="menuitem" data-act="new">+ New empty draft</button>` +
       `<button role="menuitem" data-act="copy">Duplicate this draft</button>` +
       `<button role="menuitem" data-act="rename">Rename this draft</button>` +
-      `<button role="menuitem" data-act="delete">Delete this draft</button>`;
+      `<button role="menuitem" data-act="delete">Delete this draft</button>` +
+      // Trimmed page: Print and Clear all live here instead of two buttons beside the stamp.
+      (site.trim ? `<hr><button role="menuitem" data-act="print">Print / PDF</button>` +
+        `<button role="menuitem" data-act="clear">Clear this draft</button>` : '');
   }
 
   function toggleDraftMenu(open) {
@@ -525,11 +528,10 @@
     };
     const count = state.fixed.size;
     $('course-list').innerHTML = `<div class="step1">${progs}
-      <p class="pc-intro">Tick the courses Student Affairs enrolled you in, and choose your section. They will be locked in every draft.</p>
+      <p class="pc-intro">${site.trim ? 'Tick your courses and section.' : 'Tick the courses Student Affairs enrolled you in, and choose your section. They will be locked in every draft.'}</p>
       ${[...groups].map(([period, cs]) => `<div class="list-divider">${esc(period)} · ${cs.length}</div>${cs.map(row).join('')}`).join('')}
       <p class="pc-error" id="pc-error" role="alert" hidden></p>
       <button type="button" class="btn primary pc-go" data-act="confirm">${count ? `Lock ${count} course${count === 1 ? '' : 's'} and add electives` : 'Go to electives'} →</button>
-      ${count ? '' : '<p class="pc-intro">No program courses this year? Go straight to electives.</p>'}
     </div>`;
   }
 
@@ -625,10 +627,10 @@
       ${entry.locked
         ? `<span class="tile-lock" title="Program course, locked: change it in step 1" aria-label="Locked program course">${LOCK}</span>`
         : `<button type="button" class="tile-x" data-act="remove" title="Remove ${esc(course.name)}" aria-label="Remove ${esc(course.name)}">×</button>`}
-      <b>${esc(courseTitle(course))}</b>
-      <span class="tile-name" title="${esc(course.name)}">${esc(course.name)}</span>
+      <b title="${esc(course.name)}">${esc(courseTitle(course))}</b>
+      ${site.trim ? '' : `<span class="tile-name" title="${esc(course.name)}">${esc(course.name)}</span>`}
       ${section}
-      <span class="tile-info">${examText ? `<span>${site.seasonsByTerm ? 'Exam ' : ''}${examText}</span>` : ''}${others.length ? `<em title="Overlaps with ${esc(others.join(', '))}">⚠ overlaps</em>` : ''}</span>
+      <span class="tile-info">${examText && !site.trim ? `<span>${site.seasonsByTerm ? 'Exam ' : ''}${examText}</span>` : ''}${others.length ? `<em title="Overlaps with ${esc(others.join(', '))}">⚠ overlaps</em>` : ''}</span>
       ${notes}${open ? optionsHtml(course, entry.option ? entry.option.id : '', list) : ''}</article>`;
   }
 
@@ -751,12 +753,14 @@
     const banner = $('banner');
     const pending = allEntries().filter(e => !e.option).map(e => e.course.name);
     const pendingNote = pending.length ? ` Pick a section for: ${pending.join(', ')}.` : '';
+    banner.hidden = false;
     if (!list.length && pending.length) {
       banner.className = 'banner';
       banner.textContent = `Choose your section in Your courses to place ${pending.length === 1 ? 'this course' : 'these courses'} on the timetable.` + pendingNote;
       return;
     }
     if (!list.length) {
+      if (site.trim) { banner.hidden = true; return; }   // the empty timetable says it
       banner.className = 'banner';
       banner.innerHTML = site.twoSteps && state.step === 1
         ? 'Start with step 1: tick the program courses Student Affairs enrolled you in.'
@@ -782,6 +786,7 @@
         `Try another section for one of these courses:<ul>${items.join('')}</ul>${esc(pendingNote)}`;
       return;
     }
+    if (site.trim && !pending.length) { banner.hidden = true; return; }   // nothing wrong: no message
     banner.className = pending.length ? 'banner' : 'banner ok';
     banner.textContent = `✓ No timetable overlaps · ${list.length} course${list.length === 1 ? '' : 's'}.` + pendingNote;
   }
@@ -837,7 +842,7 @@
     const without = list.filter(e => !E.examsForOption(e.course, e.option, examLink.byCode.get(e.course.code) || []).length)
       .map(e => e.course.name);
     $('exam-note').textContent = examSource.exams.length
-      ? 'Exam times and rooms are not in the calendar yet.' +
+      ? (site.trim ? '' : 'Exam times and rooms are not in the calendar yet.') +
         (without.length ? ` No exam date found for: ${without.join('; ')} – check with your program.` : '')
       : 'The exam calendar has not been published yet.';
   }
@@ -852,7 +857,7 @@
     }).join('');
     // Where several seasons share a trimester (undergraduate), each list says which one it is.
     return `<div class="ex-season">
-      <h4>Exams${site.seasonsByTerm ? '' : ` <small>· ${esc(p.season)}</small>`}</h4>
+      <h4>Exams${site.seasonsByTerm ? '' : ` <small>· ${esc(p.season)}</small>`}${site.trim ? '<small class="tbc">Times to be confirmed</small>' : ''}</h4>
       <ul class="ex-list">${rows || `<li class="empty">No exams for your courses in this ${site.seasonsByTerm ? 'trimester' : 'season'}.</li>`}</ul>
     </div>`;
   }
@@ -1226,7 +1231,26 @@
     else if (btn.dataset.act === 'copy') newDraft(true);
     else if (btn.dataset.act === 'rename') renameDraft();
     else if (btn.dataset.act === 'delete') deleteDraft();
+    else if (btn.dataset.act === 'print') $('print').click();
+    else if (btn.dataset.act === 'clear') $('clear-all').click();
   });
+  // Trimmed page: Period and Program sit behind one "Filter" button, which says how many are on.
+  function renderFilterToggle() {
+    const btn = $('filter-toggle');
+    if (!btn) return;
+    const on = [state.unit, state.programme].filter(Boolean).length;
+    btn.textContent = on ? `Filter · ${on}` : 'Filter';
+    btn.classList.toggle('is-on', on > 0);
+  }
+  if ($('filter-toggle')) {
+    $('filter-toggle').addEventListener('click', () => {
+      const box = $('filter-fields');
+      box.hidden = !box.hidden;
+      $('filter-toggle').setAttribute('aria-expanded', String(!box.hidden));
+    });
+    ['unit', 'programme'].forEach(id => $(id).addEventListener('change', renderFilterToggle));
+    renderFilterToggle();
+  }
   document.addEventListener('click', e => { if (!e.target.closest('.draft')) toggleDraftMenu(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleDraftMenu(false); });
   $('preview-clear').addEventListener('click', () => {

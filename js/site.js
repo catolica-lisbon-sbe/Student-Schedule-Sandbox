@@ -28,6 +28,9 @@
       // Two steps (owner's choice, Dec 2026): 1) tick the program courses Student Affairs enrolled
       // you in, with your section: they are locked, in every draft; 2) add electives.
       twoSteps: true,
+      // Trimmed page (owner's choice, Dec 2026, "only what's needed"): Print and Clear all in the
+      // draft menu, filters behind one button, short tiles, a banner only when something is wrong.
+      trim: true,
     },
   };
 

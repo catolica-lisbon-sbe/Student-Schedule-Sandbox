@@ -97,6 +97,14 @@ Undergraduate Programs. The root `index.html` and `admin.html` only redirect to 
   (the program, "Admin" on admin pages, "Beta" filled in the program colour); the description under a thin
   line; the **4px program line** under the header (green on Undergraduate, purple on Master) stays to tell the
   sites apart. No breadcrumb or version. The old "Beta version" tab on the line is gone.
+- **Trimmed page (undergraduate only, `trim` in `js/site.js`, Dec 2026, owner: "only what's needed, like
+  Japanese design"):** quiet section titles (mono label over a thin blue line, no blue bars); "Timetable"
+  as the timetable title; header text "Planning only. Enroll on Fenix."; Print / PDF and Clear in the draft
+  stamp's menu (no buttons beside it); search plus one "Filter" button for Period and Program; tiles show
+  short name and section only (full name on hover, exams only in the exam lists); the banner appears only
+  when something is wrong (overlaps, missing sections); no "Press + Add…" hint; "Times to be confirmed" on
+  each exam list; footer "Beta planning tool, not an enrollment. Timetables may change."; step 1 says
+  "Tick your courses and section." Master keeps the fuller page until the owner decides.
 - **Two steps (undergraduate only, `twoSteps` in `js/site.js`, Dec 2026):** step 1 = the student picks their
   program and ticks the program courses Student Affairs enrolled them in, with their section (a missing
   section blocks going on); those courses are **locked** (padlock, no ×, not draggable) and shared by

@@ -1113,3 +1113,26 @@ a { color: var(--blue-ink); }
   .th-desc { margin-top: 4px; font-size: 10px; line-height: 13px; }
   .th-desc .sub-intro { display: inline; }
 }
+
+/* ---------- Trimmed page (undergraduate, site.trim, Dec 2026: "only what's needed") ---------- */
+/* Section titles are quiet (design system SectionHeading): a small mono label over a thin blue
+   line, instead of solid blue bars; the blue is kept for the day row and the main buttons. */
+[data-site="undergraduate"] .panel > .bar {
+  background: none; color: var(--text); text-align: left; margin: 0 14px; padding: 12px 0 7px;
+  border-bottom: 1px solid var(--blue); border-radius: 0;
+}
+[data-site="undergraduate"] .sidebar.drop-remove .bar { background: none; color: var(--remove); border-bottom: 2px solid var(--remove); }
+[data-site="undergraduate"] .tt-term h3 { border-bottom-width: 1px; }
+/* Search on its own, with Period and Program behind one "Filter" button. */
+[data-site="undergraduate"] .filters { grid-template-columns: minmax(0, 1fr); }
+.search-row { display: flex; gap: 6px; }
+.search-row input {
+  flex: 1; min-width: 0; padding: 7px 9px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface); color: var(--text); font-family: var(--font-sans); font-size: 14px;
+}
+.search-row input:focus { outline: 2px solid var(--ring); outline-offset: 2px; }
+#filter-toggle.is-on { background: var(--blue-tint); }
+.filter-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 8px 10px; }
+.filter-fields select { text-overflow: ellipsis; }
+/* "Times to be confirmed" once per exam list, on the right of its heading. */
+.ex-season h4 .tbc { float: right; color: var(--muted); }

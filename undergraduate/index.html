@@ -7,9 +7,9 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <meta name="color-scheme" content="light dark">
-<link rel="stylesheet" href="../css/styles.css?v=20261204d">
-<script src="../js/site.js?v=20261204d"></script>
-<script src="../js/theme.js?v=20261204d"></script>
+<link rel="stylesheet" href="../css/styles.css?v=20261204e">
+<script src="../js/site.js?v=20261204e"></script>
+<script src="../js/theme.js?v=20261204e"></script>
 </head>
 <body>
 <header class="app-header">
@@ -23,7 +23,7 @@
       <span class="th-tag">Undergraduate Programs</span>
       <span class="th-tag th-beta" title="This is an early version: information may contain errors">Beta</span>
     </div>
-    <p class="th-desc"><span class="sub-intro">Plan classes and exams, compare options, avoid overlaps. </span><strong>Planning only: you still enroll on Fenix.</strong></p>
+    <p class="th-desc"><strong>Planning only. Enroll on Fenix.</strong></p>
   </div>
 </header>
 
@@ -48,7 +48,7 @@
           </button>
           <div id="draft-menu" class="draft-menu" role="menu" hidden></div>
         </div>
-        <div class="actions">
+        <div class="actions" hidden>
           <button id="print" class="btn small">Print / PDF</button>
           <button id="clear-all" class="btn small">Clear all</button>
         </div>
@@ -59,15 +59,18 @@
       <div class="bar" id="sidebar-bar">Course List</div>
       <nav class="stepper" id="stepper" aria-label="Steps"></nav>
       <div class="filters">
-        <label class="field">Search
-          <input id="search" type="search" placeholder="Course name or acronym">
-        </label>
-        <label class="field">Period
-          <select id="unit"><option value="">All periods</option></select>
-        </label>
-      <label class="field field-wide">Program
-        <select id="programme"><option value="">All programs</option></select>
-      </label>
+        <div class="search-row">
+          <input id="search" type="search" placeholder="Search courses" aria-label="Search courses">
+          <button type="button" id="filter-toggle" class="btn small" aria-expanded="false" aria-controls="filter-fields">Filter</button>
+        </div>
+        <div class="filter-fields" id="filter-fields" hidden>
+          <label class="field">Period
+            <select id="unit"><option value="">All periods</option></select>
+          </label>
+          <label class="field">Program
+            <select id="programme"><option value="">All programs</option></select>
+          </label>
+        </div>
       </div>
       <div class="course-list" id="course-list"></div>
     </section>
@@ -80,7 +83,7 @@
     </section>
 
     <section class="tt-panel panel" id="exams" aria-label="Weekly timetable and exam calendar">
-      <div class="bar">Preview of Weekly Timetable and Exam Calendar</div>
+      <div class="bar">Timetable</div>
       <div class="tt-inner">
         <div class="print-only print-head">
           <div class="stamp print-stamp"><span class="stamp-name" id="print-draft"></span><svg class="stamp-box" aria-hidden="true" focusable="false"><line x1="0" y1="7" x2="100%" y2="7"/><line x1="0" y1="100%" x2="100%" y2="100%" class="b"/><line x1="7" y1="0" x2="7" y2="100%"/><line x1="100%" y1="0" x2="100%" y2="100%" class="r"/></svg></div>
@@ -90,7 +93,6 @@
         <div class="day-tabs" id="day-tabs" role="tablist" aria-label="Day"></div>
         <div class="tt-terms" id="timetable"></div>
         <div id="banner" class="banner" role="status"></div>
-        <p class="hint">Press “+ Add” on a course, or drag it onto the timetable, to add it; a course with several sections asks for its section first. Point at a section to try it on the timetable before you choose. To remove a course, use its × or drag a class back to the course list. Red means two classes happen at the same time.</p>
         <p class="hint" id="exam-note"></p>
         <div class="print-only print-list" id="print-list"></div>
       </div>
@@ -100,16 +102,16 @@
 
 <footer class="app-footer">
   <div class="beta-note" role="note">
-    <strong>Disclaimer:</strong> Schedule Sandbox is a beta planning tool, created for your convenience. It does not enroll you in anything. Use it to plan your enrollment on the official platforms, and always check the information against the official class timetable and exam calendar. The timetables shown are not binding and may change later.
+    Beta planning tool, not an enrollment. Timetables may change.
   </div>
   <p class="studio-credit">Brought to you by <span class="sc-studio"><svg class="prompt-mark" viewBox="33 42 96 78" aria-hidden="true" focusable="false"><g class="pm-arrow"><path transform="translate(33.3,42.2) scale(0.3616)" d="M26.8 0L0 26.8L80.6 107.3L0 187.9L26.8 214.6L134.1 107.3Z"/></g><rect class="pm-cursor" x="89" y="106" width="39.8" height="13.7"/></svg><span class="sc-name" data-scramble>Automation Studio</span></span> <span class="sc-copy">© Católica Lisbon School of Business and Economics 2026</span></p>
 </footer>
 
 <script src="data/timetable-data.js"></script>
 <script src="data/exam-data.js"></script>
-<script src="../js/parser.js?v=20261204d"></script>
-<script src="../js/exams.js?v=20261204d"></script>
-<script src="../js/student.js?v=20261204d"></script>
-<script src="../js/studio.js?v=20261204d"></script>
+<script src="../js/parser.js?v=20261204e"></script>
+<script src="../js/exams.js?v=20261204e"></script>
+<script src="../js/student.js?v=20261204e"></script>
+<script src="../js/studio.js?v=20261204e"></script>
 </body>
 </html>
