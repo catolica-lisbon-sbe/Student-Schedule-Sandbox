@@ -111,7 +111,8 @@ Undergraduate Programs. The root `index.html` and `admin.html` only redirect to 
   **every draft** (`fixed`, `myProgram`, `step` in the saved data). Step 2 = course list with "Electives"
   first, then "Other courses" (a course can be compulsory in one program and elective in another).
   The steps are called "Mandatory" and "Electives"; "Mandatory · Edit" reopens step 1. Mandatory courses show a padlock;
-  in step 1 they also get a × (chips and blocks) to remove them, in step 2 they cannot be removed.
+  in step 1 they also get a × (chips and blocks) to remove them, in step 2 they cannot be removed. In step 1 an unticked course can also be dragged onto the timetable
+  (ticks it), and a mandatory block dragged back to the list removes it.
   **Colours by type** (`typeColors`): program courses Institutional Blue `#0061FF`, electives Verde
   Licenciaturas `#6CC9CC` (blocks, tiles, exam chips), instead of one colour per course; overlaps stay red.
   **Chips and solid blocks** (owner's choice "B + 2", Dec 2026, CSS at the end of `styles.css`): "Your courses"

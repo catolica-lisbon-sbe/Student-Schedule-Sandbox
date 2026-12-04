@@ -1170,3 +1170,5 @@ a { color: var(--blue-ink); }
 }
 /* Step 1: a mandatory block has its padlock and, beside it, the × to remove it. */
 .ev-lock.with-x { right: 21px; }
+.pc-row[draggable] { cursor: grab; }
+.pc-row.dragging { opacity: .4; }

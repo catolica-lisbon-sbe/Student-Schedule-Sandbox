@@ -526,7 +526,8 @@
         section = `<span class="pc-one">${esc(c.options[0].label)} · ${esc(slotText(c.options[0]))}</span>`;
       }
       const n = c.options.length;
-      return `<div class="pc-row${on ? ' on' : ''}">
+      // An unticked course can also be dragged onto the timetable to tick it.
+      return `<div class="pc-row${on ? ' on' : ''}"${on ? '' : ` draggable="true" data-code="${esc(c.code)}"`}>
         <label><input type="checkbox" data-code="${esc(c.code)}"${on ? ' checked' : ''}>
           <span><b>${esc(c.name)}</b><small>${n === 1 ? esc(slotText(c.options[0])) : `${n} sections`}</small></span></label>
         ${section}</div>`;
@@ -726,7 +727,7 @@
           const fading = ghost && ghost.course === e.course;
           // Only the short name fits; section, time and room are in the tooltip.
           const tip = `${e.course.name}\n${sectionLabel(s)} · ${timeRange(s)}${s.room ? ' · ' + s.room : ''}${clash ? '\n⚠ Overlaps with another class' : ''}`;
-          html += `<div class="event${clash ? ' clash' : ''}${clash && pulse.has(s.id) ? ' pulse' : ''}${fading ? ' fading' : ''}${e.locked ? ' locked' : ''}" title="${esc(tip)}${e.locked ? '\nMandatory course (locked)' : ''}"${e.locked ? '' : ' draggable="true"'} data-code="${esc(e.course.code)}" style="${place}">
+          html += `<div class="event${clash ? ' clash' : ''}${clash && pulse.has(s.id) ? ' pulse' : ''}${fading ? ' fading' : ''}${e.locked ? ' locked' : ''}" title="${esc(tip)}${e.locked ? '\nMandatory course (locked)' : ''}"${e.locked && state.step !== 1 ? '' : ' draggable="true"'} data-code="${esc(e.course.code)}" style="${place}">
             ${e.locked ? `<span class="ev-lock${state.step === 1 ? ' with-x' : ''}">${LOCK}</span>` + (state.step === 1 ? `<button class="ev-remove" data-code="${esc(e.course.code)}" title="Remove ${esc(e.course.name)} from my timetable" aria-label="Remove ${esc(e.course.name)}">×</button>` : '') : `<button class="ev-remove" data-code="${esc(e.course.code)}" title="Remove ${esc(e.course.name)} from my timetable" aria-label="Remove ${esc(e.course.name)}">×</button>`}
             <b>${clash && lanes === 1 ? '<span class="warn">⚠</span> ' : ''}${esc(courseTitle(e.course))}</b>
           </div>`;
@@ -1113,16 +1114,17 @@
   }
 
   $('course-list').addEventListener('dragstart', e => {
-    const card = e.target.closest('.course-card');
+    const card = e.target.closest('.course-card, .pc-row[draggable]');
     if (!card) return;
-    drag = { from: 'list', code: card.dataset.code };
+    drag = { from: 'list', code: card.dataset.code, mandatory: card.classList.contains('pc-row') };
     e.dataTransfer.setData('text/plain', card.dataset.code);
     e.dataTransfer.effectAllowed = 'copy';
     card.classList.add('dragging');
   });
   tt.addEventListener('dragstart', e => {
     const block = e.target.closest('.event, .ex-chip');
-    if (!block || !block.dataset.code || state.fixed.has(block.dataset.code)) return;
+    // Mandatory blocks can be dragged off (removed) in step 1 only.
+    if (!block || !block.dataset.code || (state.fixed.has(block.dataset.code) && state.step !== 1)) return;
     drag = { from: 'timetable', code: block.dataset.code };
     e.dataTransfer.setData('text/plain', block.dataset.code);
     e.dataTransfer.effectAllowed = 'move';
@@ -1142,9 +1144,9 @@
   tt.addEventListener('drop', e => {
     if (!drag || drag.from !== 'list') return;
     e.preventDefault();
-    const code = drag.code;
+    const { code, mandatory } = drag;
     endDrag();
-    addCourse(code);
+    if (mandatory) toggleFixed(code, true); else addCourse(code);
   });
 
   sidebar.addEventListener('dragover', e => {
