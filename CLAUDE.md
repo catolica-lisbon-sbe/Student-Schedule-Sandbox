@@ -102,8 +102,7 @@ Undergraduate Programs. The root `index.html` and `admin.html` only redirect to 
   as the timetable title; header text as on Master (below); Print / PDF and Clear all stay as
   buttons beside the stamp (owner put them back); search plus one "Filter" button for Period and Program; tiles show
   short name and section only (full name on hover, exams only in the exam lists); the banner appears only
-  when something is wrong (overlaps, missing sections); no "Press + Add…" hint; "Times to be confirmed" on
-  each exam list; no "No exam date found for …" line; footer "**Disclaimer:** This is a beta planning tool, not an enrollment platform. Timetables are subject to changes. Always confirm on the official platforms." (owner's words), shown quietly (mono "DISCLAIMER" label, muted text, no tinted band); step 1 says
+  when something is wrong (overlaps, missing sections); no "Press + Add…" hint; no "Times to be confirmed" (removed by the owner); no "No exam date found for …" line; footer "**Disclaimer:** This is a beta planning tool, not an enrollment platform. Timetables are subject to changes. Always confirm on the official platforms." (owner's words), shown quietly (mono "DISCLAIMER" label, muted text, no tinted band); step 1 says
   "Tick your courses and section, then go to Electives." Master keeps the fuller page until the owner decides.
 - **Two steps (undergraduate only, `twoSteps` in `js/site.js`, Dec 2026):** step 1 = the student picks their
   program and ticks the program courses Student Affairs enrolled them in, with their section (a missing

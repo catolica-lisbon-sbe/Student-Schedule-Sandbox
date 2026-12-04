@@ -922,7 +922,7 @@
     }).join('');
     // Where several seasons share a trimester (undergraduate), each list says which one it is.
     return `<div class="ex-season">
-      <h4>Exams${site.seasonsByTerm ? '' : ` <small>· ${esc(p.season)}</small>`}${site.trim ? '<small class="tbc">Times to be confirmed</small>' : ''}</h4>
+      <h4>Exams${site.seasonsByTerm ? '' : ` <small>· ${esc(p.season)}</small>`}</h4>
       <ul class="ex-list">${rows || `<li class="empty">No exams for your courses in this ${site.seasonsByTerm ? 'trimester' : 'season'}.</li>`}</ul>
     </div>`;
   }
