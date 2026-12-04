@@ -92,6 +92,11 @@ Undergraduate Programs. The root `index.html` and `admin.html` only redirect to 
   options, avoid overlaps." + bold "Planning only: you still enroll on Fenix."; the overlap summary banner
   sits **under** the timetables; there is **no exam-overlap banner** (the exam list and tiles already show
   same-day exams in red).
+- **Header like the Studio tools** (DS ToolHeader layout, owner's choice, 4 Dec 2026, all four pages): logo
+  (200px) alone on top with the theme toggle on the right; "Schedule Sandbox" left-aligned with square mono tags
+  (the program, "Admin" on admin pages, "Beta" filled in the program colour); the description under a thin
+  line; the **4px program line** under the header (green on Undergraduate, purple on Master) stays to tell the
+  sites apart. No breadcrumb or version. The old "Beta version" tab on the line is gone.
 - **Two steps (undergraduate only, `twoSteps` in `js/site.js`, Dec 2026):** step 1 = the student picks their
   program and ticks the program courses Student Affairs enrolled them in, with their section (a missing
   section blocks going on); those courses are **locked** (padlock, no ×, not draggable) and shared by

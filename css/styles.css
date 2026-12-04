@@ -1076,3 +1076,40 @@ a { color: var(--blue-ink); }
 .event.locked { cursor: default; }
 .ex-chip.locked { padding-right: 5px; cursor: default; }
 @media print { .stepper, .ev-lock, .tile-lock { display: none !important; } }
+
+/* ---------- Header like the Studio tools (design system ToolHeader, Dec 2026) ---------- */
+/* Logo alone on top with the theme toggle on the right; the title on the left with square tags
+   (program, Beta in the program colour); the description under a thin line; the program line
+   (Master purple, Undergraduate green) under the header tells the two sites apart. */
+.app-header .inner { display: block; max-width: 1440px; padding: 16px 20px 24px; }
+.th-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 20px; }
+.app-header .logo { width: 200px; min-width: 0; }
+.app-header .theme-toggle { position: static; align-self: center; }
+.th-title-row { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 8px 12px; padding-bottom: 12px; border-bottom: 1px solid var(--on-header); }
+.th-title-row h1 { margin: 0; font-size: 32px; line-height: 40px; font-weight: 700; }
+.th-tag {
+  align-self: center; display: inline-flex; align-items: center; height: 20px; padding: 0 8px; box-sizing: border-box;
+  border: 1px solid var(--on-header); border-radius: 0; font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+  text-transform: uppercase; letter-spacing: .06em; white-space: nowrap;
+}
+.th-beta { background: var(--purple); border-color: var(--purple); color: var(--ink); }
+.th-desc { margin: 12px 0 0; max-width: 640px; font-size: 14px; line-height: 20px; font-weight: 300; }
+.th-desc strong { font-weight: 600; }
+.th-desc a { color: var(--on-header); }
+@media screen { :root[data-theme="dark"] .th-title-row { border-bottom-color: var(--border); } }
+@media (max-width: 520px) {
+  .app-header .inner { padding: 12px 16px 18px; }
+  .th-top { padding-bottom: 14px; }
+  .th-title-row h1 { font-size: 24px; line-height: 30px; }
+}
+@media (max-width: 860px) { .th-desc .sub-intro { display: none; } }
+@media print {
+  .app-header .inner { padding: 6px 12px 8px; }
+  .th-top { padding-bottom: 4px; }
+  .app-header .logo { width: 150px; }
+  .th-title-row { padding-bottom: 4px; }
+  .th-title-row h1 { font-size: 18px; line-height: 22px; }
+  .th-tag { height: 14px; font-size: 8px; padding: 0 5px; }
+  .th-desc { margin-top: 4px; font-size: 10px; line-height: 13px; }
+  .th-desc .sub-intro { display: inline; }
+}
