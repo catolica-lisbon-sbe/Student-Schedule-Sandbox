@@ -34,6 +34,8 @@
       // One colour per kind of course (owner's choice, Dec 2026): program courses (locked) blue,
       // electives green, instead of one colour per course.
       typeColors: true,
+      // Timetable blocks show the full course name, not the short one (owner, Dec 2026).
+      fullNames: true,
     },
   };
 

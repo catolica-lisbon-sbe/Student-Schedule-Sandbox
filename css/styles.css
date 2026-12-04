@@ -1205,3 +1205,6 @@ a { color: var(--blue-ink); }
 .tick-card .cc-tick input { accent-color: var(--purple-ink); }
 .course-card.tick-card.is-added, .course-card.tick-card.picking { background: var(--surface); border-color: var(--purple); }
 .tick-card .cc-body { margin-top: 6px; }
+/* Full course names on the undergraduate timetable: up to three lines, then "…" (the full name is in the tooltip). */
+[data-site="undergraduate"] .event b { font-size: 11px; line-height: 1.15; overflow-wrap: break-word;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }

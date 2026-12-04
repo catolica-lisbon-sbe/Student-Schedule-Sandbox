@@ -172,6 +172,10 @@
   function courseTitle(course) {
     return (course.acronym || course.name).replace(/_/g, ' ');
   }
+  // The name on a timetable block: the full name where the site asks for it (site.fullNames).
+  function blockName(course) {
+    return site.fullNames ? course.name : courseTitle(course);
+  }
 
   // "T1" rather than "T T1"; "TP PL1" style only when the name doesn't say it.
   function sectionLabel(s) {
@@ -758,7 +762,7 @@
           const place = `top:calc(${top}% + 1px);height:calc(${height}% - 2px);left:calc(${left}% + 2px);width:calc(${width}% - 4px);--ev-fg:${e.color[0]};--ev-bg:${e.color[1]};--ev-on:${e.color[2] || '#FFFFFF'}`;
           if (it.ghost) {
             // A section being tried: dashed, with its short name, section and whether it fits.
-            html += `<div class="event ghost${e.fits ? '' : ' bad'}" style="${place}"><b>${esc(courseTitle(e.course))} · ${esc(sectionLabel(s))} ${e.fits ? '✓' : '⚠'}</b></div>`;
+            html += `<div class="event ghost${e.fits ? '' : ' bad'}" style="${place}"><b>${esc(blockName(e.course))} · ${esc(sectionLabel(s))} ${e.fits ? '✓' : '⚠'}</b></div>`;
             return;
           }
           const clash = clashIds.has(s.id);
@@ -768,7 +772,7 @@
           const tip = `${e.course.name}\n${sectionLabel(s)} · ${timeRange(s)}${s.room ? ' · ' + s.room : ''}${clash ? '\n⚠ Overlaps with another class' : ''}`;
           html += `<div class="event${clash ? ' clash' : ''}${clash && pulse.has(s.id) ? ' pulse' : ''}${fading ? ' fading' : ''}${e.locked ? ' locked' : ''}" title="${esc(tip)}${e.locked ? '\nMandatory course (locked)' : ''}"${e.locked && state.step !== 1 ? '' : ' draggable="true"'} data-code="${esc(e.course.code)}" style="${place}">
             ${e.locked ? `<span class="ev-lock${state.step === 1 ? ' with-x' : ''}">${LOCK}</span>` + (state.step === 1 ? `<button class="ev-remove" data-code="${esc(e.course.code)}" title="Remove ${esc(e.course.name)} from my timetable" aria-label="Remove ${esc(e.course.name)}">×</button>` : '') : `<button class="ev-remove" data-code="${esc(e.course.code)}" title="Remove ${esc(e.course.name)} from my timetable" aria-label="Remove ${esc(e.course.name)}">×</button>`}
-            <b>${clash && lanes === 1 ? '<span class="warn">⚠</span> ' : ''}${esc(courseTitle(e.course))}</b>
+            <b>${clash && lanes === 1 ? '<span class="warn">⚠</span> ' : ''}${esc(blockName(e.course))}</b>
           </div>`;
         });
         html += '</div>';
