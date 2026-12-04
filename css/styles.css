@@ -968,7 +968,7 @@ a { color: var(--blue-ink); }
 .tt-terms + .banner { margin: 14px 0 0; }
 
 /* Draft stamp: a black, thick, sketchy box drawn in ink (like Tracinho), lines crossing at the
-   corners plus a fainter second line; the name and arrow in the same ink. */
+   corners; the name and arrow in the same ink. */
 .stamp, .stamp-name { color: var(--sketch); }
 .stamp-name { -webkit-text-stroke: .5px currentColor; }
 .stamp::before, .stamp::after { display: none; }
@@ -976,7 +976,6 @@ a { color: var(--blue-ink); }
 .stamp:focus-visible { outline: 2px solid var(--ring); outline-offset: 8px; }
 .stamp-box { position: absolute; left: -6px; top: -6px; width: calc(100% + 12px); height: calc(100% + 12px); overflow: visible; pointer-events: none; }
 .stamp-box line { stroke: var(--sketch); stroke-width: 3; stroke-linecap: round; }
-.stamp-box .ghost { stroke-width: 1.2; opacity: .55; }
 
 /* "Brought to you by >_ Automation Studio" (design system StudioCredit, without the email). */
 .studio-credit {

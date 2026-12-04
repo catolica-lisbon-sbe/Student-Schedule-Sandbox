@@ -88,7 +88,7 @@ Undergraduate Programs. The root `index.html` and `admin.html` only redirect to 
   check, a new overlap block pulses once, menus grow in, toast slides up; nothing moves under reduced
   motion). Not taken: ToolHeader breadcrumb/version, legend, DS overlap colours, ">_" favicon.
 - New versions only: the **draft stamp** box is black ink, thick and sketchy like Tracinho (inline SVG lines
-  with a `#sketchy` turbulence filter, off-white in dark); subtitle "Plan classes and exams, compare
+  with a `#sketchy` turbulence filter, no second line, off-white in dark); subtitle "Plan classes and exams, compare
   options, avoid overlaps." + bold "Planning only: you still enroll on Fenix."; the overlap summary banner
   sits **under** the timetables; there is **no exam-overlap banner** (the exam list and tiles already show
   same-day exams in red).
