@@ -112,9 +112,8 @@ Undergraduate Programs. The root `index.html` and `admin.html` only redirect to 
   first, then "Other courses" (a course can be compulsory in one program and elective in another).
   The panel is titled "All courses" (drafts panel: "Your drafts"); the stepper shows two chevron arrows ("Mandatory" green → "Electives" orange, no numbers; current filled, done tinted with ✓; the colours of their
   timetable blocks); elective cards use the same template as the step-1 rows (ticked = white, green outline).
-  No "Lock and add electives" button (owner). Motion "B: progress fill": in step 1 the Mandatory arrow is tinted and a
-  green fill grows as ticked courses get their section; when all have one, Electives turns orange-tinted (next step).
-  Labels in mono capitals. Clicking Electives goes on (blocked while a section is missing).
+  No "Lock and add electives" button (owner). Motion "D": when the page opens the two arrows slide in one after the
+  other, then stay still (owner tried a progress fill and a sweep, rejected). Labels in mono capitals, fixed 40px height. Clicking Electives goes on (blocked while a section is missing).
   The steps are called "Mandatory" and "Electives"; the ✓ Mandatory tab reopens step 1. Mandatory courses show a padlock;
   in step 1 they also get a × (chips and blocks) to remove them, in step 2 they cannot be removed. In step 1 an unticked course can also be dragged onto the timetable
   (ticks it), and a mandatory block dragged back to the list removes it. A ticked or dropped course with several sections

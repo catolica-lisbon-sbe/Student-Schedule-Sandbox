@@ -1261,23 +1261,18 @@ a { color: var(--blue-ink); }
   margin-right: 6px; font-family: var(--font-mono); font-size: 11px; font-weight: 500; text-transform: uppercase;
   letter-spacing: .08em; color: var(--text);
 }
-/* Step arrows, motion "B: progress fill" (owner, Dec 2026). In step 1 the Mandatory arrow is tinted and
-   a solid green fill grows as ticked courses get their section; when all have one, Electives lights up
-   in orange as the next step. Labels in mono capitals like the other controls. */
-.step { position: relative; overflow: hidden; font-family: var(--font-mono); font-size: 12px; font-weight: 500;
-  text-transform: uppercase; letter-spacing: .08em; }
-.step .st, .step .num { position: relative; z-index: 1; }
-.step .st { display: inline-flex; }
-.step .num { display: none; }
+/* Step arrows (owner, Dec 2026): mono capitals like the other controls, one fixed height, and motion "D":
+   when the page opens the two arrows slide in one after the other, then stay still. */
+.step { position: relative; overflow: hidden; height: 40px; padding-top: 0; padding-bottom: 0; font-family: var(--font-mono);
+  font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; }
+.step .st { display: inline-flex; line-height: 1; }
+.step .num { display: none; width: 18px; height: 18px; font-size: 11px; }
 .step.done .num { display: inline-flex; }
-.stepper[data-step="1"] .step[data-step="1"] { background: var(--st-tint); color: var(--st-on); }
-.stepper[data-step="1"] .step[data-step="1"]::before {
-  content: ""; position: absolute; inset: 0; background: var(--st); transform-origin: left;
-  transform: scaleX(var(--fill, 0)); transition: transform 600ms var(--ease-spring);
+@media (prefers-reduced-motion: no-preference) {
+  .step { animation: step-in 520ms var(--ease-spring) both; }
+  .step[data-step="2"] { animation-delay: 160ms; }
 }
-.step[data-step="2"] { transition: background-color 400ms var(--ease-studio), color 400ms var(--ease-studio); }
-.stepper[data-step="1"] .step.ready { background: var(--st-tint); color: var(--st-ink); }
-@media (prefers-reduced-motion: reduce) { .step::before, .step { transition: none !important; } }
+@keyframes step-in { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: none; } }
 /* Exam season headings like the trimester headings (owner, Dec 2026): blue mono capitals over a thin blue line. */
 [data-site="undergraduate"] .ex-season h4 { color: var(--text); padding: 0 2px 4px; border-bottom: 1px solid var(--blue); margin-bottom: 8px; }
 [data-site="undergraduate"] .ex-season h4 small { color: var(--blue-ink); font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
