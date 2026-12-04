@@ -1072,7 +1072,7 @@ a { color: var(--blue-ink); }
 /* Locked program courses: a padlock instead of the ×, and they can't be dragged off. */
 .lock-ic { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .tile-lock { position: absolute; top: 5px; right: 6px; color: var(--text-2); display: inline-flex; }
-.ev-lock { position: absolute; top: 3px; right: 3px; color: var(--text-2); display: inline-flex; }
+.ev-lock { position: absolute; bottom: 3px; right: 3px; color: var(--text-2); display: inline-flex; }
 .event.locked { cursor: default; }
 .ex-chip.locked { padding-right: 5px; cursor: default; }
 @media print { .stepper, .ev-lock, .tile-lock { display: none !important; } }
@@ -1168,7 +1168,5 @@ a { color: var(--blue-ink); }
   :root[data-theme="dark"][data-site="undergraduate"] .event:not(.ghost):not(.clash) { background: var(--ev-fg); }
   :root[data-theme="dark"][data-site="undergraduate"] .event.clash:not(.ghost) { background: var(--red); }
 }
-/* Step 1: a mandatory block has its padlock and, beside it, the × to remove it. */
-.ev-lock.with-x { right: 21px; }
 .pc-row[draggable] { cursor: grab; }
 .pc-row.dragging { opacity: .4; }
