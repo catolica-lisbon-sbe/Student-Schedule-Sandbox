@@ -110,7 +110,9 @@ Undergraduate Programs. The root `index.html` and `admin.html` only redirect to 
   section blocks going on); those courses are **locked** (padlock, no ×, not draggable) and shared by
   **every draft** (`fixed`, `myProgram`, `step` in the saved data). Step 2 = course list with "Electives"
   first, then "Other courses" (a course can be compulsory in one program and elective in another).
-  "Your program · Edit" in the step bar reopens step 1. Master still has the single list.
+  "Your program · Edit" in the step bar reopens step 1.
+  **Colours by type** (`typeColors`): program courses Institutional Blue `#0061FF`, electives Verde
+  Licenciaturas `#6CC9CC` (blocks, tiles, exam chips), instead of one colour per course; overlaps stay red. Master still has the single list.
 - Some notes below describe the old pages (e.g. "added courses pinned at the top"); the preview and new versions differ:
   "Your courses" tiles above the timetable, and added courses also stay in the course list with a black
   "Added ✓" / "Remove ✕" button; section lists never grow wider than the course card. Subtitle, in bold:

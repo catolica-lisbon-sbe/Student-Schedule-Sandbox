@@ -18,6 +18,12 @@
     ['#64C5B8', '#E1F4F1'], ['#655FC4', '#E9E8F8'], ['#54B5D3', '#E1F2F8'], ['#B78BFC', '#F4EEFF'],
     ['#05217F', '#E2E6F2'], ['#5744DE', '#E9E6FB'],
   ];
+  // site.typeColors: program courses in Institutional Blue, electives in Verde Licenciaturas.
+  const TYPE_COLORS = { program: ['#0061FF', '#E5EFFF'], elective: ['#6CC9CC', '#E2F5F5'] };
+  function colorFor(sel, locked) {
+    if (site.typeColors) return locked ? TYPE_COLORS.program : TYPE_COLORS.elective;
+    return COLORS[(sel ? sel.color : freeColor()) % COLORS.length];
+  }
 
   /* ---------- Storage (wrapped: private windows can block it) ---------- */
 
@@ -176,7 +182,7 @@
     return pairs.map(([code, sel, locked]) => {
       const course = data.byCode.get(code);
       const option = course.options.find(o => o.id === sel.option) || null;
-      const color = COLORS[sel.color % COLORS.length];
+      const color = colorFor(sel, locked);
       return { course, option, color, locked };
     });
   }
@@ -671,7 +677,7 @@
     const current = list.find(e => e.course === course);
     if (current && current.option === option) return null;
     const sel = state.fixed.get(course.code) || state.selections.get(course.code);
-    const color = COLORS[(sel ? sel.color : freeColor()) % COLORS.length];
+    const color = colorFor(sel, state.fixed.has(course.code));
     return { course, option, color, fits: optionFits(course, option, list) };
   }
 

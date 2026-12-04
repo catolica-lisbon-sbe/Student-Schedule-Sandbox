@@ -31,6 +31,9 @@
       // Trimmed page (owner's choice, Dec 2026, "only what's needed"): Print and Clear all in the
       // draft menu, filters behind one button, short tiles, a banner only when something is wrong.
       trim: true,
+      // One colour per kind of course (owner's choice, Dec 2026): program courses (locked) blue,
+      // electives green, instead of one colour per course.
+      typeColors: true,
     },
   };
 
