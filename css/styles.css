@@ -1225,9 +1225,9 @@ a { color: var(--blue-ink); }
 /* ---------- Mandatory green, electives purple (undergraduate, owner, Dec 2026) ---------- */
 /* Blue stays for buttons and commands; mandatory courses are Verde Licenciaturas, electives brand orange
    (Inovação #ED9438; purple is the Master colour), everywhere: steps, list, chips, timetable blocks (TYPE_COLORS) and exam chips. */
-:root { --mand: #6CC9CC; --mand-ink: #1F7F82; --mand-tint: #E2F5F5; --mand-on: #0B3D3E;
-  --elec: #F5B26E; --elec-ink: #9A5A12; --elec-tint: #FEF4E8; --elec-on: #131313; }
-@media screen { :root[data-theme="dark"] { --mand-ink: #8FDCDE; --mand-tint: #183A3B; --elec-ink: #F5B26B; --elec-tint: #3A2A17; } }
+:root { --mand: #05217F; --mand-ink: #05217F; --mand-tint: #E2E6F2; --mand-on: #FFFFFF;
+  --elec: #6CC9CC; --elec-ink: #1F7F82; --elec-tint: #E2F5F5; --elec-on: #0B3D3E; }
+@media screen { :root[data-theme="dark"] { --mand-ink: #A9B8F0; --mand-tint: #1C2440; --elec-ink: #8FDCDE; --elec-tint: #183A3B; } }
 .step[data-step="1"] { --st: var(--mand); --st-ink: var(--mand-ink); --st-tint: var(--mand-tint); --st-on: var(--mand-on); }
 .step[data-step="2"] { --st: var(--elec); --st-ink: var(--elec-ink); --st-tint: var(--elec-tint); --st-on: var(--elec-on); }
 .step[data-step="2"] { padding-left: 26px; }
@@ -1288,12 +1288,10 @@ a { color: var(--blue-ink); }
 .step-lock .lock-ic { width: 13px; height: 13px; }
 
 /* Master: mandatory courses in Master purple (owner, 5 Dec 2026); undergraduate keeps Verde Licenciaturas. */
-:root[data-site="master"] { --mand: #B78BFC; --mand-ink: #6E45D6; --mand-tint: #F1E9FE; --mand-on: #2A1458; }
-@media screen { :root[data-site="master"][data-theme="dark"] { --mand-ink: #CDB0FF; --mand-tint: #2E2445; } }
+:root[data-site="master"] { --elec: #B78BFC; --elec-ink: #6E45D6; --elec-tint: #F1E9FE; --elec-on: #2A1458; }
+@media screen { :root[data-site="master"][data-theme="dark"] { --elec-ink: #CDB0FF; --elec-tint: #2E2445; } }
 /* Step 1 program list: long program names (Master) never widen the panel. */
 .step1 { min-width: 0; }
 .step1 .field, #my-program, #my-period { min-width: 0; max-width: 100%; }
 #my-program, #my-period { width: 100%; text-overflow: ellipsis; }
-/* Undergraduate electives in light pink (owner, trying it). */
-:root[data-site="undergraduate"] { --elec: #F4AECB; --elec-ink: #A3376A; --elec-tint: #FDF0F5; }
-@media screen { :root[data-site="undergraduate"][data-theme="dark"] { --elec-ink: #F7BFD6; --elec-tint: #3A2230; } }
+

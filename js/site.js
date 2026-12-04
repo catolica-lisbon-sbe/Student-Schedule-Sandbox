@@ -20,7 +20,7 @@
       // (mandatory = Master purple, electives = light orange), full names on the timetable.
       twoSteps: true,
       trim: true,
-      typeColors: { program: ['#B78BFC', '#F1E9FE', '#2A1458'], elective: ['#F5B26E', '#FEF4E8', '#131313'] },
+      typeColors: { program: ['#05217F', '#E2E6F2', '#FFFFFF'], elective: ['#B78BFC', '#F1E9FE', '#2A1458'] },  // mandatory navy, electives Master purple (owner)
       fullNames: true,
     },
     undergraduate: {
@@ -39,7 +39,7 @@
       trim: true,
       // One colour per kind of course (owner's choice, Dec 2026): mandatory = Verde Licenciaturas,
       // electives = light orange; [fill, tint, text on the fill]. Blue stays for buttons and commands.
-      typeColors: { program: ['#6CC9CC', '#E2F5F5', '#0B3D3E'], elective: ['#F4AECB', '#FDF0F5', '#131313'] },  // electives light pink here (owner, trying)
+      typeColors: { program: ['#05217F', '#E2E6F2', '#FFFFFF'], elective: ['#6CC9CC', '#E2F5F5', '#0B3D3E'] },  // mandatory navy, electives Verde Licenciaturas (owner)
       // Timetable blocks show the full course name, not the short one (owner, Dec 2026).
       fullNames: true,
     },

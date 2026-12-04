@@ -21,7 +21,7 @@ Say "overlap" (never "clash") in anything users see; internal names (`clash`, `f
   - Master purple `#B78BFC` (`#946FF1` on white, digital) = accent (header line, tags, notes, focus).
   - Complementary black `#131313`, grey `#F3F3F3`, white. Course colours = brand program
     colours as stripe + light tint (see `COLORS` in `js/student.js`). Overlaps use brand raspberry `#CC4A59` (text in the darker `#A93445` for readability), brand orange `#ED9438` is kept for warning banners (no orange highlighting of consecutive exam days); removing a course (Remove ✕, the × on blocks, drag-to-remove) uses black `#131313`.
-  - Never use the logo's Bright Blue `#003CA5` outside the logo. No navy/gold (old identity).
+  - Never use the logo's Bright Blue `#003CA5` outside the logo. No navy/gold (old identity), except brand navy `#05217F` for mandatory courses (owner's choice, Dec 2026).
   - Typeface Barlow, vendored in `vendor/fonts` (SIL OFL). Handwriting: Caveat (`vendor/fonts/caveat.woff2`,
     variable weight, latin subset, SIL OFL), used only for the draft stamp.
   - **Draft look** (owner's choice, "sketch C"): dashed timetable grid (dashed hour lines and day
@@ -106,9 +106,9 @@ Undergraduate Programs. The root `index.html` and `admin.html` only redirect to 
   "Tick your courses and section, then go to Electives." Master has the same trimmed page since 5 Dec 2026.
 - **Master = same new design (owner, 5 Dec 2026, "apply the same changes to master"):** `master/index.html` is the
   undergraduate page with `data-site="master"` and the "Master Programs" tag; `js/site.js` gives master the same flags
-  (`twoSteps`, `trim`, `typeColors`, `fullNames`). Mandatory courses are **Master purple `#B78BFC`** there (green on
-  undergraduate); electives light orange (`#F5B26E` on master, light pink `#F4AECB` on undergraduate, owner trying it). The new-design CSS uses `[data-site]` (both sites); only the accent
-  tokens (`--purple*` green on undergraduate, `--mand*` purple on master) differ. Electives on master = `ELEC_MSC_MAN`.
+  (`twoSteps`, `trim`, `typeColors`, `fullNames`). Mandatory courses are **navy `#05217F`** on both sites (white text);
+  electives take the site colour: **Master purple `#B78BFC`** on master, **Verde Licenciaturas `#6CC9CC`** on undergraduate (owner, Dec 2026). The new-design CSS uses `[data-site]` (both sites); only the accent
+  tokens (`--purple*` green on undergraduate, `--elec*` purple on master) differ. Electives on master = `ELEC_MSC_MAN`.
 - **Two steps (both sites since 5 Dec; first built on undergraduate, `twoSteps` in `js/site.js`, Dec 2026):** step 1 = the student picks their
   program (and a Period dropdown, the same choice as step 2's) (or "All programs": every program's courses) and ticks the program courses Student Affairs enrolled them in, with their section (a missing
   section blocks going on); those courses are **locked** (padlock, no ×, not draggable) and shared by
@@ -123,8 +123,8 @@ Undergraduate Programs. The root `index.html` and `admin.html` only redirect to 
   in step 1 they also get a × (chips and blocks) to remove them, in step 2 they cannot be removed. In step 1 an unticked course can also be dragged onto the timetable
   (ticks it), and a mandatory block dragged back to the list removes it. A ticked or dropped course with several sections
   shows its sections as a list (as in step 2, `state.pickFixed`, not saved) and is added only when a section is picked; the first section shows dashed on the timetable straight away (both steps); pointing at one shows it dashed on the timetable; after picking, a dropdown changes it.
-  **Colours by type** (`typeColors`): mandatory courses Verde Licenciaturas `#6CC9CC`, electives
-  light orange `#F5B26E` (a lighter tone of brand orange Inovação `#ED9438`, owner; purple is the Master colour in the brand book) (blocks, chips, exam chips, steps, list; tokens `--mand*`/`--elec*`; blue only for buttons and commands), instead of one colour per course; overlaps stay red.
+  **Colours by type** (`typeColors`): mandatory courses navy `#05217F`, electives
+  in the site colour (purple on master, green on undergraduate; owner tried orange and pink first) (blocks, chips, exam chips, steps, list; tokens `--mand*`/`--elec*`; blue only for buttons and commands), instead of one colour per course; overlaps stay red.
   **Chips and solid blocks** (owner's choice "B + 2", Dec 2026, CSS at the end of `styles.css`): "Your courses"
   are one strip of outlined chips (short name + section, ⚠ and red outline on overlap, lock or ×); grid blocks are
   filled with the type colour (text colour = third value in `TYPE_COLORS`), overlapping blocks solid raspberry.

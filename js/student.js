@@ -478,7 +478,7 @@
       state.programme = '';
     }
     $('unit').innerHTML = '<option value="">All periods</option>' +
-      data.units.map(u => `<option value="${esc(u.code)}">${esc(u.label)}</option>`).join('');
+      data.units.map(u => `<option value="${esc(u.code)}">${esc(unitNames.get(u.code))}</option>`).join('');
     $('unit').value = state.unit;
   }
 
@@ -551,7 +551,7 @@
     // Period filter in step 1 too (owner); the same choice as the Filter in step 2.
     const period = `<label class="field">Period
         <select id="my-period"><option value="">All periods</option>${data.units.map(u =>
-          `<option value="${esc(u.code)}"${u.code === state.unit ? ' selected' : ''}>${esc(u.label)}</option>`).join('')}</select>
+          `<option value="${esc(u.code)}"${u.code === state.unit ? ' selected' : ''}>${esc(unitNames.get(u.code))}</option>`).join('')}</select>
       </label>`;
     if (!state.myProgram) {
       $('course-list').innerHTML = `<div class="step1">${progs}<p class="pc-intro">Choose your program to see its courses.</p>` +
