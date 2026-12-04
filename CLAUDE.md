@@ -118,7 +118,7 @@ Undergraduate Programs. The root `index.html` and `admin.html` only redirect to 
   (ticks it), and a mandatory block dragged back to the list removes it. A ticked or dropped course with several sections
   shows its sections as a list (as in step 2, `state.pickFixed`, not saved) and is added only when a section is picked; the first section shows dashed on the timetable straight away (both steps); pointing at one shows it dashed on the timetable; after picking, a dropdown changes it.
   **Colours by type** (`typeColors`): mandatory courses Verde Licenciaturas `#6CC9CC`, electives
-  brand orange `#ED9438` (Inovação; purple is the Master colour in the brand book) (blocks, chips, exam chips, steps, list; tokens `--mand*`/`--elec*`; blue only for buttons and commands), instead of one colour per course; overlaps stay red.
+  light orange `#F5B26E` (a lighter tone of brand orange Inovação `#ED9438`, owner; purple is the Master colour in the brand book) (blocks, chips, exam chips, steps, list; tokens `--mand*`/`--elec*`; blue only for buttons and commands), instead of one colour per course; overlaps stay red.
   **Chips and solid blocks** (owner's choice "B + 2", Dec 2026, CSS at the end of `styles.css`): "Your courses"
   are one strip of outlined chips (short name + section, ⚠ and red outline on overlap, lock or ×); grid blocks are
   filled with the type colour (text colour = third value in `TYPE_COLORS`), overlapping blocks solid raspberry.
