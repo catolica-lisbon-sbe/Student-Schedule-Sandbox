@@ -1294,3 +1294,5 @@ a { color: var(--blue-ink); }
 .step1 { min-width: 0; }
 .step1 .field, #my-program { min-width: 0; max-width: 100%; }
 #my-program { width: 100%; text-overflow: ellipsis; }
+/* Undergraduate electives a bit lighter than on Master (owner). */
+:root[data-site="undergraduate"] { --elec: #F8C890; --elec-tint: #FEF6EC; }

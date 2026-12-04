@@ -107,7 +107,7 @@ Undergraduate Programs. The root `index.html` and `admin.html` only redirect to 
 - **Master = same new design (owner, 5 Dec 2026, "apply the same changes to master"):** `master/index.html` is the
   undergraduate page with `data-site="master"` and the "Master Programs" tag; `js/site.js` gives master the same flags
   (`twoSteps`, `trim`, `typeColors`, `fullNames`). Mandatory courses are **Master purple `#B78BFC`** there (green on
-  undergraduate); electives light orange on both. The new-design CSS uses `[data-site]` (both sites); only the accent
+  undergraduate); electives light orange (`#F5B26E` on master, lighter `#F8C890` on undergraduate). The new-design CSS uses `[data-site]` (both sites); only the accent
   tokens (`--purple*` green on undergraduate, `--mand*` purple on master) differ. Electives on master = `ELEC_MSC_MAN`.
 - **Two steps (both sites since 5 Dec; first built on undergraduate, `twoSteps` in `js/site.js`, Dec 2026):** step 1 = the student picks their
   program (or "All programs": every program's courses) and ticks the program courses Student Affairs enrolled them in, with their section (a missing
