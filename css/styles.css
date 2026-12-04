@@ -1279,3 +1279,5 @@ a { color: var(--blue-ink); }
 /* "EXAMS" set like the panel titles ("WEEKLY TIMETABLE"): 12px mono capitals, semibold, black, thin blue line. */
 [data-site="undergraduate"] .ex-season h4 { font-size: 12px; font-weight: 600; letter-spacing: .06em; color: var(--text); padding: 0 0 7px; }
 [data-site="undergraduate"] .ex-season h4 small { font-size: 12px; font-weight: 600; letter-spacing: .06em; }
+/* More room between the step arrows and the list under them (owner). */
+[data-site="undergraduate"] .stepper { padding-bottom: 14px; }
