@@ -548,12 +548,17 @@
         <select id="my-program"><option value="">Choose your program…</option><option value="${ALL_PROGRAMS}"${state.myProgram === ALL_PROGRAMS ? ' selected' : ''}>All programs</option>${ownPrograms.map(p =>
           `<option value="${esc(p.code)}"${p.code === state.myProgram ? ' selected' : ''}>${esc(p.label)}</option>`).join('')}</select>
       </label>`;
+    // Period filter in step 1 too (owner); the same choice as the Filter in step 2.
+    const period = `<label class="field">Period
+        <select id="my-period"><option value="">All periods</option>${data.units.map(u =>
+          `<option value="${esc(u.code)}"${u.code === state.unit ? ' selected' : ''}>${esc(u.label)}</option>`).join('')}</select>
+      </label>`;
     if (!state.myProgram) {
       $('course-list').innerHTML = `<div class="step1">${progs}<p class="pc-intro">Choose your program to see its courses.</p>` +
         `<button type="button" class="pc-skip" data-act="skip">I have no program courses: go to electives</button></div>`;
       return;
     }
-    const courses = data.courses.filter(inMyProgram);
+    const courses = data.courses.filter(c => inMyProgram(c) && (!state.unit || c.units.includes(state.unit)));
     const order = u => { const i = data.units.findIndex(x => x.code === u); return i < 0 ? 99 : i; };
     const groups = new Map();
     courses.slice().sort((a, b) => order(a.units[0]) - order(b.units[0]) || a.name.localeCompare(b.name)).forEach(c => {
@@ -591,8 +596,9 @@
     $('course-list').innerHTML = `<div class="step1">
       <p class="pc-error" id="pc-error" role="alert" hidden></p>
       ${progs}
+      ${period}
       <p class="pc-intro">${site.trim ? 'Tick your courses and section, then go to Electives.' : 'Tick the courses Student Affairs enrolled you in, and choose your section. They will be locked in every draft.'}</p>
-      ${[...groups].map(([period, cs]) => `<div class="list-divider">${esc(period)} · ${cs.length}</div>${cs.map(row).join('')}`).join('')}
+      ${[...groups].map(([name, cs]) => `<div class="list-divider">${esc(name)} · ${cs.length}</div>${cs.map(row).join('')}`).join('') || '<p class="cc-meta" style="padding:4px">No courses of your program in this period.</p>'}
     </div>`;
   }
 
@@ -1101,7 +1107,11 @@
   // Step 1: the program, the tick boxes and the section of each ticked course.
   $('course-list').addEventListener('change', e => {
     const t = e.target;
-    if (t.id === 'my-program') {
+    if (t.id === 'my-period') {
+      state.unit = t.value;
+      if ($('unit')) $('unit').value = state.unit;
+      update();
+    } else if (t.id === 'my-program') {
       state.myProgram = t.value;
       // Courses of another program are unticked.
       [...state.fixed.keys()].forEach(code => { if (!inMyProgram(data.byCode.get(code))) state.fixed.delete(code); });

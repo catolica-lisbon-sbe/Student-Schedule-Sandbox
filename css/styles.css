@@ -1292,8 +1292,8 @@ a { color: var(--blue-ink); }
 @media screen { :root[data-site="master"][data-theme="dark"] { --mand-ink: #CDB0FF; --mand-tint: #2E2445; } }
 /* Step 1 program list: long program names (Master) never widen the panel. */
 .step1 { min-width: 0; }
-.step1 .field, #my-program { min-width: 0; max-width: 100%; }
-#my-program { width: 100%; text-overflow: ellipsis; }
+.step1 .field, #my-program, #my-period { min-width: 0; max-width: 100%; }
+#my-program, #my-period { width: 100%; text-overflow: ellipsis; }
 /* Undergraduate electives in light pink (owner, trying it). */
 :root[data-site="undergraduate"] { --elec: #F4AECB; --elec-ink: #A3376A; --elec-tint: #FDF0F5; }
 @media screen { :root[data-site="undergraduate"][data-theme="dark"] { --elec-ink: #F7BFD6; --elec-tint: #3A2230; } }

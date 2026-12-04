@@ -100,7 +100,7 @@ Undergraduate Programs. The root `index.html` and `admin.html` only redirect to 
 - **Trimmed page (undergraduate only, `trim` in `js/site.js`, Dec 2026, owner: "only what's needed, like
   Japanese design"):** quiet section titles (mono label over a thin blue line, no blue bars); "Weekly timetable"
   as the timetable title; header text as on Master (below); Print / PDF and Clear all stay as
-  buttons beside the stamp (owner put them back); search plus one "Filter" button for Period and Program; tiles show
+  buttons beside the stamp (owner put them back); search, a Period dropdown always shown (owner, Dec 2026) and a "Filter" button for Program; tiles show
   short name and section only (full name on hover, exams only in the exam lists); the banner appears only
   when something is wrong (overlaps, missing sections); no "Press + Add…" hint; no "Times to be confirmed" (removed by the owner); no "No exam date found for …" line; footer "**Disclaimer:** This is a beta planning tool, not an enrollment platform. Timetables are subject to changes. Always confirm on the official platforms." (owner's words), shown quietly (mono "DISCLAIMER" label, muted text, no tinted band); step 1 says
   "Tick your courses and section, then go to Electives." Master has the same trimmed page since 5 Dec 2026.
@@ -110,7 +110,7 @@ Undergraduate Programs. The root `index.html` and `admin.html` only redirect to 
   undergraduate); electives light orange (`#F5B26E` on master, light pink `#F4AECB` on undergraduate, owner trying it). The new-design CSS uses `[data-site]` (both sites); only the accent
   tokens (`--purple*` green on undergraduate, `--mand*` purple on master) differ. Electives on master = `ELEC_MSC_MAN`.
 - **Two steps (both sites since 5 Dec; first built on undergraduate, `twoSteps` in `js/site.js`, Dec 2026):** step 1 = the student picks their
-  program (or "All programs": every program's courses) and ticks the program courses Student Affairs enrolled them in, with their section (a missing
+  program (and a Period dropdown, the same choice as step 2's) (or "All programs": every program's courses) and ticks the program courses Student Affairs enrolled them in, with their section (a missing
   section blocks going on); those courses are **locked** (padlock, no ×, not draggable) and shared by
   **every draft** (`fixed`, `myProgram`, `step` in the saved data). Step 2 = course list (a **tick box** on each card instead of "+ Add", owner's choice; ticking a course with several
   sections shows them, added on pick; unticking removes) with "Electives"
