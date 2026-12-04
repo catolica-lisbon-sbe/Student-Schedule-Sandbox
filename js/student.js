@@ -19,7 +19,8 @@
     ['#05217F', '#E2E6F2'], ['#5744DE', '#E9E6FB'],
   ];
   // site.typeColors: program courses in Institutional Blue, electives in Verde Licenciaturas.
-  const TYPE_COLORS = { program: ['#0061FF', '#E5EFFF'], elective: ['#6CC9CC', '#E2F5F5'] };
+  // Third value = text on the solid colour (grid blocks are filled on undergraduate).
+  const TYPE_COLORS = { program: ['#0061FF', '#E5EFFF', '#FFFFFF'], elective: ['#6CC9CC', '#E2F5F5', '#0B3D3E'] };
   function colorFor(sel, locked) {
     if (site.typeColors) return locked ? TYPE_COLORS.program : TYPE_COLORS.elective;
     return COLORS[(sel ? sel.color : freeColor()) % COLORS.length];
@@ -713,7 +714,7 @@
           const height = (end - start) / SPAN * 100;
           const left = lane / lanes * 100;
           const width = 100 / lanes;
-          const place = `top:calc(${top}% + 1px);height:calc(${height}% - 2px);left:calc(${left}% + 2px);width:calc(${width}% - 4px);--ev-fg:${e.color[0]};--ev-bg:${e.color[1]}`;
+          const place = `top:calc(${top}% + 1px);height:calc(${height}% - 2px);left:calc(${left}% + 2px);width:calc(${width}% - 4px);--ev-fg:${e.color[0]};--ev-bg:${e.color[1]};--ev-on:${e.color[2] || '#FFFFFF'}`;
           if (it.ghost) {
             // A section being tried: dashed, with its short name, section and whether it fits.
             html += `<div class="event ghost${e.fits ? '' : ' bad'}" style="${place}"><b>${esc(courseTitle(e.course))} · ${esc(sectionLabel(s))} ${e.fits ? '✓' : '⚠'}</b></div>`;

@@ -1139,3 +1139,36 @@ a { color: var(--blue-ink); }
 .filter-fields select { text-overflow: ellipsis; }
 /* "Times to be confirmed" once per exam list, on the right of its heading. */
 .ex-season h4 .tbc { float: right; color: var(--muted); }
+
+/* ---------- Chips and solid blocks (undergraduate, owner's choice "B + 2", Dec 2026) ---------- */
+/* Your courses: one compact strip of chips (course colour outline, short name + section). */
+[data-site="undergraduate"] .tiles { display: flex; flex-wrap: wrap; gap: 6px; }
+[data-site="undergraduate"] .tile {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 6px 4px 9px; font-size: 13px;
+  background: var(--surface); border: 1.5px solid var(--course-color); border-left-width: 1.5px; border-radius: var(--radius);
+}
+[data-site="undergraduate"] .tile > b { font-size: 13px; white-space: nowrap; }
+[data-site="undergraduate"] .tile .one { margin: 0; font-weight: 400; color: var(--text-2); white-space: nowrap; }
+[data-site="undergraduate"] .tile .dd-btn {
+  width: auto; margin: 0; padding: 1px 4px; gap: 5px; border-color: transparent; background: none; color: var(--text-2);
+}
+[data-site="undergraduate"] .tile .dd-btn:hover { border-color: var(--border); }
+[data-site="undergraduate"] .tile .dd-btn.pending { border-color: var(--purple-ink); color: var(--text); }
+[data-site="undergraduate"] .tile-info, [data-site="undergraduate"] .tile-note { display: none; }
+[data-site="undergraduate"] .tile.conflict { box-shadow: none; border-color: var(--red); }
+[data-site="undergraduate"] .tile.conflict > b { color: var(--red-ink); }
+[data-site="undergraduate"] .tile.conflict > b::before { content: "⚠ "; }
+[data-site="undergraduate"] .tile-x, [data-site="undergraduate"] .tile-lock { position: static; order: 9; flex: none; }
+[data-site="undergraduate"] .tile-x { width: 18px; height: 18px; background: none; }
+[data-site="undergraduate"] .tile .sec-list { left: -2px; }
+/* Grid: blocks filled with the type colour (program blue, electives green), text in its pair. */
+[data-site="undergraduate"] .event:not(.ghost) { background: var(--ev-fg); color: var(--ev-on); border-left: 0; }
+[data-site="undergraduate"] .event:not(.ghost) b { color: inherit; }
+[data-site="undergraduate"] .event .ev-lock { color: inherit; opacity: .85; }
+[data-site="undergraduate"] .event.clash:not(.ghost) { background: var(--red); color: #FFFFFF; box-shadow: none; }
+[data-site="undergraduate"] .event.clash .warn { color: inherit; }
+@media screen {
+  :root[data-theme="dark"][data-site="undergraduate"] .tile { background: var(--surface); }
+  :root[data-theme="dark"][data-site="undergraduate"] .event:not(.ghost):not(.clash) { background: var(--ev-fg); }
+  :root[data-theme="dark"][data-site="undergraduate"] .event.clash:not(.ghost) { background: var(--red); }
+}

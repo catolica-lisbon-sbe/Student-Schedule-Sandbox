@@ -112,7 +112,10 @@ Undergraduate Programs. The root `index.html` and `admin.html` only redirect to 
   first, then "Other courses" (a course can be compulsory in one program and elective in another).
   "Your program · Edit" in the step bar reopens step 1.
   **Colours by type** (`typeColors`): program courses Institutional Blue `#0061FF`, electives Verde
-  Licenciaturas `#6CC9CC` (blocks, tiles, exam chips), instead of one colour per course; overlaps stay red. Master still has the single list.
+  Licenciaturas `#6CC9CC` (blocks, tiles, exam chips), instead of one colour per course; overlaps stay red.
+  **Chips and solid blocks** (owner's choice "B + 2", Dec 2026, CSS at the end of `styles.css`): "Your courses"
+  are one strip of outlined chips (short name + section, ⚠ and red outline on overlap, lock or ×); grid blocks are
+  filled with the type colour (text colour = third value in `TYPE_COLORS`), overlapping blocks solid raspberry. Master still has the single list.
 - Some notes below describe the old pages (e.g. "added courses pinned at the top"); the preview and new versions differ:
   "Your courses" tiles above the timetable, and added courses also stay in the course list with a black
   "Added ✓" / "Remove ✕" button; section lists never grow wider than the course card. Subtitle, in bold:
