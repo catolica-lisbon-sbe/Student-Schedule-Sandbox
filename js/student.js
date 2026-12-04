@@ -20,8 +20,9 @@
   ];
   // site.typeColors: program courses in Institutional Blue, electives in Verde Licenciaturas.
   // Third value = text on the solid colour (grid blocks are filled on undergraduate).
-  // Mandatory = Verde Licenciaturas, electives = Master purple; blue is kept for buttons and commands.
-  const TYPE_COLORS = { program: ['#6CC9CC', '#E2F5F5', '#0B3D3E'], elective: ['#B78BFC', '#F1E9FE', '#2A1458'] };
+  // Mandatory = Verde Licenciaturas, electives = brand orange (Inovação #ED9438; purple is the Master
+  // colour in the brand book); blue is kept for buttons and commands.
+  const TYPE_COLORS = { program: ['#6CC9CC', '#E2F5F5', '#0B3D3E'], elective: ['#ED9438', '#FDF0E1', '#131313'] };
   function colorFor(sel, locked) {
     if (site.typeColors) return locked ? TYPE_COLORS.program : TYPE_COLORS.elective;
     return COLORS[(sel ? sel.color : freeColor()) % COLORS.length];

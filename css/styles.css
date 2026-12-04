@@ -1223,11 +1223,11 @@ a { color: var(--blue-ink); }
 @media screen { :root[data-theme="dark"] .step.on { background: var(--st); } }
 
 /* ---------- Mandatory green, electives purple (undergraduate, owner, Dec 2026) ---------- */
-/* Blue stays for buttons and commands; mandatory courses are Verde Licenciaturas, electives Master
-   purple, everywhere: steps, list, chips, timetable blocks (TYPE_COLORS) and exam chips. */
+/* Blue stays for buttons and commands; mandatory courses are Verde Licenciaturas, electives brand orange
+   (Inovação #ED9438; purple is the Master colour), everywhere: steps, list, chips, timetable blocks (TYPE_COLORS) and exam chips. */
 :root { --mand: #6CC9CC; --mand-ink: #1F7F82; --mand-tint: #E2F5F5; --mand-on: #0B3D3E;
-  --elec: #B78BFC; --elec-ink: #6E45D6; --elec-tint: #F1E9FE; --elec-on: #2A1458; }
-@media screen { :root[data-theme="dark"] { --mand-ink: #8FDCDE; --mand-tint: #183A3B; --elec-ink: #CDB0FF; --elec-tint: #2E2445; } }
+  --elec: #ED9438; --elec-ink: #9A5A12; --elec-tint: #FDF0E1; --elec-on: #131313; }
+@media screen { :root[data-theme="dark"] { --mand-ink: #8FDCDE; --mand-tint: #183A3B; --elec-ink: #F5B26B; --elec-tint: #3A2A17; } }
 .step[data-step="1"] { --st: var(--mand); --st-ink: var(--mand-ink); --st-tint: var(--mand-tint); --st-on: var(--mand-on); }
 .step[data-step="2"] { --st: var(--elec); --st-ink: var(--elec-ink); --st-tint: var(--elec-tint); --st-on: var(--elec-on); }
 .step[data-step="2"] { padding-left: 26px; }
