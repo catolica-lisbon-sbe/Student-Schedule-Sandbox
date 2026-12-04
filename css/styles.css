@@ -1283,3 +1283,7 @@ a { color: var(--blue-ink); }
 [data-site="undergraduate"] .stepper { padding-bottom: 14px; }
 /* A finished step stays in its full colour, without a tick (owner). */
 .step.done { background: var(--st); color: var(--st-on); }
+/* A finished Mandatory step shows a padlock: those courses are now locked (owner). */
+.step-lock { display: none; position: relative; z-index: 1; }
+.step.done .step-lock { display: inline-flex; }
+.step-lock .lock-ic { width: 13px; height: 13px; }

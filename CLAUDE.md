@@ -110,7 +110,7 @@ Undergraduate Programs. The root `index.html` and `admin.html` only redirect to 
   **every draft** (`fixed`, `myProgram`, `step` in the saved data). Step 2 = course list (a **tick box** on each card instead of "+ Add", owner's choice; ticking a course with several
   sections shows them, added on pick; unticking removes) with "Electives"
   first, then "Other courses" (a course can be compulsory in one program and elective in another).
-  The panel is titled "All courses" (drafts panel: "Your drafts"); the stepper shows two chevron arrows ("Mandatory" green → "Electives" orange, no numbers; current and finished steps filled in their colour (no ✓); the colours of their
+  The panel is titled "All courses" (drafts panel: "Your drafts"); the stepper shows two chevron arrows ("Mandatory" green → "Electives" orange, no numbers; current and finished steps filled in their colour; a finished Mandatory step shows a padlock; the colours of their
   timetable blocks); elective cards use the same template as the step-1 rows (ticked = white, green outline).
   No "Lock and add electives" button (owner). Motion "D": when the page opens the two arrows slide in one after the
   other, then stay still (owner tried a progress fill and a sweep, rejected). Labels in mono capitals, fixed 40px height. Clicking Electives goes on (blocked while a section is missing).
