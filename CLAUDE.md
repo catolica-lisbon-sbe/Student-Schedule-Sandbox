@@ -87,7 +87,7 @@ Undergraduate Programs. The root `index.html` and `admin.html` only redirect to 
   (**no email**, `js/studio.js` scrambles the name), and DS motion (new tile pops in, "Added" draws its
   check, a new overlap block pulses once, menus grow in, toast slides up; nothing moves under reduced
   motion). Not taken: ToolHeader breadcrumb/version, legend, DS overlap colours, ">_" favicon.
-- New versions only: the **draft stamp** is the preview's purple hand-drawn box again (owner went back to it, Dec 2026; green on Undergraduate; default name "Draft name");
+- New versions only: the **draft stamp** is the preview's hand-drawn box again, in black (off-white in dark) (owner, Dec 2026; default name "Draft name"); on Undergraduate "Clear all" also clears the locked program courses and returns to step 1 (Undo restores them);
   subtitle "Plan classes and exams, compare
   options, avoid overlaps." + bold "This tool is for planning only: you still need to enroll on Fenix." (owner's words); the overlap summary banner
   sits **under** the timetables; there is **no exam-overlap banner** (the exam list and tiles already show

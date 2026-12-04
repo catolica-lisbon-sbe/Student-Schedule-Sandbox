@@ -1196,11 +1196,16 @@
     if (toast) toast.remove();
   }
   $('clear-all').addEventListener('click', () => {
-    if (!state.selections.size) return;
+    // Two steps (undergraduate): "Clear all" also clears the locked program courses and goes
+    // back to step 1, so the timetable really is empty (they are shared by every draft).
+    const withFixed = site.twoSteps && state.fixed.size > 0;
+    if (!state.selections.size && !withFixed) return;
     hideUndo();
     const draft = currentDraft();
-    undo = { draft, selections: new Map(draft.selections), timer: setTimeout(hideUndo, 7000) };
+    undo = { draft, selections: new Map(draft.selections), timer: setTimeout(hideUndo, 7000),
+      fixed: withFixed ? new Map(state.fixed) : null, step: state.step };
     draft.selections.clear();
+    if (withFixed) { state.fixed.clear(); state.step = 1; }
     state.picking = state.open = '';
     state.preview = null;
     update();
@@ -1215,6 +1220,10 @@
       // Courses added since the clear stay; the cleared ones come back with their sections and colours.
       if (u && state.drafts.includes(u.draft)) {
         u.selections.forEach((sel, code) => { if (!u.draft.selections.has(code)) u.draft.selections.set(code, sel); });
+        if (u.fixed) {
+          u.fixed.forEach((sel, code) => { if (!state.fixed.has(code)) state.fixed.set(code, sel); });
+          state.step = u.step;
+        }
         update();
       }
     });
