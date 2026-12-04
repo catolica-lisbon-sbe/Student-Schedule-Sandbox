@@ -127,7 +127,7 @@ Undergraduate Programs. The root `index.html` and `admin.html` only redirect to 
   in the site colour (purple on master, green on undergraduate; owner tried orange and pink first) (blocks, chips, exam chips, steps, list; tokens `--mand*`/`--elec*`; blue only for buttons and commands), instead of one colour per course; overlaps stay red.
   **Chips and solid blocks** (owner's choice "B + 2", Dec 2026, CSS at the end of `styles.css`): "Your courses"
   are one strip of outlined chips (short name + section, ⚠ and red outline on overlap, lock or ×); grid blocks are
-  filled with the type colour (text colour = third value in `TYPE_COLORS`), overlapping blocks solid raspberry.
+  filled with the type colour (text colour = third value in `TYPE_COLORS`), overlapping blocks raspberry stripes (`#CC4A59`/`#B83E4D`, owner's choice "E").
   Exam chips look like the "Your courses" chips (outlined in the type colour, same padlock/× rule, red outline on a same-day exam; the ⚠ only on the date).
   Blocks show the **full course name** (`fullNames` in `js/site.js`, up to three lines, 11px).
 - Some notes below describe the old pages (e.g. "added courses pinned at the top"); the preview and new versions differ:

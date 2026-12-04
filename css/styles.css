@@ -1161,12 +1161,13 @@ a { color: var(--blue-ink); }
 [data-site] .event:not(.ghost) { background: var(--ev-fg); color: var(--ev-on); border-left: 0; }
 [data-site] .event:not(.ghost) b { color: inherit; }
 [data-site] .event .ev-lock { color: inherit; opacity: .85; }
-[data-site] .event.clash:not(.ghost) { background: var(--red); color: #FFFFFF; box-shadow: none; }
+/* Overlapping classes: raspberry stripes (owner's choice "E", Dec 2026). */
+[data-site] .event.clash:not(.ghost) { background: repeating-linear-gradient(135deg, #CC4A59 0 6px, #B83E4D 6px 12px); color: #FFFFFF; box-shadow: none; }
 [data-site] .event.clash .warn { color: inherit; }
 @media screen {
   :root[data-theme="dark"][data-site] .tile { background: var(--surface); }
   :root[data-theme="dark"][data-site] .event:not(.ghost):not(.clash) { background: var(--ev-fg); }
-  :root[data-theme="dark"][data-site] .event.clash:not(.ghost) { background: var(--red); }
+  :root[data-theme="dark"][data-site] .event.clash:not(.ghost) { background: repeating-linear-gradient(135deg, #CC4A59 0 6px, #B83E4D 6px 12px); }
 }
 .pc-row[draggable] { cursor: grab; }
 .pc-row.dragging { opacity: .4; }
