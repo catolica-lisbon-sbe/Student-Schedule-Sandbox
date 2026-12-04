@@ -971,17 +971,8 @@ a { color: var(--blue-ink); }
 /* The overlap summary sits under the timetables. */
 .tt-terms + .banner { margin: 14px 0 0; }
 
-/* Draft stamp: a black box drawn like an architect's sketch: straight lines that run past the
-   corners and cross there; the name and arrow in the same ink. */
-.stamp, .stamp-name { color: var(--sketch); }
-.stamp-name { -webkit-text-stroke: .5px currentColor; }
-.stamp::before, .stamp::after { display: none; }
-.stamp-arrow { border-right: 3px solid var(--sketch); border-bottom: 3px solid var(--sketch); }
-.stamp:focus-visible { outline: 2px solid var(--ring); outline-offset: 8px; }
-.stamp-box { position: absolute; left: -6px; top: -6px; width: calc(100% + 12px); height: calc(100% + 12px); overflow: visible; pointer-events: none; }
-.stamp-box line { stroke: var(--sketch); stroke-width: 2; stroke-linecap: butt; shape-rendering: crispEdges; }
-.stamp-box .b { transform: translateY(-7px); }
-.stamp-box .r { transform: translateX(-7px); }
+/* Draft stamp: as in the preview (owner went back to it, Dec 2026): the purple hand-drawn box,
+   green on undergraduate through the accent tokens. */
 
 /* "Brought to you by >_ Automation Studio" (design system StudioCredit, without the email). */
 .studio-credit {
