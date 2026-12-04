@@ -116,7 +116,7 @@ Undergraduate Programs. The root `index.html` and `admin.html` only redirect to 
   The steps are called "Mandatory" and "Electives"; the ✓ Mandatory tab reopens step 1. Mandatory courses show a padlock;
   in step 1 they also get a × (chips and blocks) to remove them, in step 2 they cannot be removed. In step 1 an unticked course can also be dragged onto the timetable
   (ticks it), and a mandatory block dragged back to the list removes it. A ticked or dropped course with several sections
-  shows its sections as a list (as in step 2, `state.pickFixed`, not saved) and is added only when a section is picked; pointing at one shows it dashed on the timetable; after picking, a dropdown changes it.
+  shows its sections as a list (as in step 2, `state.pickFixed`, not saved) and is added only when a section is picked; the first section shows dashed on the timetable straight away (both steps); pointing at one shows it dashed on the timetable; after picking, a dropdown changes it.
   **Colours by type** (`typeColors`): mandatory courses Verde Licenciaturas `#6CC9CC`, electives
   Master purple `#B78BFC` (blocks, chips, exam chips, steps, list; tokens `--mand*`/`--elec*`; blue only for buttons and commands), instead of one colour per course; overlaps stay red.
   **Chips and solid blocks** (owner's choice "B + 2", Dec 2026, CSS at the end of `styles.css`): "Your courses"

@@ -304,7 +304,9 @@
   function startPicking(code) {
     state.picking = code;
     state.open = '';
-    state.preview = null;
+    // The first section is tried on the timetable straight away (dashed), as in the preview.
+    const course = data.byCode.get(code);
+    state.preview = course && course.options.length ? { code, option: course.options[0].id } : null;
     update();
     const first = document.querySelector('.course-card.picking .sec');
     if (first) {
@@ -342,6 +344,15 @@
     if (!course || !course.options.length) return;
     if (on && !state.fixed.has(code) && course.options.length > 1) {
       state.pickFixed = code;          // added when the section is picked (addFixed)
+      // The first section shows dashed on the timetable straight away, with the focus on it.
+      state.preview = { code, option: course.options[0].id };
+      update();
+      const first = document.querySelector(`.pc-row[data-code="${CSS.escape(code)}"] .sec`);
+      if (first) {
+        first.closest('.pc-row').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        first.focus({ preventScroll: true });
+      }
+      return;
     } else if (on) {
       addFixed(code, firstOption(course));
       return;
