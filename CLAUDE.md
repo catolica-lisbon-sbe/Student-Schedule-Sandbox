@@ -77,6 +77,21 @@ Undergraduate Programs. The root `index.html` and `admin.html` only redirect to 
   Automation Studio design system (`01_PROJECTS\Design System\automation-studio-ds`) is applied here.
   Students see these addresses, so every push is visible to them. Admin pages use the same root code
   (checked 4 Dec: upload, Bullet load, "Preview in the student view").
+- **Design system on the new versions** (owner's choices, 4 Dec 2026; Sandbox is for students, so it may
+  differ from the staff tools): DS colours (white page, `#DADADA` borders, `#595959` muted, green `#0A8269`,
+  blue focus ring 2px at 2px), corners 4px controls / 8px containers, DS dark theme (charcoal `#18191C`,
+  cards `#212226`, header `#1E1F23`, blue `#3E98FF` fills with dark text: tokens `--on-blue`, `--header`,
+  `--on-header`), ThemeToggle (32px square moon/sun button at the header's top right, D key; same saved key),
+  small labels in **Geist Mono** uppercase (`vendor/fonts/geist-mono.woff2`, SIL OFL), StudioCredit footer
+  line "Brought to you by >_ Automation Studio © Católica Lisbon School of Business and Economics 2026"
+  (**no email**, `js/studio.js` scrambles the name), and DS motion (new tile pops in, "Added" draws its
+  check, a new overlap block pulses once, menus grow in, toast slides up; nothing moves under reduced
+  motion). Not taken: ToolHeader breadcrumb/version, legend, DS overlap colours, ">_" favicon.
+- New versions only: the **draft stamp** box is black ink, thick and sketchy like Tracinho (inline SVG lines
+  with a `#sketchy` turbulence filter, off-white in dark); subtitle "Plan classes and exams, compare
+  options, avoid overlaps." + bold "Planning only: you still enroll on Fenix."; the overlap summary banner
+  sits **under** the timetables; there is **no exam-overlap banner** (the exam list and tiles already show
+  same-day exams in red).
 - Some notes below describe the old pages (e.g. "added courses pinned at the top"); the preview and new versions differ:
   "Your courses" tiles above the timetable, and added courses also stay in the course list with a black
   "Added ✓" / "Remove ✕" button; section lists never grow wider than the course card. Subtitle, in bold:

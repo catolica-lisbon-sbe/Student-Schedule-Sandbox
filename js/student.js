@@ -426,8 +426,8 @@
     const what = n === 1 ? slotText(course.options[0]) : `${n} sections`;
     const added = state.selections.has(course.code);
     const btn = added
-      ? `<button class="add-btn is-added" data-act="remove" aria-label="Remove ${esc(course.name)}">` +
-        `<span class="when-idle">Added ✓</span><span class="when-hover">Remove ✕</span></button>`
+      ? `<button class="add-btn is-added${fresh.has(course.code) ? ' just-added' : ''}" data-act="remove" aria-label="Remove ${esc(course.name)}">` +
+        `<span class="when-idle">Added<svg class="ck" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span class="when-hover">Remove ✕</span></button>`
       : `<button class="add-btn" data-act="add" aria-label="Add ${esc(course.name)}">+ Add</button>`;
     return `<article class="course-card${added ? ' is-added' : ''}"${added ? '' : ' draggable="true"'} data-code="${esc(course.code)}">
       <div class="cc-head">
@@ -481,7 +481,7 @@
       ? [...new Set(entry.option.sections.flatMap(s => s.studentNotes))].map(n => `<span class="tile-note" title="${esc(n)}">ℹ ${esc(n)}</span>`).join('')
       : '';
 
-    return `<article class="tile${mine.length ? ' conflict' : ''}${open ? ' open' : ''}" data-code="${esc(course.code)}"
+    return `<article class="tile${fresh.has(course.code) ? ' enter' : ''}${mine.length ? ' conflict' : ''}${open ? ' open' : ''}" data-code="${esc(course.code)}"
         style="--course-color:${entry.color[0]};--course-bg:${entry.color[1]}">
       <button type="button" class="tile-x" data-act="remove" title="Remove ${esc(course.name)}" aria-label="Remove ${esc(course.name)}">×</button>
       <b>${esc(courseTitle(course))}</b>
@@ -578,7 +578,7 @@
           const fading = ghost && ghost.course === e.course;
           // Only the short name fits; section, time and room are in the tooltip.
           const tip = `${e.course.name}\n${sectionLabel(s)} · ${timeRange(s)}${s.room ? ' · ' + s.room : ''}${clash ? '\n⚠ Overlaps with another class' : ''}`;
-          html += `<div class="event${clash ? ' clash' : ''}${fading ? ' fading' : ''}" title="${esc(tip)}" draggable="true" data-code="${esc(e.course.code)}" style="${place}">
+          html += `<div class="event${clash ? ' clash' : ''}${clash && pulse.has(s.id) ? ' pulse' : ''}${fading ? ' fading' : ''}" title="${esc(tip)}" draggable="true" data-code="${esc(e.course.code)}" style="${place}">
             <button class="ev-remove" data-code="${esc(e.course.code)}" title="Remove ${esc(e.course.name)} from my timetable" aria-label="Remove ${esc(e.course.name)}">×</button>
             <b>${clash && lanes === 1 ? '<span class="warn">⚠</span> ' : ''}${esc(courseTitle(e.course))}</b>
           </div>`;
@@ -687,15 +687,8 @@
     const res = E.findExamClashes(items);
     examInfo = { clashDates: res.clashDates, byDate: res.byDate, clashes: res.clashes, count: items.length };
 
-    // A banner only when two exams fall on the same day.
-    const banner = $('exam-banner');
-    const names = arr => [...new Set(arr.map(it => it.course.name))].map(esc).join(', ');
-    banner.hidden = !res.clashes.length;
-    if (res.clashes.length) {
-      banner.className = 'banner bad';
-      banner.innerHTML = `<strong>⚠ ${res.clashes.length} day${res.clashes.length === 1 ? '' : 's'} with more than one exam.</strong>` +
-        `<ul>${res.clashes.map(c => `<li><b>${dayLabel(c.date)}</b>: ${names(c.items)}</li>`).join('')}</ul>`;
-    }
+    // No separate banner for exams on the same day (owner's choice, Dec 2026): the exam list
+    // already shows that day in red with ⚠, and the course tiles mark the exam in red.
 
     const without = list.filter(e => !E.examsForOption(e.course, e.option, examLink.byCode.get(e.course.code) || []).length)
       .map(e => e.course.name);
@@ -723,16 +716,25 @@
   // What was last drawn, so trying a section redraws the timetable only.
   let drawn = { list: [], clashes: [] };
 
+  // Motion (design system): what changed since the last update gets a one-time animation:
+  // a newly added course's button and tile, and a newly found overlap block.
+  let fresh = new Set(), pulse = new Set(), prevAdded = null, prevClash = null;
+
   function update() {
     const list = entries();
     const clashes = findClashes(list);
     drawn = { list, clashes };
+    const added = new Set(state.selections.keys());
+    const clashIds = new Set(clashes.flatMap(c => [c.a.id, c.b.id]));
+    fresh = prevAdded ? new Set([...added].filter(c => !prevAdded.has(c))) : new Set();
+    pulse = prevClash ? new Set([...clashIds].filter(i => !prevClash.has(i))) : new Set();
     renderExams(list);
     renderList(list);
     renderMine(list, clashes);
     renderTimetable(list, clashes);
     renderBanner(list, clashes);
     renderDrafts();
+    prevAdded = added; prevClash = clashIds; fresh = new Set(); pulse = new Set();
     $('switch-count').textContent = state.selections.size ? `(${state.selections.size})` : '';
     $('show-timetable').classList.toggle('has-clash', clashes.length > 0 || examInfo.clashes.length > 0);
     persist();

@@ -1,6 +1,7 @@
 Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)
 Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
 Copyright (c) 2010, NHN Corporation (http://www.nhncorp.com),
+Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font)
 with Reserved Font Name Nanum, Naver Nanum, NanumGothic, Naver
 NanumGothic, NanumMyeongjo, Naver NanumMyeongjo, NanumBrush, Naver
 NanumBrush, NanumPen, Naver NanumPen. (Nanum Pen Script, nanum-pen-script.woff2,

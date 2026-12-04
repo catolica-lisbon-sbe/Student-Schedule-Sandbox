@@ -1,7 +1,7 @@
 /*
  * Light / dark theme, shared by both pages.
  * Loaded in <head> so the page is drawn in the right colours straight away.
- * Default = the device's setting; the header button saves the student's own choice
+ * Default = the device's setting; the header button (or the D key) saves the student's own choice
  * in localStorage (scheduleSandbox.theme = 'light' | 'dark').
  */
 (function () {
@@ -9,9 +9,10 @@
   const root = document.documentElement;
   const system = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 
-  const MOON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M6.2 1.2a6.8 6.8 0 1 0 8.6 8.6A5.6 5.6 0 0 1 6.2 1.2z"/></svg>';
-  const SUN = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="currentColor"/>' +
-    '<path stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M8 .9v1.8M8 13.3v1.8M.9 8h1.8M13.3 8h1.8M3 3l1.3 1.3M11.7 11.7 13 13M3 13l1.3-1.3M11.7 4.3 13 3"/></svg>';
+  // Lucide "moon" and "sun" (ISC licence): outline icons, 2px strokes.
+  const ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">';
+  const MOON = ICON + '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+  const SUN = ICON + '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
 
   function saved() {
     try { return localStorage.getItem(KEY); } catch (e) { return null; }
@@ -23,19 +24,26 @@
     return system && system.matches ? 'dark' : 'light';
   }
 
-  // The button names the theme it switches to.
-  function updateButton() {
+  // The button shows the theme it switches to (design system ThemeToggle): a moon in light, a sun in dark.
+  function updateButton(turn) {
     const btn = document.getElementById('theme-toggle');
     if (!btn) return;
     const dark = root.dataset.theme === 'dark';
-    btn.innerHTML = dark ? `${SUN}<span>Light</span>` : `${MOON}<span>Dark</span>`;
-    btn.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
-    btn.setAttribute('aria-label', btn.title);
+    btn.innerHTML = dark ? SUN : MOON;
+    btn.title = dark ? 'Switch to light theme (D)' : 'Switch to dark theme (D)';
+    btn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+    if (turn) btn.firstChild.classList.add('turn-in');
   }
 
-  function apply(theme) {
+  function apply(theme, turn) {
     root.dataset.theme = theme;
-    updateButton();
+    updateButton(turn);
+  }
+
+  function toggle() {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem(KEY, next); } catch (e) { /* private mode: still switches */ }
+    apply(next, true);
   }
 
   apply(chosen());
@@ -49,10 +57,14 @@
     const btn = document.getElementById('theme-toggle');
     if (!btn) return;
     updateButton();
-    btn.addEventListener('click', () => {
-      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-      try { localStorage.setItem(KEY, next); } catch (e) { /* private mode: still switches */ }
-      apply(next);
+    btn.addEventListener('click', toggle);
+    // The D key switches the theme anywhere outside a text field.
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'd' && e.key !== 'D') return;
+      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+      const t = e.target;
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      toggle();
     });
   });
 })();

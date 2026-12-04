@@ -7,23 +7,24 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <meta name="color-scheme" content="light dark">
-<link rel="stylesheet" href="../css/styles.css?v=20261204a">
-<script src="../js/site.js?v=20261204a"></script>
-<script src="../js/theme.js?v=20261204a"></script>
+<link rel="stylesheet" href="../css/styles.css?v=20261204b">
+<script src="../js/site.js?v=20261204b"></script>
+<script src="../js/theme.js?v=20261204b"></script>
 </head>
 <body>
+<svg class="svg-defs" aria-hidden="true" focusable="false"><filter id="sketchy" x="-10%" y="-20%" width="120%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></svg>
 <header class="app-header">
   <div class="inner">
     <div class="header-tabs">
-      <button id="theme-toggle" class="theme-toggle" type="button"></button>
       <span class="beta-tab" title="This is an early version: information may contain errors">Beta version</span>
     </div>
     <img class="logo" src="../assets/logo-clsbe-seal-white.svg" alt="Católica Lisbon School of Business &amp; Economics" width="240" height="70">
     <div class="title">
       <span class="kicker">Master Programs</span>
       <h1>Schedule Sandbox</h1>
-      <p><span class="sub-intro">Plan your classes and exams, try different schedule options, and avoid overlaps before enrollment.<br></span><strong>This does not replace your enrollment on Fenix.</strong></p>
+      <p><span class="sub-intro">Plan classes and exams, compare options, avoid overlaps.<br></span><strong>Planning only: you still enroll on Fenix.</strong></p>
     </div>
+    <button id="theme-toggle" class="theme-toggle" type="button"></button>
   </div>
 </header>
 
@@ -44,7 +45,7 @@
       <div class="tt-toolbar">
         <div class="draft">
           <button id="draft-stamp" class="stamp" aria-haspopup="true" aria-expanded="false" title="Your drafts: switch, create, rename">
-            <span class="stamp-name" id="draft-name"></span><span class="stamp-arrow" aria-hidden="true"></span>
+            <span class="stamp-name" id="draft-name"></span><span class="stamp-arrow" aria-hidden="true"></span><svg class="stamp-box" aria-hidden="true" focusable="false"><g filter="url(#sketchy)"><line x1="0%" y1="9%" x2="100%" y2="6%"/><line x1="1%" y1="92%" x2="99%" y2="94%"/><line x1="4%" y1="0%" x2="3%" y2="100%"/><line x1="97%" y1="2%" x2="96%" y2="100%"/><line class="ghost" x1="3%" y1="13%" x2="96%" y2="11%"/><line class="ghost" x1="93%" y1="8%" x2="94%" y2="96%"/></g></svg>
           </button>
           <div id="draft-menu" class="draft-menu" role="menu" hidden></div>
         </div>
@@ -82,14 +83,13 @@
       <div class="bar">Preview of Weekly Timetable and Exam Calendar</div>
       <div class="tt-inner">
         <div class="print-only print-head">
-          <div class="stamp print-stamp"><span class="stamp-name" id="print-draft"></span></div>
+          <div class="stamp print-stamp"><span class="stamp-name" id="print-draft"></span><svg class="stamp-box" aria-hidden="true" focusable="false"><g filter="url(#sketchy)"><line x1="0%" y1="9%" x2="100%" y2="6%"/><line x1="1%" y1="92%" x2="99%" y2="94%"/><line x1="4%" y1="0%" x2="3%" y2="100%"/><line x1="97%" y1="2%" x2="96%" y2="100%"/><line class="ghost" x1="3%" y1="13%" x2="96%" y2="11%"/><line class="ghost" x1="93%" y1="8%" x2="94%" y2="96%"/></g></svg></div>
           <h2 style="margin:0;color:#0061FF">My timetable</h2>
           <p id="print-week" style="margin:2px 0 8px"></p>
         </div>
-        <div id="banner" class="banner" role="status"></div>
-        <div id="exam-banner" class="banner" role="status" hidden></div>
         <div class="day-tabs" id="day-tabs" role="tablist" aria-label="Day"></div>
         <div class="tt-terms" id="timetable"></div>
+        <div id="banner" class="banner" role="status"></div>
         <p class="hint">Press “+ Add” on a course, or drag it onto the timetable, to add it; a course with several sections asks for its section first. Point at a section to try it on the timetable before you choose. To remove a course, use its × or drag a class back to the course list. Start by adding the courses in which you were pre-enrolled by Master Affairs. Red means two classes happen at the same time.</p>
         <p class="hint" id="exam-note"></p>
         <div class="print-only print-list" id="print-list"></div>
@@ -102,12 +102,14 @@
   <div class="beta-note" role="note">
     <strong>Disclaimer:</strong> Schedule Sandbox is a beta planning tool, created for your convenience. It does not enroll you in anything. Use it to plan your enrollment on the official platforms, and always check the information against the official class timetable and exam calendar. The timetables shown are not binding and may change later.
   </div>
+  <p class="studio-credit">Brought to you by <span class="sc-studio"><svg class="prompt-mark" viewBox="33 42 96 78" aria-hidden="true" focusable="false"><g class="pm-arrow"><path transform="translate(33.3,42.2) scale(0.3616)" d="M26.8 0L0 26.8L80.6 107.3L0 187.9L26.8 214.6L134.1 107.3Z"/></g><rect class="pm-cursor" x="89" y="106" width="39.8" height="13.7"/></svg><span class="sc-name" data-scramble>Automation Studio</span></span> <span class="sc-copy">© Católica Lisbon School of Business and Economics 2026</span></p>
 </footer>
 
 <script src="data/timetable-data.js"></script>
 <script src="data/exam-data.js"></script>
-<script src="../js/parser.js?v=20261204a"></script>
-<script src="../js/exams.js?v=20261204a"></script>
-<script src="../js/student.js?v=20261204a"></script>
+<script src="../js/parser.js?v=20261204b"></script>
+<script src="../js/exams.js?v=20261204b"></script>
+<script src="../js/student.js?v=20261204b"></script>
+<script src="../js/studio.js?v=20261204b"></script>
 </body>
 </html>
