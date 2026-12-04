@@ -499,18 +499,18 @@
   function renderSteps() {
     const one = state.step === 1;
     $('stepper').innerHTML =
-      `<button type="button" class="step${one ? ' on' : ' done'}" data-step="1"${one ? ' aria-current="step"' : ''}>` +
-        `<span class="num">${one ? '1' : '✓'}</span><span class="st"><small>Step 1${one ? '' : ' · Edit'}</small>Mandatory</span></button>` +
+      `<button type="button" class="step${one ? ' on' : ' done'}" data-step="1"${one ? ' aria-current="step"' : ' title="Edit your mandatory courses"'}>` +
+        `<span class="num">${one ? '1' : '✓'}</span><span class="st">Mandatory</span></button>` +
       `<span class="step-arrow" aria-hidden="true">→</span>` +
       `<button type="button" class="step${one ? '' : ' on'}" data-step="2"${one ? '' : ' aria-current="step"'}>` +
-        `<span class="num">2</span><span class="st"><small>Step 2</small>Electives</span></button>`;
+        `<span class="num">2</span><span class="st">Electives</span></button>`;
     $('sidebar-bar').textContent = barText();
     $('sidebar').classList.toggle('step-1', one);
   }
 
   function barText() {
     if (!site.twoSteps) return 'Course List';
-    return state.step === 1 ? 'Step 1 · Mandatory' : 'Step 2 · Electives';
+    return 'Courses';   // the step tabs below say which step it is
   }
 
   // Step 1: the student's program, then its courses by period, each with a tick box and,

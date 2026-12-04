@@ -111,9 +111,9 @@ Undergraduate Programs. The root `index.html` and `admin.html` only redirect to 
   **every draft** (`fixed`, `myProgram`, `step` in the saved data). Step 2 = course list (a **tick box** on each card instead of "+ Add", owner's choice; ticking a course with several
   sections shows them, added on pick; unticking removes) with "Electives"
   first, then "Other courses" (a course can be compulsory in one program and elective in another).
-  The stepper shows two larger tabs ("STEP 1 / Mandatory" in blue → "STEP 2 / Electives" in green, the colours of their
+  The panel is titled "Courses"; the stepper shows two tabs ("1 Mandatory" in blue → "2 Electives" in green, no "Step n" text, the colours of their
   timetable blocks); elective cards use the same template as the step-1 rows (ticked = white, green outline).
-  The steps are called "Mandatory" and "Electives"; "Mandatory · Edit" reopens step 1. Mandatory courses show a padlock;
+  The steps are called "Mandatory" and "Electives"; the ✓ Mandatory tab reopens step 1. Mandatory courses show a padlock;
   in step 1 they also get a × (chips and blocks) to remove them, in step 2 they cannot be removed. In step 1 an unticked course can also be dragged onto the timetable
   (ticks it), and a mandatory block dragged back to the list removes it. A ticked or dropped course with several sections
   shows its sections as a list (as in step 2, `state.pickFixed`, not saved) and is added only when a section is picked; pointing at one shows it dashed on the timetable; after picking, a dropdown changes it.
