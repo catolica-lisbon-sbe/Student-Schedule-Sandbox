@@ -1261,3 +1261,19 @@ a { color: var(--blue-ink); }
   margin-right: 6px; font-family: var(--font-mono); font-size: 11px; font-weight: 500; text-transform: uppercase;
   letter-spacing: .08em; color: var(--text);
 }
+/* The step arrows show the way (owner, Dec 2026; no "Lock and add electives" button): in step 1 a light
+   sweeps across Mandatory, then Electives, and the Electives arrow nudges right, so it reads as
+   "do this, then go on". Nothing moves under reduced motion. */
+.step { position: relative; overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .stepper[data-step="1"] .step::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .55) 50%, transparent 70%);
+    transform: translateX(-100%); animation: step-sweep 3.2s var(--ease-studio) infinite;
+  }
+  .stepper[data-step="1"] .step[data-step="2"]::after { animation-delay: .45s; }
+  .stepper[data-step="1"] .step[data-step="2"] .st { animation: step-nudge 3.2s var(--ease-studio) .9s infinite; }
+}
+.step .st { display: inline-flex; }
+@keyframes step-sweep { 0% { transform: translateX(-100%); } 35%, 100% { transform: translateX(100%); } }
+@keyframes step-nudge { 0%, 30%, 100% { transform: none; } 12% { transform: translateX(5px); } 20% { transform: translateX(-1px); } }

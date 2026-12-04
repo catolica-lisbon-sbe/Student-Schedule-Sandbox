@@ -517,6 +517,7 @@
       `<span class="step-arrow" aria-hidden="true">→</span>` +
       `<button type="button" class="step${one ? '' : ' on'}" data-step="2"${one ? '' : ' aria-current="step"'}>` +
         `<span class="st">Electives</span></button>`;
+    $('stepper').dataset.step = state.step;
     $('sidebar-bar').textContent = barText();
     $('sidebar').classList.toggle('step-1', one);
   }
@@ -572,13 +573,11 @@
           <span><b>${esc(c.name)}</b><small>${n === 1 ? esc(slotText(c.options[0])) : `${n} sections`}</small></span></label>
         ${section}</div>`;
     };
-    const count = state.fixed.size;
-    // The button to go on sits at the top, right under the steps (owner's choice).
+    // No "Lock and add electives" button (owner): the step arrows lead on, the Electives one moves.
     $('course-list').innerHTML = `<div class="step1">
-      <button type="button" class="btn primary pc-go" data-act="confirm">${count ? `Lock ${count} course${count === 1 ? '' : 's'} and add electives` : 'Go to electives'} →</button>
       <p class="pc-error" id="pc-error" role="alert" hidden></p>
       ${progs}
-      <p class="pc-intro">${site.trim ? 'Tick your courses and section.' : 'Tick the courses Student Affairs enrolled you in, and choose your section. They will be locked in every draft.'}</p>
+      <p class="pc-intro">${site.trim ? 'Tick your courses and section, then go to Electives.' : 'Tick the courses Student Affairs enrolled you in, and choose your section. They will be locked in every draft.'}</p>
       ${[...groups].map(([period, cs]) => `<div class="list-divider">${esc(period)} · ${cs.length}</div>${cs.map(row).join('')}`).join('')}
     </div>`;
   }

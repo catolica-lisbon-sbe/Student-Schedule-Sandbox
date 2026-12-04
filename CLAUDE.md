@@ -104,7 +104,7 @@ Undergraduate Programs. The root `index.html` and `admin.html` only redirect to 
   short name and section only (full name on hover, exams only in the exam lists); the banner appears only
   when something is wrong (overlaps, missing sections); no "Press + Add…" hint; "Times to be confirmed" on
   each exam list; no "No exam date found for …" line; footer "**Disclaimer:** This is a beta planning tool, not an enrollment platform. Timetables are subject to changes. Always confirm on the official platforms." (owner's words), shown quietly (mono "DISCLAIMER" label, muted text, no tinted band); step 1 says
-  "Tick your courses and section." Master keeps the fuller page until the owner decides.
+  "Tick your courses and section, then go to Electives." Master keeps the fuller page until the owner decides.
 - **Two steps (undergraduate only, `twoSteps` in `js/site.js`, Dec 2026):** step 1 = the student picks their
   program and ticks the program courses Student Affairs enrolled them in, with their section (a missing
   section blocks going on); those courses are **locked** (padlock, no ×, not draggable) and shared by
@@ -113,6 +113,8 @@ Undergraduate Programs. The root `index.html` and `admin.html` only redirect to 
   first, then "Other courses" (a course can be compulsory in one program and elective in another).
   The panel is titled "All courses" (drafts panel: "Your drafts"); the stepper shows two chevron arrows ("Mandatory" green → "Electives" orange, no numbers; current filled, done tinted with ✓; the colours of their
   timetable blocks); elective cards use the same template as the step-1 rows (ticked = white, green outline).
+  No "Lock and add electives" button (owner): in step 1 a light sweeps across the arrows and Electives nudges right
+  (none under reduced motion); clicking Electives goes on (blocked while a section is missing).
   The steps are called "Mandatory" and "Electives"; the ✓ Mandatory tab reopens step 1. Mandatory courses show a padlock;
   in step 1 they also get a × (chips and blocks) to remove them, in step 2 they cannot be removed. In step 1 an unticked course can also be dragged onto the timetable
   (ticks it), and a mandatory block dragged back to the list removes it. A ticked or dropped course with several sections
