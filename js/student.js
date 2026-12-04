@@ -511,7 +511,7 @@
 
   function barText() {
     if (!site.twoSteps) return 'Course List';
-    return 'Courses';   // the step tabs below say which step it is
+    return 'All courses';   // the step tabs below say which step it is
   }
 
   // Step 1: the student's program, then its courses by period, each with a tick box and,
