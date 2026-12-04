@@ -1168,3 +1168,5 @@ a { color: var(--blue-ink); }
   :root[data-theme="dark"][data-site="undergraduate"] .event:not(.ghost):not(.clash) { background: var(--ev-fg); }
   :root[data-theme="dark"][data-site="undergraduate"] .event.clash:not(.ghost) { background: var(--red); }
 }
+/* Step 1: a mandatory block has its padlock and, beside it, the × to remove it. */
+.ev-lock.with-x { right: 21px; }

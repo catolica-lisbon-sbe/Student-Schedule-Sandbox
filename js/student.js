@@ -306,7 +306,8 @@
   }
 
   function removeCourse(code) {
-    if (state.fixed.has(code)) return;   // locked: changed in step 1 only
+    // A mandatory (locked) course can be removed in step 1 only; in step 2 it stays.
+    if (state.fixed.has(code)) { if (state.step === 1) toggleFixed(code, false); return; }
     state.selections.delete(code);
     if (state.open === code) state.open = '';
     state.preview = null;
@@ -478,7 +479,7 @@
     const one = state.step === 1;
     $('stepper').innerHTML =
       `<button type="button" class="step${one ? ' on' : ' done'}" data-step="1"${one ? ' aria-current="step"' : ''}>` +
-        `<span class="num">${one ? '1' : '✓'}</span>Your program${one ? '' : ' <small>· Edit</small>'}</button>` +
+        `<span class="num">${one ? '1' : '✓'}</span>Mandatory${one ? '' : ' <small>· Edit</small>'}</button>` +
       `<button type="button" class="step${one ? '' : ' on'}" data-step="2"${one ? '' : ' aria-current="step"'}>` +
         `<span class="num">2</span>Electives</button>`;
     $('sidebar-bar').textContent = barText();
@@ -487,7 +488,7 @@
 
   function barText() {
     if (!site.twoSteps) return 'Course List';
-    return state.step === 1 ? 'Step 1 · Program courses' : 'Step 2 · Electives';
+    return state.step === 1 ? 'Step 1 · Mandatory' : 'Step 2 · Electives';
   }
 
   // Step 1: the student's program, then its courses by period, each with a tick box and,
@@ -629,7 +630,7 @@
     return `<article class="tile${fresh.has(course.code) ? ' enter' : ''}${entry.locked ? ' locked' : ''}${mine.length ? ' conflict' : ''}${open ? ' open' : ''}" data-code="${esc(course.code)}"
         style="--course-color:${entry.color[0]};--course-bg:${entry.color[1]}">
       ${entry.locked
-        ? `<span class="tile-lock" title="Program course, locked: change it in step 1" aria-label="Locked program course">${LOCK}</span>`
+        ? `<span class="tile-lock" title="Mandatory course, locked: remove it in step 1" aria-label="Locked mandatory course">${LOCK}</span>` + (state.step === 1 ? `<button type="button" class="tile-x" data-act="remove" title="Remove ${esc(course.name)}" aria-label="Remove ${esc(course.name)}">×</button>` : '')
         : `<button type="button" class="tile-x" data-act="remove" title="Remove ${esc(course.name)}" aria-label="Remove ${esc(course.name)}">×</button>`}
       <b title="${esc(course.name)}">${esc(courseTitle(course))}</b>
       ${site.trim ? '' : `<span class="tile-name" title="${esc(course.name)}">${esc(course.name)}</span>`}
@@ -725,8 +726,8 @@
           const fading = ghost && ghost.course === e.course;
           // Only the short name fits; section, time and room are in the tooltip.
           const tip = `${e.course.name}\n${sectionLabel(s)} · ${timeRange(s)}${s.room ? ' · ' + s.room : ''}${clash ? '\n⚠ Overlaps with another class' : ''}`;
-          html += `<div class="event${clash ? ' clash' : ''}${clash && pulse.has(s.id) ? ' pulse' : ''}${fading ? ' fading' : ''}${e.locked ? ' locked' : ''}" title="${esc(tip)}${e.locked ? '\nProgram course (locked)' : ''}"${e.locked ? '' : ' draggable="true"'} data-code="${esc(e.course.code)}" style="${place}">
-            ${e.locked ? `<span class="ev-lock">${LOCK}</span>` : `<button class="ev-remove" data-code="${esc(e.course.code)}" title="Remove ${esc(e.course.name)} from my timetable" aria-label="Remove ${esc(e.course.name)}">×</button>`}
+          html += `<div class="event${clash ? ' clash' : ''}${clash && pulse.has(s.id) ? ' pulse' : ''}${fading ? ' fading' : ''}${e.locked ? ' locked' : ''}" title="${esc(tip)}${e.locked ? '\nMandatory course (locked)' : ''}"${e.locked ? '' : ' draggable="true"'} data-code="${esc(e.course.code)}" style="${place}">
+            ${e.locked ? `<span class="ev-lock${state.step === 1 ? ' with-x' : ''}">${LOCK}</span>` + (state.step === 1 ? `<button class="ev-remove" data-code="${esc(e.course.code)}" title="Remove ${esc(e.course.name)} from my timetable" aria-label="Remove ${esc(e.course.name)}">×</button>` : '') : `<button class="ev-remove" data-code="${esc(e.course.code)}" title="Remove ${esc(e.course.name)} from my timetable" aria-label="Remove ${esc(e.course.name)}">×</button>`}
             <b>${clash && lanes === 1 ? '<span class="warn">⚠</span> ' : ''}${esc(courseTitle(e.course))}</b>
           </div>`;
         });
