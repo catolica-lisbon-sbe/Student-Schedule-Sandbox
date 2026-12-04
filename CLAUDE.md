@@ -103,7 +103,7 @@ Undergraduate Programs. The root `index.html` and `admin.html` only redirect to 
   buttons beside the stamp (owner put them back); search plus one "Filter" button for Period and Program; tiles show
   short name and section only (full name on hover, exams only in the exam lists); the banner appears only
   when something is wrong (overlaps, missing sections); no "Press + Add…" hint; "Times to be confirmed" on
-  each exam list; footer "Beta planning tool, not an enrollment. Timetables may change."; step 1 says
+  each exam list; no "No exam date found for …" line; footer "Beta planning tool, not an enrollment. Timetables may change."; step 1 says
   "Tick your courses and section." Master keeps the fuller page until the owner decides.
 - **Two steps (undergraduate only, `twoSteps` in `js/site.js`, Dec 2026):** step 1 = the student picks their
   program and ticks the program courses Student Affairs enrolled them in, with their section (a missing

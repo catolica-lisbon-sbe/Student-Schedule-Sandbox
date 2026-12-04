@@ -894,7 +894,8 @@
       .map(e => e.course.name);
     $('exam-note').textContent = examSource.exams.length
       ? (site.trim ? '' : 'Exam times and rooms are not in the calendar yet.') +
-        (without.length ? ` No exam date found for: ${without.join('; ')} – check with your program.` : '')
+        // Trimmed page: no "No exam date found" line (owner, Dec 2026).
+        (without.length && !site.trim ? ` No exam date found for: ${without.join('; ')} – check with your program.` : '')
       : 'The exam calendar has not been published yet.';
   }
 
