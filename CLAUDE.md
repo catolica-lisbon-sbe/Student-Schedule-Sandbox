@@ -87,11 +87,17 @@ Undergraduate Programs. The root `index.html` and `admin.html` only redirect to 
   (**no email**, `js/studio.js` scrambles the name), and DS motion (new tile pops in, "Added" draws its
   check, a new overlap block pulses once, menus grow in, toast slides up; nothing moves under reduced
   motion). Not taken: ToolHeader breadcrumb/version, legend, DS overlap colours, ">_" favicon.
-- New versions only: the **draft stamp** box is black ink, thick and sketchy like Tracinho (inline SVG lines
-  with a `#sketchy` turbulence filter, no second line, off-white in dark); subtitle "Plan classes and exams, compare
+- New versions only: the **draft stamp** box is black, drawn like an architect's sketch: straight 2px lines
+  that run past the corners and cross (inline SVG, off-white in dark); subtitle "Plan classes and exams, compare
   options, avoid overlaps." + bold "Planning only: you still enroll on Fenix."; the overlap summary banner
   sits **under** the timetables; there is **no exam-overlap banner** (the exam list and tiles already show
   same-day exams in red).
+- **Two steps (undergraduate only, `twoSteps` in `js/site.js`, Dec 2026):** step 1 = the student picks their
+  program and ticks the program courses Student Affairs enrolled them in, with their section (a missing
+  section blocks going on); those courses are **locked** (padlock, no ×, not draggable) and shared by
+  **every draft** (`fixed`, `myProgram`, `step` in the saved data). Step 2 = course list with "Electives"
+  first, then "Other courses" (a course can be compulsory in one program and elective in another).
+  "Your program · Edit" in the step bar reopens step 1. Master still has the single list.
 - Some notes below describe the old pages (e.g. "added courses pinned at the top"); the preview and new versions differ:
   "Your courses" tiles above the timetable, and added courses also stay in the course list with a black
   "Added ✓" / "Remove ✕" button; section lists never grow wider than the course card. Subtitle, in bold:

@@ -92,6 +92,11 @@
     open: '',
     // The section being tried on the timetable while pointing at it: { code, option }. Not saved.
     preview: null,
+    // Two steps (site.twoSteps, undergraduate): the program courses ticked in step 1, locked and
+    // shared by every draft (code -> { option, color }), the student's program, and the step shown.
+    fixed: new Map(),
+    myProgram: '',
+    step: 1,
   };
 
   function restoreSelections(list) {
@@ -117,6 +122,14 @@
   }
   if (saved.programme && data.programmes.some(p => p.code === saved.programme)) state.programme = saved.programme;
   if (saved.unit && data.units.some(u => u.code === saved.unit)) state.unit = saved.unit;
+  // Programs a student can belong to in step 1 (electives are not a program).
+  const isElective = c => c.programmes.some(p => /^ELEC/i.test(p));
+  const ownPrograms = data.programmes.filter(p => !/^ELEC/i.test(p.code));
+  if (site.twoSteps) {
+    state.fixed = restoreSelections(saved.fixed);
+    if (ownPrograms.some(p => p.code === saved.myProgram)) state.myProgram = saved.myProgram;
+    state.step = saved.step === 2 ? 2 : 1;
+  }
 
   function persist() {
     save(STORE_KEY, {
@@ -124,6 +137,9 @@
       draftId: state.draftId,
       programme: state.programme,
       unit: state.unit,
+      fixed: [...state.fixed],
+      myProgram: state.myProgram,
+      step: state.step,
     });
   }
 
@@ -152,15 +168,21 @@
     return s.sectionName.toUpperCase().startsWith(s.typ) ? s.sectionName : `${s.typ} ${s.sectionName}`;
   }
 
-  // Every added course, in the order added; option is null until a section is picked.
+  // Every added course: the locked program courses first, then the draft's, in the order added;
+  // option is null until a section is picked.
   function allEntries() {
-    return [...state.selections].map(([code, sel]) => {
+    const pairs = [...state.fixed].map(([code, sel]) => [code, sel, true])
+      .concat([...state.selections].filter(([code]) => !state.fixed.has(code)).map(([code, sel]) => [code, sel, false]));
+    return pairs.map(([code, sel, locked]) => {
       const course = data.byCode.get(code);
       const option = course.options.find(o => o.id === sel.option) || null;
       const color = COLORS[sel.color % COLORS.length];
-      return { course, option, color };
+      return { course, option, color, locked };
     });
   }
+
+  // A padlock (Lucide "lock", ISC licence) on locked program courses.
+  const LOCK = '<svg class="lock-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
 
   // Courses with a section picked: the ones on the timetable, in overlaps and exams.
   function entries() {
@@ -245,7 +267,7 @@
   // given is not added yet: its card asks for the section first (see startPicking).
   function addCourse(code, optionId) {
     const course = data.byCode.get(code);
-    if (!course || state.selections.has(code) || !course.options.length) return;
+    if (!course || state.selections.has(code) || state.fixed.has(code) || !course.options.length) return;
     const option = course.options.some(o => o.id === optionId) ? optionId : firstOption(course);
     if (!option) { startPicking(code); return; }
     state.selections.set(code, { option, color: freeColor() });
@@ -256,10 +278,11 @@
 
   // The first course colour not used in this draft yet.
   function freeColor() {
-    const used = new Set([...state.selections.values()].map(s => s.color % COLORS.length));
+    const all = [...state.fixed.values(), ...state.selections.values()];
+    const used = new Set(all.map(s => s.color % COLORS.length));
     let color = 0;
     while (used.has(color) && color < COLORS.length) color++;
-    return color < COLORS.length ? color : state.selections.size % COLORS.length;
+    return color < COLORS.length ? color : all.length % COLORS.length;
   }
 
   // Opens the list of sections on the course's card and puts the keyboard focus on it.
@@ -276,6 +299,7 @@
   }
 
   function removeCourse(code) {
+    if (state.fixed.has(code)) return;   // locked: changed in step 1 only
     state.selections.delete(code);
     if (state.open === code) state.open = '';
     state.preview = null;
@@ -291,6 +315,39 @@
     update();
     const btn = document.querySelector(`.tile[data-code="${CSS.escape(code)}"] .dd-btn`);
     if (btn) btn.focus({ preventScroll: true });
+  }
+
+  /* ---------- Two steps: program courses (step 1), then electives (step 2) ---------- */
+
+  // Ticking a program course in step 1 adds it, locked, to every draft (a draft that already had
+  // it as one of its own courses loses that copy). Unticking removes it.
+  function toggleFixed(code, on) {
+    const course = data.byCode.get(code);
+    if (!course || !course.options.length) return;
+    if (on) {
+      state.drafts.forEach(d => d.selections.delete(code));
+      if (!state.fixed.has(code)) state.fixed.set(code, { option: firstOption(course), color: freeColor() });
+    } else {
+      state.fixed.delete(code);
+    }
+    state.preview = null;
+    update();
+  }
+
+  function goToStep(step) {
+    if (step === 2) {
+      const missing = [...state.fixed].filter(([, sel]) => !sel.option).map(([code]) => data.byCode.get(code).name);
+      const err = $('pc-error');
+      if (missing.length) {
+        if (err) { err.hidden = false; err.textContent = `Choose your section for: ${missing.join(', ')}.`; }
+        return;
+      }
+    }
+    state.step = step;
+    state.picking = state.open = '';
+    state.preview = null;
+    update();
+    $('course-list').scrollTop = 0;
   }
 
   /* ---------- Drafts ---------- */
@@ -382,6 +439,8 @@
   // The course list holds every course; added ones stay in their place with a black
   // "Added ✓" button that removes them (owner's choice), and are also tiles in Your courses.
   function renderList(list) {
+    if (site.twoSteps) renderSteps();
+    if (site.twoSteps && state.step === 1) { renderStep1(list); return; }
     const q = fold(state.search.trim());
     const matches = c =>
       (!q || fold(`${c.name} ${c.acronym} ${c.code}`).includes(q)) &&
@@ -391,10 +450,87 @@
     // The course whose section is being picked stays where it is in the list (owner's choice);
     // it moves to Your courses once a section is picked.
     if (state.selections.has(state.picking)) state.picking = '';
-    const shown = data.courses.filter(c => matches(c) || c.code === state.picking);
-    $('course-list').innerHTML = `<div class="list-divider">All courses · ${shown.length}</div>` +
-      (shown.map(c => cardHtml(c, list)).join('') ||
-        `<p class="cc-meta" style="padding:4px">No courses match your search or filters.</p>`);
+    const shown = data.courses.filter(c => (matches(c) || c.code === state.picking) && !state.fixed.has(c.code));
+    const none = `<p class="cc-meta" style="padding:4px">No courses match your search or filters.</p>`;
+    if (!site.twoSteps) {
+      $('course-list').innerHTML = `<div class="list-divider">All courses · ${shown.length}</div>` +
+        (shown.map(c => cardHtml(c, list)).join('') || none);
+      return;
+    }
+    // Step 2: electives first; then every other course, since a course can be compulsory in one
+    // program and an elective in another.
+    const electives = shown.filter(isElective);
+    const others = shown.filter(c => !isElective(c));
+    $('course-list').innerHTML = (shown.length ? '' : none) +
+      (electives.length ? `<div class="list-divider">Electives · ${electives.length}</div>` + electives.map(c => cardHtml(c, list)).join('') : '') +
+      (others.length ? `<div class="list-divider">Other courses · ${others.length}</div>` + others.map(c => cardHtml(c, list)).join('') : '');
+  }
+
+  // The two steps above the course list; the done step can be reopened to change it.
+  function renderSteps() {
+    const one = state.step === 1;
+    $('stepper').innerHTML =
+      `<button type="button" class="step${one ? ' on' : ' done'}" data-step="1"${one ? ' aria-current="step"' : ''}>` +
+        `<span class="num">${one ? '1' : '✓'}</span>Your program${one ? '' : ' <small>· Edit</small>'}</button>` +
+      `<button type="button" class="step${one ? '' : ' on'}" data-step="2"${one ? '' : ' aria-current="step"'}>` +
+        `<span class="num">2</span>Electives</button>`;
+    $('sidebar-bar').textContent = barText();
+    $('sidebar').classList.toggle('step-1', one);
+  }
+
+  function barText() {
+    if (!site.twoSteps) return 'Course List';
+    return state.step === 1 ? 'Step 1 · Program courses' : 'Step 2 · Electives';
+  }
+
+  // Step 1: the student's program, then its courses by period, each with a tick box and,
+  // once ticked, the section Student Affairs gave them.
+  function renderStep1(list) {
+    const progs = `<label class="field">Your program
+        <select id="my-program"><option value="">Choose your program…</option>${ownPrograms.map(p =>
+          `<option value="${esc(p.code)}"${p.code === state.myProgram ? ' selected' : ''}>${esc(p.label)}</option>`).join('')}</select>
+      </label>`;
+    if (!state.myProgram) {
+      $('course-list').innerHTML = `<div class="step1">${progs}<p class="pc-intro">Choose your program to see its courses.</p>` +
+        `<button type="button" class="pc-skip" data-act="skip">I have no program courses: go to electives</button></div>`;
+      return;
+    }
+    const courses = data.courses.filter(c => c.programmes.includes(state.myProgram));
+    const order = u => { const i = data.units.findIndex(x => x.code === u); return i < 0 ? 99 : i; };
+    const groups = new Map();
+    courses.slice().sort((a, b) => order(a.units[0]) - order(b.units[0]) || a.name.localeCompare(b.name)).forEach(c => {
+      const key = c.units.map(u => unitNames.get(u) || u).join(' / ') || 'Other';
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(c);
+    });
+    const row = c => {
+      const sel = state.fixed.get(c.code);
+      const on = !!sel;
+      let section = '';
+      if (on && c.options.length > 1) {
+        section = `<select class="pc-sec${sel.option ? '' : ' pending'}" data-code="${esc(c.code)}" aria-label="Your section of ${esc(c.name)}">` +
+          `<option value="">Choose your section…</option>` +
+          c.options.map(o => {
+            const fits = optionFits(c, o, list.filter(e => e.course !== c));
+            return `<option value="${esc(o.id)}"${o.id === sel.option ? ' selected' : ''}>${esc(o.label)} · ${esc(slotText(o))}${fits ? '' : ' ⚠ overlaps'}</option>`;
+          }).join('') + '</select>';
+      } else if (on) {
+        section = `<span class="pc-one">${esc(c.options[0].label)} · ${esc(slotText(c.options[0]))}</span>`;
+      }
+      const n = c.options.length;
+      return `<div class="pc-row${on ? ' on' : ''}">
+        <label><input type="checkbox" data-code="${esc(c.code)}"${on ? ' checked' : ''}>
+          <span><b>${esc(c.name)}</b><small>${n === 1 ? esc(slotText(c.options[0])) : `${n} sections`}</small></span></label>
+        ${section}</div>`;
+    };
+    const count = state.fixed.size;
+    $('course-list').innerHTML = `<div class="step1">${progs}
+      <p class="pc-intro">Tick the courses Student Affairs enrolled you in, and choose your section. They will be locked in every draft.</p>
+      ${[...groups].map(([period, cs]) => `<div class="list-divider">${esc(period)} · ${cs.length}</div>${cs.map(row).join('')}`).join('')}
+      <p class="pc-error" id="pc-error" role="alert" hidden></p>
+      <button type="button" class="btn primary pc-go" data-act="confirm">${count ? `Lock ${count} course${count === 1 ? '' : 's'} and add electives` : 'Go to electives'} →</button>
+      ${count ? '' : '<p class="pc-intro">No program courses this year? Go straight to electives.</p>'}
+    </div>`;
   }
 
   // The sections of a course as a list of one-line buttons. Pointing at one (or moving to it
@@ -461,7 +597,10 @@
     const hours = entry.option ? slotText(entry.option) : '';
 
     let section;
-    if (!entry.option) {
+    if (entry.locked) {
+      // A locked program course: its section as plain text; changed in step 1 only.
+      section = `<span class="one" title="${esc(hours)}">${entry.option ? esc(entry.option.label) : 'Section: choose it in step 1'}</span>`;
+    } else if (!entry.option) {
       // Older saves, or a section that disappeared from the data: the section must be picked again.
       section = `<button type="button" class="dd-btn pending" data-act="toggle" aria-expanded="${open}"><span>Choose a section…</span><i aria-hidden="true"></i></button>`;
     } else if (course.options.length > 1) {
@@ -481,9 +620,11 @@
       ? [...new Set(entry.option.sections.flatMap(s => s.studentNotes))].map(n => `<span class="tile-note" title="${esc(n)}">ℹ ${esc(n)}</span>`).join('')
       : '';
 
-    return `<article class="tile${fresh.has(course.code) ? ' enter' : ''}${mine.length ? ' conflict' : ''}${open ? ' open' : ''}" data-code="${esc(course.code)}"
+    return `<article class="tile${fresh.has(course.code) ? ' enter' : ''}${entry.locked ? ' locked' : ''}${mine.length ? ' conflict' : ''}${open ? ' open' : ''}" data-code="${esc(course.code)}"
         style="--course-color:${entry.color[0]};--course-bg:${entry.color[1]}">
-      <button type="button" class="tile-x" data-act="remove" title="Remove ${esc(course.name)}" aria-label="Remove ${esc(course.name)}">×</button>
+      ${entry.locked
+        ? `<span class="tile-lock" title="Program course, locked: change it in step 1" aria-label="Locked program course">${LOCK}</span>`
+        : `<button type="button" class="tile-x" data-act="remove" title="Remove ${esc(course.name)}" aria-label="Remove ${esc(course.name)}">×</button>`}
       <b>${esc(courseTitle(course))}</b>
       <span class="tile-name" title="${esc(course.name)}">${esc(course.name)}</span>
       ${section}
@@ -527,7 +668,7 @@
     if (!option) return null;
     const current = list.find(e => e.course === course);
     if (current && current.option === option) return null;
-    const sel = state.selections.get(course.code);
+    const sel = state.fixed.get(course.code) || state.selections.get(course.code);
     const color = COLORS[(sel ? sel.color : freeColor()) % COLORS.length];
     return { course, option, color, fits: optionFits(course, option, list) };
   }
@@ -578,8 +719,8 @@
           const fading = ghost && ghost.course === e.course;
           // Only the short name fits; section, time and room are in the tooltip.
           const tip = `${e.course.name}\n${sectionLabel(s)} · ${timeRange(s)}${s.room ? ' · ' + s.room : ''}${clash ? '\n⚠ Overlaps with another class' : ''}`;
-          html += `<div class="event${clash ? ' clash' : ''}${clash && pulse.has(s.id) ? ' pulse' : ''}${fading ? ' fading' : ''}" title="${esc(tip)}" draggable="true" data-code="${esc(e.course.code)}" style="${place}">
-            <button class="ev-remove" data-code="${esc(e.course.code)}" title="Remove ${esc(e.course.name)} from my timetable" aria-label="Remove ${esc(e.course.name)}">×</button>
+          html += `<div class="event${clash ? ' clash' : ''}${clash && pulse.has(s.id) ? ' pulse' : ''}${fading ? ' fading' : ''}${e.locked ? ' locked' : ''}" title="${esc(tip)}${e.locked ? '\nProgram course (locked)' : ''}"${e.locked ? '' : ' draggable="true"'} data-code="${esc(e.course.code)}" style="${place}">
+            ${e.locked ? `<span class="ev-lock">${LOCK}</span>` : `<button class="ev-remove" data-code="${esc(e.course.code)}" title="Remove ${esc(e.course.name)} from my timetable" aria-label="Remove ${esc(e.course.name)}">×</button>`}
             <b>${clash && lanes === 1 ? '<span class="warn">⚠</span> ' : ''}${esc(courseTitle(e.course))}</b>
           </div>`;
         });
@@ -617,7 +758,9 @@
     }
     if (!list.length) {
       banner.className = 'banner';
-      banner.innerHTML = 'Start by adding courses from the list. ' + site.startHint;
+      banner.innerHTML = site.twoSteps && state.step === 1
+        ? 'Start with step 1: tick the program courses Student Affairs enrolled you in.'
+        : 'Start by adding courses from the list. ' + site.startHint;
       return;
     }
     // Overlaps are listed per trimester (a semester course can clash in both).
@@ -671,8 +814,9 @@
   // An exam in the list: the course name on its colour, with the same × as a class block
   // (it removes the course) and, like a block, it can be dragged back to the course list.
   function examChip(it, clash) {
-    return `<span class="ex-chip${clash ? ' clash' : ''}" draggable="true" data-code="${esc(it.course.code)}" style="--chip-fg:${it.color[0]};--chip-bg:${it.color[1]}"
-      title="${esc(it.course.name)} – ${esc(seasonName(it.exam))} exam">${esc(it.course.name)}<button class="ev-remove" data-code="${esc(it.course.code)}" title="Remove ${esc(it.course.name)} from my timetable" aria-label="Remove ${esc(it.course.name)}">×</button></span>`;
+    const locked = state.fixed.has(it.course.code);
+    return `<span class="ex-chip${clash ? ' clash' : ''}${locked ? ' locked' : ''}"${locked ? '' : ' draggable="true"'} data-code="${esc(it.course.code)}" style="--chip-fg:${it.color[0]};--chip-bg:${it.color[1]}"
+      title="${esc(it.course.name)} – ${esc(seasonName(it.exam))} exam">${esc(it.course.name)}${locked ? '' : `<button class="ev-remove" data-code="${esc(it.course.code)}" title="Remove ${esc(it.course.name)} from my timetable" aria-label="Remove ${esc(it.course.name)}">×</button>`}</span>`;
   }
 
   function dayLabel(d) {
@@ -724,7 +868,7 @@
     const list = entries();
     const clashes = findClashes(list);
     drawn = { list, clashes };
-    const added = new Set(state.selections.keys());
+    const added = new Set(allEntries().map(e => e.course.code));
     const clashIds = new Set(clashes.flatMap(c => [c.a.id, c.b.id]));
     fresh = prevAdded ? new Set([...added].filter(c => !prevAdded.has(c))) : new Set();
     pulse = prevClash ? new Set([...clashIds].filter(i => !prevClash.has(i))) : new Set();
@@ -735,7 +879,7 @@
     renderBanner(list, clashes);
     renderDrafts();
     prevAdded = added; prevClash = clashIds; fresh = new Set(); pulse = new Set();
-    $('switch-count').textContent = state.selections.size ? `(${state.selections.size})` : '';
+    $('switch-count').textContent = added.size ? `(${added.size})` : '';
     $('show-timetable').classList.toggle('has-clash', clashes.length > 0 || examInfo.clashes.length > 0);
     persist();
   }
@@ -846,6 +990,9 @@
 
   // Course list: "+ Add", Cancel, and picking a section for a course being added.
   $('course-list').addEventListener('click', e => {
+    const act = e.target.closest('button[data-act]');
+    if (act && act.dataset.act === 'confirm') { goToStep(2); return; }
+    if (act && act.dataset.act === 'skip') { goToStep(2); return; }
     const card = e.target.closest('.course-card');
     if (!card) return;
     const sec = e.target.closest('.sec');
@@ -854,6 +1001,30 @@
     else if (btn && btn.dataset.act === 'add') addCourse(card.dataset.code);
     else if (btn && btn.dataset.act === 'remove') removeCourse(card.dataset.code);
     else if (btn && btn.dataset.act === 'cancel') { state.picking = ''; state.preview = null; update(); }
+  });
+
+  // Step 1: the program, the tick boxes and the section of each ticked course.
+  $('course-list').addEventListener('change', e => {
+    const t = e.target;
+    if (t.id === 'my-program') {
+      state.myProgram = t.value;
+      // Courses of another program are unticked.
+      [...state.fixed.keys()].forEach(code => { if (!data.byCode.get(code).programmes.includes(state.myProgram)) state.fixed.delete(code); });
+      update();
+    } else if (t.type === 'checkbox' && t.dataset.code) {
+      toggleFixed(t.dataset.code, t.checked);
+      const box = document.querySelector(`.pc-row input[data-code="${CSS.escape(t.dataset.code)}"]`);
+      if (box) box.focus({ preventScroll: true });
+      const sel = document.querySelector(`.pc-sec[data-code="${CSS.escape(t.dataset.code)}"]`);
+      if (sel && t.checked) sel.focus({ preventScroll: true });
+    } else if (t.classList.contains('pc-sec')) {
+      const sel = state.fixed.get(t.dataset.code);
+      if (sel) { sel.option = t.value; update(); }
+    }
+  });
+  if ($('stepper')) $('stepper').addEventListener('click', e => {
+    const btn = e.target.closest('button[data-step]');
+    if (btn) goToStep(Number(btn.dataset.step));
   });
 
   // Your courses: remove, open the section dropdown, choose a section.
@@ -927,7 +1098,7 @@
     drag = null;
     tt.classList.remove('drop-hover');
     sidebar.classList.remove('drop-remove');
-    $('sidebar-bar').textContent = 'Course List';
+    $('sidebar-bar').textContent = barText();
     document.querySelectorAll('.dragging').forEach(el => el.classList.remove('dragging'));
   }
 
@@ -941,7 +1112,7 @@
   });
   tt.addEventListener('dragstart', e => {
     const block = e.target.closest('.event, .ex-chip');
-    if (!block || !block.dataset.code) return;
+    if (!block || !block.dataset.code || state.fixed.has(block.dataset.code)) return;
     drag = { from: 'timetable', code: block.dataset.code };
     e.dataTransfer.setData('text/plain', block.dataset.code);
     e.dataTransfer.effectAllowed = 'move';

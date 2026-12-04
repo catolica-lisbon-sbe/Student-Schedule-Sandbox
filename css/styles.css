@@ -967,15 +967,17 @@ a { color: var(--blue-ink); }
 /* The overlap summary sits under the timetables. */
 .tt-terms + .banner { margin: 14px 0 0; }
 
-/* Draft stamp: a black, thick, sketchy box drawn in ink (like Tracinho), lines crossing at the
-   corners; the name and arrow in the same ink. */
+/* Draft stamp: a black box drawn like an architect's sketch: straight lines that run past the
+   corners and cross there; the name and arrow in the same ink. */
 .stamp, .stamp-name { color: var(--sketch); }
 .stamp-name { -webkit-text-stroke: .5px currentColor; }
 .stamp::before, .stamp::after { display: none; }
 .stamp-arrow { border-right: 3px solid var(--sketch); border-bottom: 3px solid var(--sketch); }
 .stamp:focus-visible { outline: 2px solid var(--ring); outline-offset: 8px; }
 .stamp-box { position: absolute; left: -6px; top: -6px; width: calc(100% + 12px); height: calc(100% + 12px); overflow: visible; pointer-events: none; }
-.stamp-box line { stroke: var(--sketch); stroke-width: 3; stroke-linecap: round; }
+.stamp-box line { stroke: var(--sketch); stroke-width: 2; stroke-linecap: butt; shape-rendering: crispEdges; }
+.stamp-box .b { transform: translateY(-7px); }
+.stamp-box .r { transform: translateX(-7px); }
 
 /* "Brought to you by >_ Automation Studio" (design system StudioCredit, without the email). */
 .studio-credit {
@@ -1027,3 +1029,50 @@ a { color: var(--blue-ink); }
 
 /* Phones: the wider monospace labels don't fit beside the stamp, so the two draft buttons stack. */
 @media (max-width: 520px) { .draft-panel .actions { flex-direction: column; } .draft-panel .btn.small { padding: 4px 8px; } }
+
+/* ---------- Two steps (undergraduate, site.twoSteps) ---------- */
+/* Step 1: tick the program courses Student Affairs enrolled you in (locked in every draft);
+   step 2: add electives. The step bar sits under the Course List bar. */
+.stepper { display: none; }
+[data-site="undergraduate"] .stepper { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 10px 12px 0; }
+.step {
+  display: flex; align-items: center; gap: 7px; min-width: 0; padding: 6px 8px; cursor: pointer;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--muted);
+  font-family: var(--font-mono); font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; text-align: left;
+}
+.step .num {
+  flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px;
+  border-radius: 50%; border: 1px solid currentColor; font-size: 10px;
+}
+.step small { font-size: 10px; text-transform: none; letter-spacing: 0; }
+.step.on { border-color: var(--blue); background: var(--blue-tint); color: var(--blue-ink); }
+.step.on .num { background: var(--blue); border-color: var(--blue); color: var(--on-blue); }
+.step.done { color: var(--text); }
+.step.done .num { background: var(--green); border-color: var(--green); color: #fff; }
+.step:hover { border-color: var(--blue); }
+.step:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.sidebar.step-1 .filters { display: none; }
+
+.step1 { display: grid; gap: 8px; }
+.pc-intro { margin: 0; font-size: 13px; color: var(--muted); }
+.pc-row { border: 1px solid var(--card-line); border-radius: var(--radius-card); background: var(--grey); padding: 8px 10px; }
+.pc-row.on { background: var(--surface); border-color: var(--blue); }
+.pc-row label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+.pc-row input[type="checkbox"] { width: 17px; height: 17px; margin: 2px 0 0; accent-color: var(--blue); flex-shrink: 0; }
+.pc-row b { display: block; font-size: 14px; font-weight: 600; line-height: 1.25; }
+.pc-row small { display: block; font-size: 12px; color: var(--muted); }
+.pc-sec, .pc-one { display: block; width: 100%; margin-top: 6px; font-size: 13px; }
+.pc-sec { padding: 5px 8px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); }
+.pc-sec.pending { border-color: var(--purple-ink); box-shadow: 0 0 0 2px var(--purple-tint); }
+.pc-one { color: var(--text-2); padding-left: 27px; }
+.pc-error { margin: 0; font-size: 13px; color: var(--red-ink); font-weight: 600; }
+.pc-go { width: 100%; margin-top: 4px; }
+.pc-skip { justify-self: start; background: none; border: 0; padding: 0; color: var(--blue-ink); text-decoration: underline; cursor: pointer; font-size: 13px; }
+
+/* Locked program courses: a padlock instead of the ×, and they can't be dragged off. */
+.lock-ic { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.tile-lock { position: absolute; top: 5px; right: 6px; color: var(--text-2); display: inline-flex; }
+.ev-lock { position: absolute; top: 3px; right: 3px; color: var(--text-2); display: inline-flex; }
+.event.locked { cursor: default; }
+.ex-chip.locked { padding-right: 5px; cursor: default; }
+@media print { .stepper, .ev-lock, .tile-lock { display: none !important; } }

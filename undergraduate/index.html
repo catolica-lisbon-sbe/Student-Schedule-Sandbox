@@ -7,12 +7,11 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <meta name="color-scheme" content="light dark">
-<link rel="stylesheet" href="../css/styles.css?v=20261204b">
-<script src="../js/site.js?v=20261204b"></script>
-<script src="../js/theme.js?v=20261204b"></script>
+<link rel="stylesheet" href="../css/styles.css?v=20261204c">
+<script src="../js/site.js?v=20261204c"></script>
+<script src="../js/theme.js?v=20261204c"></script>
 </head>
 <body>
-<svg class="svg-defs" aria-hidden="true" focusable="false"><filter id="sketchy" x="-10%" y="-20%" width="120%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></svg>
 <header class="app-header">
   <div class="inner">
     <div class="header-tabs">
@@ -45,7 +44,7 @@
       <div class="tt-toolbar">
         <div class="draft">
           <button id="draft-stamp" class="stamp" aria-haspopup="true" aria-expanded="false" title="Your drafts: switch, create, rename">
-            <span class="stamp-name" id="draft-name"></span><span class="stamp-arrow" aria-hidden="true"></span><svg class="stamp-box" aria-hidden="true" focusable="false"><g filter="url(#sketchy)"><line x1="0%" y1="9%" x2="100%" y2="6%"/><line x1="1%" y1="92%" x2="99%" y2="94%"/><line x1="4%" y1="0%" x2="3%" y2="100%"/><line x1="97%" y1="2%" x2="96%" y2="100%"/></g></svg>
+            <span class="stamp-name" id="draft-name"></span><span class="stamp-arrow" aria-hidden="true"></span><svg class="stamp-box" aria-hidden="true" focusable="false"><line x1="0" y1="7" x2="100%" y2="7"/><line x1="0" y1="100%" x2="100%" y2="100%" class="b"/><line x1="7" y1="0" x2="7" y2="100%"/><line x1="100%" y1="0" x2="100%" y2="100%" class="r"/></svg>
           </button>
           <div id="draft-menu" class="draft-menu" role="menu" hidden></div>
         </div>
@@ -58,6 +57,7 @@
 
     <section class="panel list-panel" aria-label="Course list">
       <div class="bar" id="sidebar-bar">Course List</div>
+      <nav class="stepper" id="stepper" aria-label="Steps"></nav>
       <div class="filters">
         <label class="field">Search
           <input id="search" type="search" placeholder="Course name or acronym">
@@ -83,7 +83,7 @@
       <div class="bar">Preview of Weekly Timetable and Exam Calendar</div>
       <div class="tt-inner">
         <div class="print-only print-head">
-          <div class="stamp print-stamp"><span class="stamp-name" id="print-draft"></span><svg class="stamp-box" aria-hidden="true" focusable="false"><g filter="url(#sketchy)"><line x1="0%" y1="9%" x2="100%" y2="6%"/><line x1="1%" y1="92%" x2="99%" y2="94%"/><line x1="4%" y1="0%" x2="3%" y2="100%"/><line x1="97%" y1="2%" x2="96%" y2="100%"/></g></svg></div>
+          <div class="stamp print-stamp"><span class="stamp-name" id="print-draft"></span><svg class="stamp-box" aria-hidden="true" focusable="false"><line x1="0" y1="7" x2="100%" y2="7"/><line x1="0" y1="100%" x2="100%" y2="100%" class="b"/><line x1="7" y1="0" x2="7" y2="100%"/><line x1="100%" y1="0" x2="100%" y2="100%" class="r"/></svg></div>
           <h2 style="margin:0;color:#0061FF">My timetable</h2>
           <p id="print-week" style="margin:2px 0 8px"></p>
         </div>
@@ -107,9 +107,9 @@
 
 <script src="data/timetable-data.js"></script>
 <script src="data/exam-data.js"></script>
-<script src="../js/parser.js?v=20261204b"></script>
-<script src="../js/exams.js?v=20261204b"></script>
-<script src="../js/student.js?v=20261204b"></script>
-<script src="../js/studio.js?v=20261204b"></script>
+<script src="../js/parser.js?v=20261204c"></script>
+<script src="../js/exams.js?v=20261204c"></script>
+<script src="../js/student.js?v=20261204c"></script>
+<script src="../js/studio.js?v=20261204c"></script>
 </body>
 </html>

@@ -25,6 +25,9 @@
       seasonsByTerm: false,             // several seasons share a trimester: keep the planner's names
       hiddenPrograms: ['PPE'],          // owner's choice: never offered in the Program dropdown
       startHint: '',
+      // Two steps (owner's choice, Dec 2026): 1) tick the program courses Student Affairs enrolled
+      // you in, with your section: they are locked, in every draft; 2) add electives.
+      twoSteps: true,
     },
   };
 
