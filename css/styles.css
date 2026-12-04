@@ -1241,3 +1241,16 @@ a { color: var(--blue-ink); }
 .app-header .theme-toggle { position: absolute; right: 20px; bottom: 24px; }
 .th-desc { padding-right: 48px; }
 @media (max-width: 520px) { .app-header .theme-toggle { right: 16px; bottom: 18px; top: auto; } }
+
+/* Exam chips like the "Your courses" chips (undergraduate, owner, Dec 2026): outlined in the course's
+   colour (green mandatory, orange electives) on white, padlock or ×; an exam overlap is red with ⚠. */
+[data-site="undergraduate"] .ex-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px 3px 8px; font-size: 13px; font-weight: 600;
+  background: var(--surface); color: var(--text); border: 1.5px solid var(--chip-fg); border-radius: var(--radius); overflow: visible;
+}
+[data-site="undergraduate"] .ex-chip .ev-remove { position: static; transform: none; flex: none; width: 18px; height: 18px; line-height: 18px; background: none; }
+[data-site="undergraduate"] .ex-chip .ev-remove:hover { background: var(--remove); color: var(--on-remove); }
+[data-site="undergraduate"] .ex-chip.clash { box-shadow: none; border-color: var(--red); color: var(--red-ink); }
+[data-site="undergraduate"] .ex-chip.clash::before { content: "⚠"; }
+.ex-lock { display: inline-flex; color: var(--text-2); }
+@media screen { :root[data-theme="dark"][data-site="undergraduate"] .ex-chip { background: var(--surface); } }

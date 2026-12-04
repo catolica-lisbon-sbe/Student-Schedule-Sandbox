@@ -886,7 +886,7 @@
   function examChip(it, clash) {
     const locked = state.fixed.has(it.course.code);
     return `<span class="ex-chip${clash ? ' clash' : ''}${locked ? ' locked' : ''}"${locked ? '' : ' draggable="true"'} data-code="${esc(it.course.code)}" style="--chip-fg:${it.color[0]};--chip-bg:${it.color[1]}"
-      title="${esc(it.course.name)} – ${esc(seasonName(it.exam))} exam">${esc(it.course.name)}${locked ? '' : `<button class="ev-remove" data-code="${esc(it.course.code)}" title="Remove ${esc(it.course.name)} from my timetable" aria-label="Remove ${esc(it.course.name)}">×</button>`}</span>`;
+      title="${esc(it.course.name)} – ${esc(seasonName(it.exam))} exam">${esc(it.course.name)}${locked ? (site.typeColors ? `<span class="ex-lock" aria-label="Mandatory course">${LOCK}</span>` : '') : `<button class="ev-remove" data-code="${esc(it.course.code)}" title="Remove ${esc(it.course.name)} from my timetable" aria-label="Remove ${esc(it.course.name)}">×</button>`}</span>`;
   }
 
   function dayLabel(d) {
