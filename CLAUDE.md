@@ -93,7 +93,7 @@ Undergraduate Programs. The root `index.html` and `admin.html` only redirect to 
   sits **under** the timetables; there is **no exam-overlap banner** (the exam list and tiles already show
   same-day exams in red).
 - **Header like the Studio tools** (DS ToolHeader layout, owner's choice, 4 Dec 2026, all four pages): logo
-  (200px) alone on top with the theme toggle on the right; "Schedule Sandbox" left-aligned with square mono tags
+  (200px) alone on top; the theme toggle at the bottom right of the header box; "Schedule Sandbox" left-aligned with square mono tags
   (the program, "Admin" on admin pages, "Beta" filled in the program colour); the description right under it (no white
   line, owner: too much with the program line); the **4px program line** under the header (green on Undergraduate, purple on Master) stays to tell the
   sites apart. No breadcrumb or version. The old "Beta version" tab on the line is gone.

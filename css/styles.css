@@ -1237,3 +1237,7 @@ a { color: var(--blue-ink); }
 .pc-row input[type="checkbox"] { accent-color: var(--mand-ink); }
 .tick-card .cc-tick input { accent-color: var(--elec-ink); }
 .course-card.tick-card.is-added, .course-card.tick-card.picking { border-color: var(--elec); }
+/* Theme toggle at the bottom right of the header box (owner, Dec 2026), level with its last line. */
+.app-header .theme-toggle { position: absolute; right: 20px; bottom: 24px; }
+.th-desc { padding-right: 48px; }
+@media (max-width: 520px) { .app-header .theme-toggle { right: 16px; bottom: 18px; top: auto; } }
