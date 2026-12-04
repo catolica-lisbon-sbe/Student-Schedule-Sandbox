@@ -1066,7 +1066,7 @@ a { color: var(--blue-ink); }
 .pc-sec.pending { border-color: var(--purple-ink); box-shadow: 0 0 0 2px var(--purple-tint); }
 .pc-one { color: var(--text-2); padding-left: 27px; }
 .pc-error { margin: 0; font-size: 13px; color: var(--red-ink); font-weight: 600; }
-.pc-go { width: 100%; margin-top: 4px; }
+.pc-go { width: 100%; margin-top: 0; position: sticky; top: 0; z-index: 3; box-shadow: 0 0 0 6px var(--surface); }  /* stays under the steps while the list scrolls */
 .pc-skip { justify-self: start; background: none; border: 0; padding: 0; color: var(--blue-ink); text-decoration: underline; cursor: pointer; font-size: 13px; }
 
 /* Locked program courses: a padlock instead of the ×, and they can't be dragged off. */

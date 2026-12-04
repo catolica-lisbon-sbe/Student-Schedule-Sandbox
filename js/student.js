@@ -560,11 +560,13 @@
         ${section}</div>`;
     };
     const count = state.fixed.size;
-    $('course-list').innerHTML = `<div class="step1">${progs}
+    // The button to go on sits at the top, right under the steps (owner's choice).
+    $('course-list').innerHTML = `<div class="step1">
+      <button type="button" class="btn primary pc-go" data-act="confirm">${count ? `Lock ${count} course${count === 1 ? '' : 's'} and add electives` : 'Go to electives'} →</button>
+      <p class="pc-error" id="pc-error" role="alert" hidden></p>
+      ${progs}
       <p class="pc-intro">${site.trim ? 'Tick your courses and section.' : 'Tick the courses Student Affairs enrolled you in, and choose your section. They will be locked in every draft.'}</p>
       ${[...groups].map(([period, cs]) => `<div class="list-divider">${esc(period)} · ${cs.length}</div>${cs.map(row).join('')}`).join('')}
-      <p class="pc-error" id="pc-error" role="alert" hidden></p>
-      <button type="button" class="btn primary pc-go" data-act="confirm">${count ? `Lock ${count} course${count === 1 ? '' : 's'} and add electives` : 'Go to electives'} →</button>
     </div>`;
   }
 
