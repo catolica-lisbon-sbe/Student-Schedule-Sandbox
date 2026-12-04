@@ -1294,5 +1294,6 @@ a { color: var(--blue-ink); }
 .step1 { min-width: 0; }
 .step1 .field, #my-program { min-width: 0; max-width: 100%; }
 #my-program { width: 100%; text-overflow: ellipsis; }
-/* Undergraduate electives a bit lighter than on Master (owner). */
-:root[data-site="undergraduate"] { --elec: #F8C890; --elec-tint: #FEF6EC; }
+/* Undergraduate electives in light pink (owner, trying it). */
+:root[data-site="undergraduate"] { --elec: #F4AECB; --elec-ink: #A3376A; --elec-tint: #FDF0F5; }
+@media screen { :root[data-site="undergraduate"][data-theme="dark"] { --elec-ink: #F7BFD6; --elec-tint: #3A2230; } }

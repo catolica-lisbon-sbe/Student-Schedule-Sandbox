@@ -39,7 +39,7 @@
       trim: true,
       // One colour per kind of course (owner's choice, Dec 2026): mandatory = Verde Licenciaturas,
       // electives = light orange; [fill, tint, text on the fill]. Blue stays for buttons and commands.
-      typeColors: { program: ['#6CC9CC', '#E2F5F5', '#0B3D3E'], elective: ['#F8C890', '#FEF6EC', '#131313'] },  // electives a bit lighter here (owner)
+      typeColors: { program: ['#6CC9CC', '#E2F5F5', '#0B3D3E'], elective: ['#F4AECB', '#FDF0F5', '#131313'] },  // electives light pink here (owner, trying)
       // Timetable blocks show the full course name, not the short one (owner, Dec 2026).
       fullNames: true,
     },
