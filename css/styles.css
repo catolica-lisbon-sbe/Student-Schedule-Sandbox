@@ -1279,5 +1279,5 @@ a { color: var(--blue-ink); }
 .stepper[data-step="1"] .step.ready { background: var(--st-tint); color: var(--st-ink); }
 @media (prefers-reduced-motion: reduce) { .step::before, .step { transition: none !important; } }
 /* Exam season headings like the trimester headings (owner, Dec 2026): blue mono capitals over a thin blue line. */
-[data-site="undergraduate"] .ex-season h4 { color: var(--blue-ink); padding: 0 2px 4px; border-bottom: 1px solid var(--blue); margin-bottom: 8px; }
+[data-site="undergraduate"] .ex-season h4 { color: var(--text); padding: 0 2px 4px; border-bottom: 1px solid var(--blue); margin-bottom: 8px; }
 [data-site="undergraduate"] .ex-season h4 small { color: var(--blue-ink); font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
