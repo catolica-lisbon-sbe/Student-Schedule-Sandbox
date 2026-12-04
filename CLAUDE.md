@@ -89,7 +89,7 @@ Undergraduate Programs. The root `index.html` and `admin.html` only redirect to 
   motion). Not taken: ToolHeader breadcrumb/version, legend, DS overlap colours, ">_" favicon.
 - New versions only: the **draft stamp** box is black, drawn like an architect's sketch: straight 2px lines
   that run past the corners and cross (inline SVG, off-white in dark); subtitle "Plan classes and exams, compare
-  options, avoid overlaps." + bold "Planning only: you still enroll on Fenix."; the overlap summary banner
+  options, avoid overlaps." + bold "This tool is for planning only: you still need to enroll on Fenix." (owner's words); the overlap summary banner
   sits **under** the timetables; there is **no exam-overlap banner** (the exam list and tiles already show
   same-day exams in red).
 - **Header like the Studio tools** (DS ToolHeader layout, owner's choice, 4 Dec 2026, all four pages): logo
@@ -99,7 +99,7 @@ Undergraduate Programs. The root `index.html` and `admin.html` only redirect to 
   sites apart. No breadcrumb or version. The old "Beta version" tab on the line is gone.
 - **Trimmed page (undergraduate only, `trim` in `js/site.js`, Dec 2026, owner: "only what's needed, like
   Japanese design"):** quiet section titles (mono label over a thin blue line, no blue bars); "Timetable"
-  as the timetable title; header text "Planning only. Enroll on Fenix."; Print / PDF and Clear in the draft
+  as the timetable title; header text as on Master (below); Print / PDF and Clear in the draft
   stamp's menu (no buttons beside it); search plus one "Filter" button for Period and Program; tiles show
   short name and section only (full name on hover, exams only in the exam lists); the banner appears only
   when something is wrong (overlaps, missing sections); no "Press + Add…" hint; "Times to be confirmed" on
