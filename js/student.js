@@ -410,10 +410,7 @@
       `<hr><button role="menuitem" data-act="new">+ New empty draft</button>` +
       `<button role="menuitem" data-act="copy">Duplicate this draft</button>` +
       `<button role="menuitem" data-act="rename">Rename this draft</button>` +
-      `<button role="menuitem" data-act="delete">Delete this draft</button>` +
-      // Trimmed page: Print and Clear all live here instead of two buttons beside the stamp.
-      (site.trim ? `<hr><button role="menuitem" data-act="print">Print / PDF</button>` +
-        `<button role="menuitem" data-act="clear">Clear this draft</button>` : '');
+      `<button role="menuitem" data-act="delete">Delete this draft</button>`;
   }
 
   function toggleDraftMenu(open) {
@@ -1237,8 +1234,6 @@
     else if (btn.dataset.act === 'copy') newDraft(true);
     else if (btn.dataset.act === 'rename') renameDraft();
     else if (btn.dataset.act === 'delete') deleteDraft();
-    else if (btn.dataset.act === 'print') $('print').click();
-    else if (btn.dataset.act === 'clear') $('clear-all').click();
   });
   // Trimmed page: Period and Program sit behind one "Filter" button, which says how many are on.
   function renderFilterToggle() {
