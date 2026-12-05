@@ -22,7 +22,7 @@
       trim: true,
       typeColors: { program: ['#22409E', '#E2E6F2', '#FFFFFF'], elective: ['#B78BFC', '#F1E9FE', '#2A1458'] },  // mandatory navy, electives Master purple (owner)
       step1Intro: 'Tick the MANDATORY courses and section in which you were pre-enrolled, then go to ELECTIVES.',  // owner's words, Master only
-      step2Intro: 'After selecting the ELECTIVES, print your draft or save it as a PDF. Have several draft options ready for your enrollment day.',  // under the Electives arrow, Master only (owner)
+      step2Intro: 'After selecting the ELECTIVES, print your draft or save it as a PDF. Have several options ready for your enrollment day.',  // under the Electives arrow, Master only (owner)
       fullNames: true,
     },
     undergraduate: {
