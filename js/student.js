@@ -581,7 +581,7 @@
       </label>`;
     if (!state.myProgram) {
       $('course-list').innerHTML = `<div class="step1">${progs}<p class="pc-intro">Choose your program to see its courses.</p>` +
-        `<button type="button" class="pc-skip" data-act="skip">I have no program courses: go to electives</button></div>`;
+        `<button type="button" class="pc-skip" data-act="skip">I have no program courses: go to <span class="tip-step" data-goto="2">Electives</span></button></div>`;
       return;
     }
     const courses = data.courses.filter(c => inMyProgram(c) && (!state.unit || c.units.includes(state.unit)));
@@ -1350,6 +1350,9 @@
     $('step-tip').addEventListener('click', e => { const w = e.target.closest('.tip-step'); if (w) goToStep(Number(w.dataset.goto)); });
     $('step-tip').addEventListener('mouseover', e => { const w = e.target.closest('.tip-step'); if (w) arrow(w).classList.add('peek'); });
     $('step-tip').addEventListener('mouseout', e => { const w = e.target.closest('.tip-step'); if (w) arrow(w).classList.remove('peek'); });
+    // "I have no program courses: go to ELECTIVES" (step 1, no program yet): pointing at it fills the Electives arrow too.
+    $('course-list').addEventListener('mouseover', e => { const b = e.target.closest('.pc-skip'); if (b) arrow(b.querySelector('.tip-step')).classList.add('peek'); });
+    $('course-list').addEventListener('mouseout', e => { const b = e.target.closest('.pc-skip'); if (b) arrow(b.querySelector('.tip-step')).classList.remove('peek'); });
   }
   window.addEventListener('beforeprint', preparePrint);
   // The browser prints the page title at the top of each page: the school's full name there (owner),
