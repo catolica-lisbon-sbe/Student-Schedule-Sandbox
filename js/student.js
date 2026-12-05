@@ -20,7 +20,7 @@
   ];
   // site.typeColors: program courses in Institutional Blue, electives in Verde Licenciaturas.
   // Third value = text on the solid colour (grid blocks are filled on undergraduate).
-  // Colours by type come from the site (js/site.js): mandatory in the site's colour, electives light orange.
+  // Colours by type come from the site (js/site.js): mandatory navy, electives in the site's colour.
   const TYPE_COLORS = site.typeColors && typeof site.typeColors === 'object' ? site.typeColors : null;
   function colorFor(sel, locked) {
     if (site.typeColors) return locked ? TYPE_COLORS.program : TYPE_COLORS.elective;

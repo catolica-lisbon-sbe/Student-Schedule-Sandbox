@@ -17,7 +17,7 @@
       startHint: '<strong>If the Master Affairs team has already enrolled you in a section, pick that section.</strong> ' +
         'You can only choose your own section for electives.',
       // Same new design as undergraduate (owner, 5 Dec 2026): two steps, trimmed page, colours by type
-      // (mandatory = Master purple, electives = light orange), full names on the timetable.
+      // (mandatory = navy, electives = Master purple), full names on the timetable.
       twoSteps: true,
       trim: true,
       typeColors: { program: ['#22409E', '#E2E6F2', '#FFFFFF'], elective: ['#B78BFC', '#F1E9FE', '#2A1458'] },  // mandatory navy, electives Master purple (owner)
@@ -36,13 +36,13 @@
       // Two steps (owner's choice, Dec 2026): 1) tick the program courses Student Affairs enrolled
       // you in, with your section: they are locked, in every draft; 2) add electives.
       twoSteps: true,
-      // Trimmed page (owner's choice, Dec 2026, "only what's needed"): Print and Clear all in the
-      // draft menu, filters behind one button, short tiles, a banner only when something is wrong.
+      // Trimmed page (owner's choice, Dec 2026, "only what's needed"): Print and Clear all beside the
+      // stamp, search + Period + a Filter button for Program, short tiles, a banner only when something is wrong.
       trim: true,
-      // One colour per kind of course (owner's choice, Dec 2026): mandatory = Verde Licenciaturas,
-      // electives = light orange; [fill, tint, text on the fill]. Blue stays for buttons and commands.
+      // One colour per kind of course (owner's choice, Dec 2026): mandatory = navy, electives = Verde
+      // Licenciaturas; [fill, tint, text on the fill]. Blue stays for buttons and commands.
       typeColors: { program: ['#22409E', '#E2E6F2', '#FFFFFF'], elective: ['#6CC9CC', '#E2F5F5', '#0B3D3E'] },  // mandatory navy, electives Verde Licenciaturas (owner)
-      step1Intro: 'Tick the MANDATORY courses and section you are enrolled in, then go to ELECTIVES.',  // like Master, without pre-enrolment (owner)
+      step1Intro: 'Tick your MANDATORY courses and section, then go to ELECTIVES.',  // owner's words (no pre-enrolment on undergraduate)
       step2Intro: 'After selecting the Electives, print your draft or save it as a PDF. Have several options ready for your enrollment day.',
       // Timetable blocks show the full course name, not the short one (owner, Dec 2026).
       fullNames: true,
