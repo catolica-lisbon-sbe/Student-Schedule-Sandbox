@@ -568,7 +568,7 @@
   function suggestHtml(list) {
     if (!state.suggest.on) {
       return `<div class="suggest"><button type="button" class="btn small suggest-open" data-act="suggest">Suggest an elective</button>` +
-        `<span class="suggest-hint">One that fits your timetable</span></div>`;
+        `<span class="suggest-hint">One that fits your timetable and exam calendar</span></div>`;
     }
     const cur = currentSuggestion(list);
     // While the box is open its suggestion shows dashed on the timetable, unless the student is
