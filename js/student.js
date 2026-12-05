@@ -105,6 +105,8 @@
     editFixed: '',
     // Step 2: the added elective whose section list is open in the course list to change it. Not saved.
     editSel: '',
+    // Step 2: "Suggest an elective" box: open or not, and which suggestion is shown. Not saved.
+    suggest: { on: false, i: 0 },
     // The added course whose section dropdown is open in Your courses. Not saved.
     open: '',
     // The section being tried on the timetable while pointing at it: { code, option }. Not saved.
@@ -402,6 +404,7 @@
     state.pickFixed = '';
     state.editFixed = '';
     state.editSel = '';
+    state.suggest = { on: false, i: 0 };
     if (step === 2) {
       const missing = [...state.fixed].filter(([, sel]) => !sel.option).map(([code]) => data.byCode.get(code).name);
       const err = $('pc-error');
@@ -528,9 +531,60 @@
     // program and an elective in another.
     const electives = shown.filter(isElective);
     const others = shown.filter(c => !isElective(c));
-    $('course-list').innerHTML = (shown.length ? '' : none) +
+    $('course-list').innerHTML = suggestHtml(list) + (shown.length ? '' : none) +
       (electives.length ? `<div class="list-divider elec">Electives · ${electives.length}</div>` + electives.map(c => cardHtml(c, list)).join('') : '') +
       (others.length ? `<div class="list-divider elec">Other courses · ${others.length}</div>` + others.map(c => cardHtml(c, list)).join('') : '');
+  }
+
+  /* ---------- Suggest an elective (step 2) ---------- */
+
+  // Every elective section that fits around the student's timetable: not added yet, in the chosen
+  // period, no overlap with what they have (reference weeks). Fixed rules, no AI: the order is
+  // shuffled once per visit so "Another" walks through them all.
+  const suggestOrder = new Map();
+  const suggestRank = key => {
+    if (!suggestOrder.has(key)) suggestOrder.set(key, Math.random());
+    return suggestOrder.get(key);
+  };
+  function suggestions(list) {
+    const out = [];
+    data.courses.forEach(c => {
+      if (!isElective(c) || state.fixed.has(c.code) || state.selections.has(c.code)) return;
+      if (state.unit && !c.units.includes(state.unit)) return;
+      c.options.forEach(o => { if (optionFits(c, o, list)) out.push({ course: c, option: o }); });
+    });
+    return out.sort((a, b) => suggestRank(a.course.code + '|' + a.option.id) - suggestRank(b.course.code + '|' + b.option.id));
+  }
+  function currentSuggestion(list) {
+    if (!state.suggest.on) return null;
+    const all = suggestions(list);
+    if (!all.length) return { all, pick: null };
+    state.suggest.i = ((state.suggest.i % all.length) + all.length) % all.length;
+    return { all, pick: all[state.suggest.i] };
+  }
+  function suggestHtml(list) {
+    if (!state.suggest.on) {
+      return `<div class="suggest"><button type="button" class="btn small suggest-open" data-act="suggest">Suggest an elective</button>` +
+        `<span class="suggest-hint">One that fits your timetable</span></div>`;
+    }
+    const cur = currentSuggestion(list);
+    // While the box is open its suggestion shows dashed on the timetable, unless the student is
+    // trying something else (picking or changing a section).
+    if (cur.pick && !state.picking && !state.editSel && !state.preview) state.preview = { code: cur.pick.course.code, option: cur.pick.option.id };
+    const close = `<button type="button" class="suggest-close" data-act="suggest-close" aria-label="Close suggestions">×</button>`;
+    if (!cur.pick) {
+      return `<div class="suggest on" role="status"><div class="suggest-top"><span class="suggest-label">Suggestion</span>${close}</div>` +
+        `<p class="suggest-none">No elective${state.unit ? ` in ${esc(unitNames.get(state.unit))}` : ''} fits around your timetable without an overlap.</p></div>`;
+    }
+    const { course, option } = cur.pick;
+    const periods = course.units.map(u => unitNames.get(u) || u).join(' / ');
+    const sec = course.options.length > 1 ? `${option.label} · ` : '';
+    return `<div class="suggest on" role="status" data-code="${esc(course.code)}">` +
+      `<div class="suggest-top"><span class="suggest-label">Suggestion ${state.suggest.i + 1} of ${cur.all.length}</span>${close}</div>` +
+      `<h3 title="${esc(course.name)}">${esc(course.name)}</h3>` +
+      `<span class="cc-meta">${esc([nameNote(course), periods, sec + slotText(option)].filter(Boolean).join(' · '))}</span>` +
+      `<div class="suggest-acts"><button type="button" class="btn small primary" data-act="suggest-add">Add</button>` +
+      `<button type="button" class="btn small" data-act="suggest-next">Another</button></div></div>`;
   }
 
   // The two steps above the course list; the done step can be reopened to change it.
@@ -1056,7 +1110,12 @@
   // Tries a section on the timetable (null stops): only the grids are redrawn, so the
   // list the student is pointing at stays in place.
   function setPreview(code, option) {
-    const next = code ? { code, option } : null;
+    let next = code ? { code, option } : null;
+    // Pointing away from a section goes back to the open suggestion, if any.
+    if (!next && state.suggest.on) {
+      const cur = currentSuggestion(drawn.list);
+      if (cur.pick) next = { code: cur.pick.course.code, option: cur.pick.option.id };
+    }
     const same = (!next && !state.preview) || (next && state.preview && next.code === state.preview.code && next.option === state.preview.option);
     if (same) return;
     state.preview = next;
@@ -1176,6 +1235,20 @@
       update();
       const cur = document.querySelector(`.pc-row[data-code="${CSS.escape(code)}"] .sec.on`);
       if (cur) { cur.focus({ preventScroll: true }); cur.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+      return;
+    }
+    // Suggest an elective: open, add the one shown, show another, close.
+    if (act && /^suggest/.test(act.dataset.act)) {
+      const a = act.dataset.act;
+      const cur = currentSuggestion(drawn.list);
+      state.preview = null;
+      if (a === 'suggest') state.suggest = { on: true, i: 0 };
+      else if (a === 'suggest-close') state.suggest = { on: false, i: 0 };
+      else if (a === 'suggest-next') state.suggest.i++;
+      else if (a === 'suggest-add' && cur && cur.pick) { addCourse(cur.pick.course.code, cur.pick.option.id); return; }
+      update();
+      const next = document.querySelector(a === 'suggest-close' ? '.suggest-open' : '.suggest [data-act="suggest-next"], .suggest-close');
+      if (next) next.focus({ preventScroll: true });
       return;
     }
     // Step 2: the section button of an added elective, or its name, opens its section list (owner).
@@ -1307,6 +1380,10 @@
       update();
       const btn = code && document.querySelector(`.tile[data-code="${CSS.escape(code)}"] .dd-btn`);
       if (btn) btn.focus({ preventScroll: true });
+    } else if (e.key === 'Escape' && state.suggest.on) {
+      state.suggest = { on: false, i: 0 };
+      state.preview = null;
+      update();
     }
   });
   // A click anywhere else closes an open section dropdown.
