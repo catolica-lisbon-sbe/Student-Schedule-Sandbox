@@ -1332,10 +1332,21 @@ a { color: var(--blue-ink); }
    (pointing at one lifts its arrow; no underline, owner). */
 .tip-step {
   font: 600 12px/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase;
-  background: none; border: 0; padding: 0 1px; margin: 0; cursor: pointer; position: relative;
+  background: none; border: 0; margin: 0; cursor: pointer; position: relative;
   color: var(--mand-ink); vertical-align: baseline;
 }
 .tip-step[data-goto="2"] { color: var(--elec-ink); }
 .tip-step:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 2px; }
-.step { transition: translate 200ms var(--ease-studio), filter 200ms; }
-.step.peek { translate: 0 -2px; filter: brightness(1.08) saturate(1.1); }
+.step { transition: translate 200ms var(--ease-studio), background-color 200ms, color 200ms; }
+/* Pointing at a step name in the tip fills its arrow with the step colour (owner: not white) and lifts it. */
+.step.peek { translate: 0 -2px; background: var(--st); color: var(--st-on); }
+/* The step names light up in turn (soft tint of their colour) just after the arrows slide in, and on hover. */
+.tip-step { border-radius: 3px; padding: 1px 3px; transition: background-color 200ms; }
+.tip-step:hover { background: var(--mand-tint); }
+.tip-step[data-goto="2"]:hover { background: var(--elec-tint); }
+@media (prefers-reduced-motion: no-preference) {
+  .tip-step { animation: tip-glow-m 900ms var(--ease-studio) 640ms backwards; }
+  .tip-step[data-goto="2"] { animation-name: tip-glow-e; animation-delay: 940ms; }
+}
+@keyframes tip-glow-m { 0%, 100% { background-color: transparent; } 35% { background-color: var(--mand-tint); } }
+@keyframes tip-glow-e { 0%, 100% { background-color: transparent; } 35% { background-color: var(--elec-tint); } }
