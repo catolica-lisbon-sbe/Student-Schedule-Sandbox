@@ -539,7 +539,8 @@
   /* ---------- Suggest an elective (step 2) ---------- */
 
   // Every elective section that fits around the student's timetable: not added yet, in the chosen
-  // period, no overlap with what they have (reference weeks). Fixed rules, no AI: the order is
+  // period, no overlap with what they have (reference weeks) and no exam on the same day as one of
+  // theirs (owner). Fixed rules, no AI: the order is
   // shuffled once per visit so "Another" walks through them all.
   const suggestOrder = new Map();
   const suggestRank = key => {
@@ -548,10 +549,12 @@
   };
   function suggestions(list) {
     const out = [];
+    const examDays = new Set(examItems(list).map(it => it.exam.date));
+    const examFree = (c, o) => !E.examsForOption(c, o, examLink.byCode.get(c.code) || []).some(x => examDays.has(x.date));
     data.courses.forEach(c => {
       if (!isElective(c) || state.fixed.has(c.code) || state.selections.has(c.code)) return;
       if (state.unit && !c.units.includes(state.unit)) return;
-      c.options.forEach(o => { if (optionFits(c, o, list)) out.push({ course: c, option: o }); });
+      c.options.forEach(o => { if (optionFits(c, o, list) && examFree(c, o)) out.push({ course: c, option: o }); });
     });
     return out.sort((a, b) => suggestRank(a.course.code + '|' + a.option.id) - suggestRank(b.course.code + '|' + b.option.id));
   }
@@ -574,7 +577,7 @@
     const close = `<button type="button" class="suggest-close" data-act="suggest-close" aria-label="Close suggestions">×</button>`;
     if (!cur.pick) {
       return `<div class="suggest on" role="status"><div class="suggest-top"><span class="suggest-label">Suggestion</span>${close}</div>` +
-        `<p class="suggest-none">No elective${state.unit ? ` in ${esc(unitNames.get(state.unit))}` : ''} fits around your timetable without an overlap.</p></div>`;
+        `<p class="suggest-none">No elective${state.unit ? ` in ${esc(unitNames.get(state.unit))}` : ''} fits around your timetable without a class or exam overlap.</p></div>`;
     }
     const { course, option } = cur.pick;
     const periods = course.units.map(u => unitNames.get(u) || u).join(' / ');
