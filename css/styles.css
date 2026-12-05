@@ -1285,7 +1285,8 @@ a { color: var(--blue-ink); }
 .step.done { background: var(--st); color: var(--st-on); }
 /* A finished Mandatory step shows a padlock: those courses are now locked (owner). */
 .step-lock { display: none; position: relative; z-index: 1; }
-.step.done .step-lock { display: inline-flex; }
+.step.done .step-lock:not(.step-unlock) { display: inline-flex; }
+.step.on .step-unlock { display: inline-flex; }   /* open padlock while choosing (owner) */
 .step-lock .lock-ic { width: 13px; height: 13px; }
 
 /* Master: mandatory courses in Master purple (owner, 5 Dec 2026); undergraduate keeps Verde Licenciaturas. */

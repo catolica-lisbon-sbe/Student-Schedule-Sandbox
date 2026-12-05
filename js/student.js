@@ -205,6 +205,8 @@
 
   // A padlock (Lucide "lock", ISC licence) on locked program courses.
   const LOCK = '<svg class="lock-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
+  // Open padlock (Lucide "lock-open"): on the Mandatory arrow while the student is still choosing.
+  const UNLOCK = '<svg class="lock-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>';
 
   // Courses with a section picked: the ones on the timetable, in overlaps and exams.
   function entries() {
@@ -521,7 +523,7 @@
     // Built once and then updated, so the arrows slide in only when the page opens (motion "D").
     if (!box.firstChild) {
       box.innerHTML =
-        `<button type="button" class="step" data-step="1"><span class="st">Mandatory</span><span class="step-lock" aria-hidden="true">${LOCK}</span></button>` +
+        `<button type="button" class="step" data-step="1"><span class="st">Mandatory</span><span class="step-lock" aria-hidden="true">${LOCK}</span><span class="step-lock step-unlock" aria-hidden="true">${UNLOCK}</span></button>` +
         `<button type="button" class="step" data-step="2"><span class="st">Electives</span></button>`;
     }
     const [b1, b2] = box.querySelectorAll('.step');
