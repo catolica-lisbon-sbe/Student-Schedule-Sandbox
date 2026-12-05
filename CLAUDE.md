@@ -139,7 +139,7 @@ Undergraduate Programs. The root `index.html` and `admin.html` only redirect to 
   binding and may change later."
 - **Printing**: one A4 landscape page per part: page 1 = compact header + both trimester grids
   (blocks 56px, names 13px); page 2 = exam lists, overlap/exam warnings (moved after the grids), course list,
-  disclaimer. The course list has a "Your courses" heading. The phone rules also apply when printing, so the print CSS forces the timetable to show
+  disclaimer. The course list has a "Your courses" heading. New versions (owner, Dec 2026): mono "WEEKLY TIMETABLE" title over a thin blue line with the draft stamp at the right (no "My timetable" line, the draft name is only in the stamp); "Your courses" = one line per course with a 3px bar in its type colour, the section in a small mono box and day/time/room muted below. The phone rules also apply when printing, so the print CSS forces the timetable to show
   (it was hidden in Chrome, which printed only the header). Checked with Chrome "print to PDF".
 
 ## Files
