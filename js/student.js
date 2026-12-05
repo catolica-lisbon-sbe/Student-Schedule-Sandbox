@@ -103,6 +103,8 @@
     pickFixed: '',
     // Step 1: the locked course whose section list is open to change it (pointing shows it dashed). Not saved.
     editFixed: '',
+    // Step 2: the added elective whose section list is open in the course list to change it. Not saved.
+    editSel: '',
     // The added course whose section dropdown is open in Your courses. Not saved.
     open: '',
     // The section being tried on the timetable while pointing at it: { code, option }. Not saved.
@@ -349,6 +351,7 @@
     if (!sel) return;
     sel.option = id;
     state.open = '';
+    state.editSel = '';
     state.preview = null;
     update();
     const btn = document.querySelector(`.tile[data-code="${CSS.escape(code)}"] .dd-btn`);
@@ -398,6 +401,7 @@
   function goToStep(step) {
     state.pickFixed = '';
     state.editFixed = '';
+    state.editSel = '';
     if (step === 2) {
       const missing = [...state.fixed].filter(([, sel]) => !sel.option).map(([code]) => data.byCode.get(code).name);
       const err = $('pc-error');
@@ -486,7 +490,7 @@
   /* ---------- Rendering: course list ---------- */
 
   function renderFilters() {
-    // The undergraduate page has no Program filter (search and period only).
+    // The new pages have no Program filter in the course list (owner: step 1 already picks the program).
     if ($('programme')) {
       $('programme').innerHTML = '<option value="">All programs</option>' +
         data.programmes.map(p => `<option value="${esc(p.code)}">${esc(p.label)}</option>`).join('');
@@ -682,10 +686,21 @@
     const n = course.options.length;
     const periods = course.units.map(u => unitNames.get(u) || u).join(' / ');
     const what = n === 1 ? slotText(course.options[0]) : `${n} sections`;
+    // An added course with several sections: its section as a button that opens the list (current one
+    // highlighted, pointing shows it dashed), as in the Mandatory step (owner). Clicking the name does the same.
+    const sel = state.selections.get(course.code);
+    const cur = added && sel && course.options.find(o => o.id === sel.option);
+    let change = '';
+    if (added && n > 1 && state.editSel === course.code) {
+      change = `<div class="cc-body"><span class="dd-label">Change your section</span>${optionsHtml(course, sel.option, list.filter(e => e.course !== course.code && e.course !== course))}</div>`;
+    } else if (cur && n > 1) {
+      change = `<div class="cc-body"><button type="button" class="pc-change dd-btn" data-act="edit-sel" aria-label="Your section of ${esc(course.name)}: ${esc(cur.label)}. Change section">` +
+        `<span>${esc(`${cur.label} · ${slotText(cur)}`)}</span><i aria-hidden="true"></i></button></div>`;
+    }
     return `<article class="course-card tick-card${added ? ' is-added' : ''}${picking ? ' picking' : ''}"${added || picking ? '' : ' draggable="true"'} data-code="${esc(course.code)}">
       <label class="cc-tick"><input type="checkbox" class="cc-check" data-code="${esc(course.code)}"${added || picking ? ' checked' : ''}>
         <span><h3>${esc(course.name)}</h3><span class="cc-meta">${esc([nameNote(course), periods, what].filter(Boolean).join(' · '))}</span></span></label>
-      ${picking ? `<div class="cc-body"><span class="dd-label">Choose your section</span>${optionsHtml(course, '', list)}</div>` : ''}</article>`;
+      ${picking ? `<div class="cc-body"><span class="dd-label">Choose your section</span>${optionsHtml(course, '', list)}</div>` : change}</article>`;
   }
 
   /* ---------- Rendering: Your courses (tiles above the timetable) ---------- */
@@ -1163,6 +1178,19 @@
       if (cur) { cur.focus({ preventScroll: true }); cur.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
       return;
     }
+    // Step 2: the section button of an added elective, or its name, opens its section list (owner).
+    const tick = e.target.closest('.tick-card.is-added');
+    if (tick && data.byCode.get(tick.dataset.code).options.length > 1 &&
+        ((act && act.dataset.act === 'edit-sel') || (!act && e.target.closest('.cc-tick') && !e.target.closest('input')))) {
+      e.preventDefault();
+      const code = tick.dataset.code;
+      state.editSel = act && state.editSel === code ? '' : code;
+      state.preview = null;
+      update();
+      const cur = document.querySelector(`.tick-card[data-code="${CSS.escape(code)}"] .sec.on`);
+      if (cur) { cur.focus({ preventScroll: true }); cur.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+      return;
+    }
     if (act && act.dataset.act === 'edit-fixed') {
       const code = act.closest('.pc-row').dataset.code;
       state.editFixed = state.editFixed === code ? '' : code;
@@ -1181,7 +1209,8 @@
     if (!card) return;
     const sec = e.target.closest('.sec');
     const btn = e.target.closest('button[data-act]');
-    if (sec) addCourse(card.dataset.code, sec.dataset.opt);
+    if (sec && state.selections.has(card.dataset.code)) setOption(card.dataset.code, sec.dataset.opt);
+    else if (sec) addCourse(card.dataset.code, sec.dataset.opt);
     else if (btn && btn.dataset.act === 'add') addCourse(card.dataset.code);
     else if (btn && btn.dataset.act === 'remove') removeCourse(card.dataset.code);
     else if (btn && btn.dataset.act === 'cancel') { state.picking = ''; state.preview = null; update(); }
@@ -1271,9 +1300,9 @@
       e.preventDefault();
       const next = e.key === 'ArrowDown' ? sec.nextElementSibling : sec.previousElementSibling;
       if (next) next.focus();
-    } else if (e.key === 'Escape' && (state.open || state.picking || state.editFixed)) {
+    } else if (e.key === 'Escape' && (state.open || state.picking || state.editFixed || state.editSel)) {
       const code = state.open;
-      state.open = state.picking = state.editFixed = '';
+      state.open = state.picking = state.editFixed = state.editSel = '';
       state.preview = null;
       update();
       const btn = code && document.querySelector(`.tile[data-code="${CSS.escape(code)}"] .dd-btn`);
@@ -1284,6 +1313,7 @@
   document.addEventListener('click', e => {
     if (state.open && !e.target.closest('.tile')) { state.open = ''; state.preview = null; update(); }
     if (state.editFixed && !e.target.closest(`.pc-row[data-code="${CSS.escape(state.editFixed)}"]`)) { state.editFixed = ''; state.preview = null; update(); }
+    if (state.editSel && !e.target.closest(`.tick-card[data-code="${CSS.escape(state.editSel)}"]`)) { state.editSel = ''; state.preview = null; update(); }
   });
 
   // Drag and drop, both ways:
