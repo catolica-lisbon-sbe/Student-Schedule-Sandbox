@@ -118,7 +118,7 @@ Undergraduate Programs. The root `index.html` and `admin.html` only redirect to 
   The panel is titled "All courses" (drafts panel: "Your drafts"; chips panel: "Your courses and sections", owner); the stepper shows two chevron arrows ("Mandatory" green → "Electives" orange, no numbers; current and finished steps filled in their colour; a finished Mandatory step shows a padlock after the word, an open padlock while choosing; every padlock (chips, blocks, exam chips) follows it: open in step 1, closed in step 2 (owner); the colours of their
   timetable blocks); elective cards use the same template as the step-1 rows (ticked = white, green outline).
   No "Lock and add electives" button (owner). Motion "D": when the page opens the two arrows slide in one after the
-  other, then stay still (owner tried a progress fill and a sweep, rejected). Labels in mono capitals, fixed 40px height. Clicking Electives goes on (blocked while a section is missing).
+  other, then stay still (owner tried a progress fill and a sweep, rejected). Labels in mono capitals, fixed 40px height. Clicking Electives goes on (blocked while a section is missing); the Mandatory arrow is a lock switch: clicking it while open locks and goes to Electives (same check), clicking it closed unlocks and goes back (owner).
   The steps are called "Mandatory" and "Electives"; the ✓ Mandatory tab reopens step 1. Mandatory courses show a padlock;
   in step 1 they also get a × (chips and blocks) to remove them, in step 2 they cannot be removed. In step 1 an unticked course can also be dragged onto the timetable
   (ticks it), and a mandatory block dragged back to the list removes it. A ticked or dropped course with several sections

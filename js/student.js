@@ -532,7 +532,7 @@
     b1.className = `step${one ? ' on' : ' done'}`;
     b1.toggleAttribute('aria-current', one);
     if (one) b1.setAttribute('aria-current', 'step');
-    b1.title = one ? '' : 'Edit your mandatory courses';
+    b1.title = one ? 'Lock your mandatory courses and go to Electives' : 'Unlock and edit your mandatory courses';
     b2.className = `step${one ? '' : ' on'}`;
     b2.toggleAttribute('aria-current', !one);
     if (!one) b2.setAttribute('aria-current', 'step');
@@ -1180,7 +1180,10 @@
   });
   if ($('stepper')) $('stepper').addEventListener('click', e => {
     const btn = e.target.closest('button[data-step]');
-    if (btn) goToStep(Number(btn.dataset.step));
+    if (!btn) return;
+    // The Mandatory arrow is a lock switch (owner): open (step 1) → lock and go to Electives; closed → unlock.
+    const n = Number(btn.dataset.step);
+    goToStep(n === 1 && state.step === 1 ? 2 : n);
   });
 
   // Your courses: remove, open the section dropdown, choose a section.
@@ -1336,7 +1339,7 @@
   // Tip words linked to the step arrows (see renderSteps).
   if ($('step-tip')) {
     const arrow = el => el && $('stepper').querySelector(`.step[data-step="${el.dataset.goto}"]`);
-    $('step-tip').addEventListener('click', e => { const w = e.target.closest('.tip-step'); if (w) arrow(w).click(); });
+    $('step-tip').addEventListener('click', e => { const w = e.target.closest('.tip-step'); if (w) goToStep(Number(w.dataset.goto)); });
     $('step-tip').addEventListener('mouseover', e => { const w = e.target.closest('.tip-step'); if (w) arrow(w).classList.add('peek'); });
     $('step-tip').addEventListener('mouseout', e => { const w = e.target.closest('.tip-step'); if (w) arrow(w).classList.remove('peek'); });
   }
