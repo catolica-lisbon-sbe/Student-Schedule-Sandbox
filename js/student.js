@@ -684,7 +684,7 @@
     let added = allEntries().map(a => list.find(e => e.course === a.course) || a);
     // New design: a course shows here only once its section is picked (owner).
     if (site.trim) added = added.filter(e => e.option);
-    $('mine-bar').textContent = `Your courses · ${added.length}`;
+    $('mine-bar').textContent = `${site.trim ? 'Your courses and sections' : 'Your courses'} · ${added.length}`;
     if (state.open && !state.selections.has(state.open)) state.open = '';
     const empty = `<p class="mine-empty">${site.twoSteps ? 'None yet. Tick a course in the list.' : 'None yet. Press “+ Add” on a course in the list.'}</p>`;
     const terms = data.terms;
