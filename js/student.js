@@ -679,12 +679,35 @@
   // One small tile per added course, in the course colour: short name, full name, section
   // (a dropdown when the course has several), exam dates, overlap warning, × to remove.
   function renderMine(list, clashes) {
-    const added = allEntries().map(a => list.find(e => e.course === a.course) || a);
+    let added = allEntries().map(a => list.find(e => e.course === a.course) || a);
+    // New design: a course shows here only once its section is picked (owner).
+    if (site.trim) added = added.filter(e => e.option);
     $('mine-bar').textContent = `Your courses · ${added.length}`;
     if (state.open && !state.selections.has(state.open)) state.open = '';
-    $('mine').innerHTML = added.length
-      ? `<div class="tiles">${added.map(e => tileHtml(e, list, clashes)).join('')}</div>`
-      : `<p class="mine-empty">${site.twoSteps ? 'None yet. Tick a course in the list.' : 'None yet. Press “+ Add” on a course in the list.'}</p>`;
+    const empty = `<p class="mine-empty">${site.twoSteps ? 'None yet. Tick a course in the list.' : 'None yet. Press “+ Add” on a course in the list.'}</p>`;
+    const terms = data.terms;
+    if (!added.length) {
+      $('mine').innerHTML = empty;
+    } else if (site.trim && terms.length > 1) {
+      // By period, like the grids below (owner's choice "B"): one column per trimester; a course that
+      // runs in every trimester (a semester course) sits once in a row across the columns.
+      const termsOf = e => terms.filter(t => e.option.sessions.some(inTermOf(t)));
+      const span = [];
+      const cols = terms.map(() => []);
+      added.forEach(e => {
+        const ts = termsOf(e);
+        if (ts.length === terms.length) span.push(e);
+        else cols[ts.length ? terms.indexOf(ts[0]) : 0].push(e);
+      });
+      const sem = data.units.find(u => /^S/.test(u.code));
+      const tiles = es => `<div class="tiles">${es.map(e => tileHtml(e, list, clashes)).join('')}</div>`;
+      $('mine').innerHTML = `<div class="mine-cols">` +
+        (span.length ? `<div class="mine-group mine-span"><div class="mine-head">${esc(sem ? unitNames.get(sem.code) + ' · ' : '')}Both trimesters</div>${tiles(span)}</div>` : '') +
+        terms.map((t, i) => `<div class="mine-group"><div class="mine-head">${esc(t.label)}</div>${cols[i].length ? tiles(cols[i]) : '<p class="mine-none">None</p>'}</div>`).join('') +
+        `</div>`;
+    } else {
+      $('mine').innerHTML = `<div class="tiles">${added.map(e => tileHtml(e, list, clashes)).join('')}</div>`;
+    }
     // An open dropdown that would run off the right edge opens towards the left instead.
     const pop = document.querySelector('.tile.open .sec-list');
     if (pop && pop.getBoundingClientRect().right > document.documentElement.clientWidth - 8) pop.parentNode.classList.add('to-left');
