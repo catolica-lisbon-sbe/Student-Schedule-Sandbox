@@ -138,6 +138,13 @@
   // Programs a student can belong to in step 1 (electives are not a program).
   const isElective = c => c.programmes.some(p => /^ELEC/i.test(p));
   const ownPrograms = data.programmes.filter(p => !/^ELEC/i.test(p.code));
+  // Two different courses with the same name (e.g. "Marketing" in IUP and in the Licenciatura): their
+  // lists add the program(s), so students can tell them apart (owner, Dec 2026).
+  const progLabel = new Map(data.programmes.map(p => [p.code, p.label]));
+  const nameCount = new Map();
+  data.courses.forEach(c => nameCount.set(c.name, (nameCount.get(c.name) || 0) + 1));
+  const nameNote = c => nameCount.get(c.name) > 1
+    ? c.programmes.filter(p => !/^ELEC/i.test(p)).map(p => progLabel.get(p) || p).join(' / ') : '';
   // Step 1 "All programs" (owner): the courses of every program, for students who don't find theirs.
   const ALL_PROGRAMS = '*';
   const inMyProgram = c => state.myProgram === ALL_PROGRAMS
@@ -534,6 +541,7 @@
     if (one) b1.setAttribute('aria-current', 'step');
     b1.title = one ? 'Lock your mandatory courses and go to Electives' : 'Unlock and edit your mandatory courses';
     b2.className = `step${one ? '' : ' on'}`;
+    b2.title = one ? 'Lock your mandatory courses and go to Electives' : '';
     b2.toggleAttribute('aria-current', !one);
     if (!one) b2.setAttribute('aria-current', 'step');
     box.dataset.step = state.step;
@@ -607,7 +615,7 @@
       // An unticked course can also be dragged onto the timetable to tick it.
       return `<div class="pc-row${on ? ' on' : ''}" data-code="${esc(c.code)}"${on ? '' : ' draggable="true"'}>
         <label><input type="checkbox" data-code="${esc(c.code)}"${on ? ' checked' : ''}>
-          <span><b>${esc(c.name)}</b><small>${n === 1 ? esc(slotText(c.options[0])) : `${n} sections`}</small></span></label>
+          <span><b>${esc(c.name)}</b><small>${esc([nameNote(c), n === 1 ? slotText(c.options[0]) : `${n} sections`].filter(Boolean).join(' · '))}</small></span></label>
         ${section}</div>`;
     };
     // No "Lock and add electives" button (owner): the step arrows lead on, the Electives one moves.
@@ -672,7 +680,7 @@
     const what = n === 1 ? slotText(course.options[0]) : `${n} sections`;
     return `<article class="course-card tick-card${added ? ' is-added' : ''}${picking ? ' picking' : ''}"${added || picking ? '' : ' draggable="true"'} data-code="${esc(course.code)}">
       <label class="cc-tick"><input type="checkbox" class="cc-check" data-code="${esc(course.code)}"${added || picking ? ' checked' : ''}>
-        <span><h3>${esc(course.name)}</h3><span class="cc-meta">${esc([periods, what].filter(Boolean).join(' · '))}</span></span></label>
+        <span><h3>${esc(course.name)}</h3><span class="cc-meta">${esc([nameNote(course), periods, what].filter(Boolean).join(' · '))}</span></span></label>
       ${picking ? `<div class="cc-body"><span class="dd-label">Choose your section</span>${optionsHtml(course, '', list)}</div>` : ''}</article>`;
   }
 
