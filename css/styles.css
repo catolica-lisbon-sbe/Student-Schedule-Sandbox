@@ -1053,7 +1053,7 @@ a { color: var(--blue-ink); }
 .step:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
 .sidebar.step-1 .filters { display: none; }
 
-.step1 { display: grid; gap: 8px; }
+.step1 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }   /* section lists never wider than the panel */
 .pc-intro { margin: 0; font-size: 13px; color: var(--muted); }
 .pc-row { border: 1px solid var(--card-line); border-radius: var(--radius-card); background: var(--grey); padding: 8px 10px; }
 .pc-row.on { background: var(--surface); border-color: var(--blue); }
@@ -1367,3 +1367,8 @@ a { color: var(--blue-ink); }
   :root[data-theme="dark"] .mine-warn-head { color: #F5B26B; }
   :root[data-theme="dark"] .mine-warn p { color: #F3D9B8; }
 }
+
+/* Step 1: the chosen section of a locked course, as a button that opens the section list (owner: the
+   dashed preview must show when changing it, which a dropdown cannot do). */
+.pc-change { width: 100%; justify-content: space-between; text-align: left; font-size: 13px; }
+.pc-change span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }

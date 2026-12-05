@@ -101,6 +101,8 @@
     // Step 1: a mandatory course with several sections waiting for its section (not saved): it
     // is added only once a section is chosen.
     pickFixed: '',
+    // Step 1: the locked course whose section list is open to change it (pointing shows it dashed). Not saved.
+    editFixed: '',
     // The added course whose section dropdown is open in Your courses. Not saved.
     open: '',
     // The section being tried on the timetable while pointing at it: { code, option }. Not saved.
@@ -388,12 +390,14 @@
     if (sel) sel.option = option;
     else state.fixed.set(code, { option, color: freeColor() });
     if (state.pickFixed === code) state.pickFixed = '';
+    if (state.editFixed === code) state.editFixed = '';
     state.preview = null;
     update();
   }
 
   function goToStep(step) {
     state.pickFixed = '';
+    state.editFixed = '';
     if (step === 2) {
       const missing = [...state.fixed].filter(([, sel]) => !sel.option).map(([code]) => data.byCode.get(code).name);
       const err = $('pc-error');
@@ -601,13 +605,13 @@
         // Just ticked (or dropped on the timetable): the sections as a list, as in step 2; pointing
         // at one shows it dashed on the timetable.
         section = `<span class="dd-label">Choose your section</span>${optionsHtml(c, '', list.filter(e => e.course !== c))}`;
+      } else if (on && c.options.length > 1 && state.editFixed === c.code) {
+        // Changing the section: the same list as when ticking; pointing at one shows it dashed (owner).
+        section = `<span class="dd-label">Change your section</span>${optionsHtml(c, sel.option, list.filter(e => e.course !== c))}`;
       } else if (on && c.options.length > 1) {
-        section = `<select class="pc-sec${sel.option ? '' : ' pending'}" data-code="${esc(c.code)}" aria-label="Your section of ${esc(c.name)}">` +
-          `<option value="">Choose your section…</option>` +
-          c.options.map(o => {
-            const fits = optionFits(c, o, list.filter(e => e.course !== c));
-            return `<option value="${esc(o.id)}"${o.id === sel.option ? ' selected' : ''}>${esc(o.label)} · ${esc(slotText(o))}${fits ? '' : ' ⚠ overlaps'}</option>`;
-          }).join('') + '</select>';
+        const cur = c.options.find(o => o.id === sel.option);
+        section = `<button type="button" class="pc-change dd-btn" data-act="edit-fixed" aria-expanded="false" aria-label="Your section of ${esc(c.name)}: ${esc(cur ? cur.label : '')}. Change section">` +
+          `<span>${esc(cur ? `${cur.label} · ${slotText(cur)}` : 'Choose your section…')}</span><i aria-hidden="true"></i></button>`;
       } else if (on) {
         section = `<span class="pc-one">${esc(c.options[0].label)} · ${esc(slotText(c.options[0]))}</span>`;
       }
@@ -1145,6 +1149,15 @@
     const act = e.target.closest('button[data-act]');
     if (act && act.dataset.act === 'confirm') { goToStep(2); return; }
     if (act && act.dataset.act === 'skip') { goToStep(2); return; }
+    if (act && act.dataset.act === 'edit-fixed') {
+      const code = act.closest('.pc-row').dataset.code;
+      state.editFixed = state.editFixed === code ? '' : code;
+      state.preview = null;
+      update();
+      const cur = document.querySelector(`.pc-row[data-code="${CSS.escape(code)}"] .sec.on, .pc-row[data-code="${CSS.escape(code)}"] .sec`);
+      if (cur) cur.focus({ preventScroll: true });
+      return;
+    }
     const pcSec = e.target.closest('.pc-row .sec');
     if (pcSec) {
       addFixed(pcSec.closest('.pc-row').dataset.code, pcSec.dataset.opt);
@@ -1244,9 +1257,9 @@
       e.preventDefault();
       const next = e.key === 'ArrowDown' ? sec.nextElementSibling : sec.previousElementSibling;
       if (next) next.focus();
-    } else if (e.key === 'Escape' && (state.open || state.picking)) {
+    } else if (e.key === 'Escape' && (state.open || state.picking || state.editFixed)) {
       const code = state.open;
-      state.open = state.picking = '';
+      state.open = state.picking = state.editFixed = '';
       state.preview = null;
       update();
       const btn = code && document.querySelector(`.tile[data-code="${CSS.escape(code)}"] .dd-btn`);
@@ -1256,6 +1269,7 @@
   // A click anywhere else closes an open section dropdown.
   document.addEventListener('click', e => {
     if (state.open && !e.target.closest('.tile')) { state.open = ''; state.preview = null; update(); }
+    if (state.editFixed && !e.target.closest(`.pc-row[data-code="${CSS.escape(state.editFixed)}"]`)) { state.editFixed = ''; state.preview = null; update(); }
   });
 
   // Drag and drop, both ways:
