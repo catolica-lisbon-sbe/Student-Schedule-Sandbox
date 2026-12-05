@@ -986,7 +986,7 @@ a { color: var(--blue-ink); }
   font-size: 13px; color: var(--muted);
 }
 .sc-studio { display: inline-flex; align-items: center; gap: 5px; color: var(--text); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
-.prompt-mark { width: 17px; height: 14px; fill: #0061FF; overflow: visible; }   /* Azul Institucional in both themes */
+.prompt-mark { width: 16px; height: 16px; fill: #FFFFFF; overflow: hidden; } .prompt-mark .pm-ground { fill: #0061FF; }   /* the >_ in white on an Azul Institucional square, as the favicon, in both themes (owner, 05/12/2026) */
 @media print { .studio-credit { display: none !important; } }
 
 /* Add button: "Added" with a check. */

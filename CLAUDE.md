@@ -84,7 +84,7 @@ Undergraduate Programs. The root `index.html` and `admin.html` only redirect to 
   `--on-header`), ThemeToggle (32px square moon/sun button at the header's top right, D key; same saved key),
   small labels in **Geist Mono** uppercase (`vendor/fonts/geist-mono.woff2`, SIL OFL), StudioCredit footer
   line "Brought to you by >_ Automation Studio © Católica Lisbon School of Business and Economics 2026"
-  (**no email**, `js/studio.js` scrambles the name), and DS motion (new tile pops in, "Added" draws its
+  (**no email**, `js/studio.js` scrambles the name; the >_ sits in its 16px blue square, white on `#0061FF`, as the favicon, owner 05/12/2026), and DS motion (new tile pops in, "Added" draws its
   check, a new overlap block pulses once, menus grow in, toast slides up; nothing moves under reduced
   motion). Not taken: ToolHeader breadcrumb/version, legend, DS overlap colours, ">_" favicon.
 - New versions only: the **draft stamp** is the preview's hand-drawn box again, in dark blue `#22409E` (light blue `#A9B8EC` in dark; owner, Dec 2026) (owner, Dec 2026; default name "Draft 1", then "Draft 2"…; older "Draft name" saves are renamed so); on Undergraduate "Clear all" also clears the locked program courses and returns to step 1 (Undo restores them);
