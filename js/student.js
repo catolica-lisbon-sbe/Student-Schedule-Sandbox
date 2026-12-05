@@ -521,7 +521,7 @@
     // Built once and then updated, so the arrows slide in only when the page opens (motion "D").
     if (!box.firstChild) {
       box.innerHTML =
-        `<button type="button" class="step" data-step="1"><span class="step-lock" aria-hidden="true">${LOCK}</span><span class="st">Mandatory</span></button>` +
+        `<button type="button" class="step" data-step="1"><span class="st">Mandatory</span><span class="step-lock" aria-hidden="true">${LOCK}</span></button>` +
         `<button type="button" class="step" data-step="2"><span class="st">Electives</span></button>`;
     }
     const [b1, b2] = box.querySelectorAll('.step');
