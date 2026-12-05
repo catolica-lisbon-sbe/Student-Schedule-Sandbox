@@ -1372,3 +1372,10 @@ a { color: var(--blue-ink); }
    dashed preview must show when changing it, which a dropdown cannot do). */
 .pc-change { width: 100%; justify-content: space-between; text-align: left; font-size: 13px; }
 .pc-change span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+
+/* The section the student has now, highlighted in the list (owner): tinted in the course type's colour. */
+[data-site] .sec.on { background: var(--elec-tint); border-color: var(--elec); box-shadow: inset 3px 0 0 var(--elec); font-weight: 600; }
+[data-site] .pc-row .sec.on { background: var(--mand-tint); border-color: var(--mand); box-shadow: inset 3px 0 0 var(--mand); }
+[data-site] .sec.on small { color: var(--text); font-weight: 600; }
+@media screen { :root[data-theme="dark"][data-site] .sec.on { background: color-mix(in srgb, var(--elec) 20%, var(--surface)); }
+  :root[data-theme="dark"][data-site] .pc-row .sec.on { background: color-mix(in srgb, var(--mand) 35%, var(--surface)); } }

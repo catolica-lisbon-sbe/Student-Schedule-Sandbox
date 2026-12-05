@@ -641,7 +641,7 @@
         const fits = optionFits(course, o, list);
         return `<button type="button" class="sec${on ? ' on' : ''}${fits ? '' : ' bad'}" data-opt="${esc(o.id)}" aria-pressed="${on}">` +
           `<span class="ol"><b>${esc(o.label)}</b> ${esc(slotText(o))}</span>` +
-          `<small>${on ? 'chosen' : fits ? '✓ fits' : '⚠ overlaps'}</small></button>`;
+          `<small>${on ? (site.trim ? 'Your section' : 'chosen') : fits ? '✓ fits' : '⚠ overlaps'}</small></button>`;
       }).join('') + '</div>';
   }
 
@@ -1149,13 +1149,27 @@
     const act = e.target.closest('button[data-act]');
     if (act && act.dataset.act === 'confirm') { goToStep(2); return; }
     if (act && act.dataset.act === 'skip') { goToStep(2); return; }
+    // Clicking the name of a ticked course with several sections opens its section list (with the
+    // current section highlighted) instead of unticking it; only the tick box unticks (owner).
+    const nameHit = !act && e.target.closest('.pc-row.on label') && !e.target.closest('input');
+    const nameRow = nameHit && e.target.closest('.pc-row');
+    if (nameRow && state.fixed.has(nameRow.dataset.code) && data.byCode.get(nameRow.dataset.code).options.length > 1) {
+      e.preventDefault();
+      const code = nameRow.dataset.code;
+      state.editFixed = code;
+      state.preview = null;
+      update();
+      const cur = document.querySelector(`.pc-row[data-code="${CSS.escape(code)}"] .sec.on`);
+      if (cur) { cur.focus({ preventScroll: true }); cur.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+      return;
+    }
     if (act && act.dataset.act === 'edit-fixed') {
       const code = act.closest('.pc-row').dataset.code;
       state.editFixed = state.editFixed === code ? '' : code;
       state.preview = null;
       update();
-      const cur = document.querySelector(`.pc-row[data-code="${CSS.escape(code)}"] .sec.on, .pc-row[data-code="${CSS.escape(code)}"] .sec`);
-      if (cur) cur.focus({ preventScroll: true });
+      const cur = document.querySelector(`.pc-row[data-code="${CSS.escape(code)}"] .sec.on`) || document.querySelector(`.pc-row[data-code="${CSS.escape(code)}"] .sec`);
+      if (cur) { cur.focus({ preventScroll: true }); cur.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
       return;
     }
     const pcSec = e.target.closest('.pc-row .sec');
