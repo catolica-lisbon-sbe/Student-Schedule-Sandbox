@@ -1354,3 +1354,16 @@ a { color: var(--blue-ink); }
 }
 .mine-none { margin: 0; font-size: 12px; color: var(--muted); }
 @media (max-width: 860px) { .mine-cols { grid-template-columns: 1fr; } }
+
+/* A saved course whose section is no longer offered (owner, Dec 2026): orange warning box on top of
+   "Your courses and sections" with a dashed chip and its section dropdown. Orange = brand warning colour. */
+.mine-warn { border: 1px solid #ED9438; background: #FDF3E8; border-radius: 6px; padding: 8px 10px; margin-bottom: 12px; width: 100%; }
+.mine-warn-head { font: 500 11px/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: #8A4D0F; margin-bottom: 6px; }
+.mine-warn p { margin: 0 0 8px; font-size: 12px; color: #5C3A12; }
+[data-site] .mine-warn .tile { border-style: dashed; border-color: #ED9438; }
+[data-site] .mine-warn .tile .dd-btn.pending { border-color: var(--border); background: var(--surface); }
+@media screen {
+  :root[data-theme="dark"] .mine-warn { background: #3A2A17; }
+  :root[data-theme="dark"] .mine-warn-head { color: #F5B26B; }
+  :root[data-theme="dark"] .mine-warn p { color: #F3D9B8; }
+}

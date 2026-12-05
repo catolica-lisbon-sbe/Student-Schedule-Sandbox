@@ -690,14 +690,19 @@
   // (a dropdown when the course has several), exam dates, overlap warning, × to remove.
   function renderMine(list, clashes) {
     let added = allEntries().map(a => list.find(e => e.course === a.course) || a);
-    // New design: a course shows here only once its section is picked (owner).
+    // New design: a course shows in its period only once its section is picked (owner). A saved course
+    // whose section is no longer offered goes in an orange warning box on top, to pick a new one (owner).
+    const lost = site.trim ? added.filter(e => !e.option) : [];
     if (site.trim) added = added.filter(e => e.option);
-    $('mine-bar').textContent = `${site.trim ? 'Your courses and sections' : 'Your courses'} · ${added.length}`;
+    const warn = lost.length ? `<div class="mine-warn" role="alert"><div class="mine-warn-head">⚠ Choose a new section</div>` +
+      `<p>${lost.length === 1 ? 'Your section for this course is' : 'Your sections for these courses are'} no longer offered. Pick another one to put ${lost.length === 1 ? 'it' : 'them'} back on your timetable.</p>` +
+      `<div class="tiles">${lost.map(e => tileHtml(e, list, clashes)).join('')}</div></div>` : '';
+    $('mine-bar').textContent = `${site.trim ? 'Your courses and sections' : 'Your courses'} · ${added.length + lost.length}`;
     if (state.open && !state.selections.has(state.open)) state.open = '';
     const empty = `<p class="mine-empty">${site.twoSteps ? 'None yet. Tick a course in the list.' : 'None yet. Press “+ Add” on a course in the list.'}</p>`;
     const terms = data.terms;
     if (!added.length) {
-      $('mine').innerHTML = empty;
+      $('mine').innerHTML = warn || empty;
     } else if (site.trim && terms.length > 1) {
       // By period, like the grids below (owner's choice "B"): one column per trimester; a course that
       // runs in every trimester (a semester course) sits once in a row across the columns.
@@ -711,12 +716,12 @@
       });
       const sem = data.units.find(u => /^S/.test(u.code));
       const tiles = es => `<div class="tiles">${es.map(e => tileHtml(e, list, clashes)).join('')}</div>`;
-      $('mine').innerHTML = `<div class="mine-cols">` +
+      $('mine').innerHTML = warn + `<div class="mine-cols">` +
         (span.length ? `<div class="mine-group mine-span"><div class="mine-head">${esc(sem ? unitNames.get(sem.code) + ' · ' : '')}Both trimesters</div>${tiles(span)}</div>` : '') +
         terms.map((t, i) => `<div class="mine-group"><div class="mine-head">${esc(t.label)}</div>${cols[i].length ? tiles(cols[i]) : '<p class="mine-none">None</p>'}</div>`).join('') +
         `</div>`;
     } else {
-      $('mine').innerHTML = `<div class="tiles">${added.map(e => tileHtml(e, list, clashes)).join('')}</div>`;
+      $('mine').innerHTML = warn + `<div class="tiles">${added.map(e => tileHtml(e, list, clashes)).join('')}</div>`;
     }
     // An open dropdown that would run off the right edge opens towards the left instead.
     const pop = document.querySelector('.tile.open .sec-list');
@@ -733,7 +738,7 @@
     let section;
     if (entry.locked) {
       // A locked program course: its section as plain text; changed in step 1 only.
-      section = `<span class="one" title="${esc(hours)}">${entry.option ? esc(entry.option.label) : 'Section: choose it in step 1'}</span>`;
+      section = `<span class="one" title="${esc(hours)}">${entry.option ? esc(entry.option.label) : (site.trim ? 'Choose it in the Mandatory step' : 'Section: choose it in step 1')}</span>`;
     } else if (!entry.option) {
       // Older saves, or a section that disappeared from the data: the section must be picked again.
       section = `<button type="button" class="dd-btn pending" data-act="toggle" aria-expanded="${open}"><span>Choose a section…</span><i aria-hidden="true"></i></button>`;
@@ -889,7 +894,7 @@
     banner.hidden = false;
     if (!list.length && pending.length) {
       banner.className = 'banner';
-      banner.textContent = `Choose your section in Your courses to place ${pending.length === 1 ? 'this course' : 'these courses'} on the timetable.` + pendingNote;
+      banner.textContent = `Choose your section in ${site.trim ? 'Your courses and sections' : 'Your courses'} to place ${pending.length === 1 ? 'this course' : 'these courses'} on the timetable.` + pendingNote;
       return;
     }
     if (!list.length) {
