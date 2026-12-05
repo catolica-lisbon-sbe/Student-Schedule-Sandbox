@@ -1295,6 +1295,11 @@
 
   $('print').addEventListener('click', () => { preparePrint(); window.print(); });
   window.addEventListener('beforeprint', preparePrint);
+  // The browser prints the page title at the top of each page: the school's full name there (owner),
+  // the tab title again afterwards.
+  const TAB_TITLE = document.title;
+  window.addEventListener('beforeprint', () => { document.title = 'Católica Lisbon School of Business and Economics'; });
+  window.addEventListener('afterprint', () => { document.title = TAB_TITLE; });
   // "Clear all" empties the current draft straight away and can be undone for a few
   // seconds: a small "Draft cleared · Undo" message at the bottom right.
   let undo = null; // { draft, selections, timer }
