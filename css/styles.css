@@ -1328,25 +1328,14 @@ a { color: var(--blue-ink); }
 .step-tip { margin: -4px 14px 10px; font-size: 13px; line-height: 1.4; color: var(--muted); }
 @media print { .step-tip { display: none !important; } }
 
-/* Step names inside the tip: mono capitals in the step colours, linked to the arrows above.
-   After the arrows slide in, a bar in the step colour draws under MANDATORY, then under ELECTIVES. */
+/* Step names inside the tip: mono capitals in the step colours, linked to the arrows above
+   (pointing at one lifts its arrow; no underline, owner). */
 .tip-step {
   font: 600 12px/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase;
-  background: none; border: 0; padding: 0 1px 3px; margin: 0; cursor: pointer; position: relative;
+  background: none; border: 0; padding: 0 1px; margin: 0; cursor: pointer; position: relative;
   color: var(--mand-ink); vertical-align: baseline;
 }
 .tip-step[data-goto="2"] { color: var(--elec-ink); }
-.tip-step::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--mand);
-  transform-origin: left;
-}
-.tip-step[data-goto="2"]::after { background: var(--elec); }
 .tip-step:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 2px; }
 .step { transition: translate 200ms var(--ease-studio), filter 200ms; }
 .step.peek { translate: 0 -2px; filter: brightness(1.08) saturate(1.1); }
-@media (prefers-reduced-motion: no-preference) {
-  .tip-step::after { animation: tip-draw 480ms var(--ease-studio) 640ms both; }
-  .tip-step[data-goto="2"]::after { animation-delay: 940ms; }
-  .tip-step:hover::after { animation: tip-draw 320ms var(--ease-studio) both; }
-}
-@keyframes tip-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
