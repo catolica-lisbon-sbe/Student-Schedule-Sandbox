@@ -537,7 +537,12 @@
     const tip = $('step-tip');
     if (tip) {
       const text = one ? (site.trim ? (site.step1Intro || 'Tick your courses and section, then go to Electives.') : '') : (site.step2Intro || '');
-      tip.textContent = text;
+      // The words MANDATORY and ELECTIVES (in capitals in the text) become small buttons in the step
+      // colours, linked to the arrows above: they underline in turn after the arrows slide in, pointing
+      // at one nudges its arrow, clicking it opens that step (owner, Dec 2026).
+      const html = esc(text).replace(/\b(MANDATORY|ELECTIVES)\b/g, (w) =>
+        `<button type="button" class="tip-step" data-goto="${w === 'MANDATORY' ? 1 : 2}">${w.charAt(0) + w.slice(1).toLowerCase()}</button>`);
+      if (tip.dataset.text !== text) { tip.innerHTML = html; tip.dataset.text = text; }
       tip.hidden = !text;
     }
     $('sidebar-bar').textContent = barText();
@@ -1301,6 +1306,13 @@
   $('show-timetable').addEventListener('click', () => setView('timetable'));
 
   $('print').addEventListener('click', () => { preparePrint(); window.print(); });
+  // Tip words linked to the step arrows (see renderSteps).
+  if ($('step-tip')) {
+    const arrow = el => el && $('stepper').querySelector(`.step[data-step="${el.dataset.goto}"]`);
+    $('step-tip').addEventListener('click', e => { const w = e.target.closest('.tip-step'); if (w) arrow(w).click(); });
+    $('step-tip').addEventListener('mouseover', e => { const w = e.target.closest('.tip-step'); if (w) arrow(w).classList.add('peek'); });
+    $('step-tip').addEventListener('mouseout', e => { const w = e.target.closest('.tip-step'); if (w) arrow(w).classList.remove('peek'); });
+  }
   window.addEventListener('beforeprint', preparePrint);
   // The browser prints the page title at the top of each page: the school's full name there (owner),
   // the tab title again afterwards.
