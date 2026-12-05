@@ -533,6 +533,13 @@
     b2.toggleAttribute('aria-current', !one);
     if (!one) b2.setAttribute('aria-current', 'step');
     box.dataset.step = state.step;
+    // The step's tip sits right under the arrows (owner): step 1 = how to tick, step 2 = Master's print tip.
+    const tip = $('step-tip');
+    if (tip) {
+      const text = one ? (site.trim ? (site.step1Intro || 'Tick your courses and section, then go to Electives.') : '') : (site.step2Intro || '');
+      tip.textContent = text;
+      tip.hidden = !text;
+    }
     $('sidebar-bar').textContent = barText();
     $('sidebar').classList.toggle('step-1', one);
   }
@@ -599,7 +606,7 @@
       <p class="pc-error" id="pc-error" role="alert" hidden></p>
       ${progs}
       ${period}
-      <p class="pc-intro">${site.trim ? (site.step1Intro || 'Tick your courses and section, then go to Electives.') : 'Tick the courses Student Affairs enrolled you in, and choose your section. They will be locked in every draft.'}</p>
+      ${site.trim ? '' : '<p class="pc-intro">Tick the courses Student Affairs enrolled you in, and choose your section. They will be locked in every draft.</p>'}
       ${[...groups].map(([name, cs]) => `<div class="list-divider">${esc(name)} · ${cs.length}</div>${cs.map(row).join('')}`).join('') || '<p class="cc-meta" style="padding:4px">No courses of your program in this period.</p>'}
     </div>`;
   }
@@ -1294,8 +1301,6 @@
   $('show-timetable').addEventListener('click', () => setView('timetable'));
 
   $('print').addEventListener('click', () => { preparePrint(); window.print(); });
-  // A short tip under the drafts (Master only, site.draftTip).
-  if (site.draftTip && $('draft-tip')) { $('draft-tip').textContent = site.draftTip; $('draft-tip').hidden = false; }
   window.addEventListener('beforeprint', preparePrint);
   // The browser prints the page title at the top of each page: the school's full name there (owner),
   // the tab title again afterwards.

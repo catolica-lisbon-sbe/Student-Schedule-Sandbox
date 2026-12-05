@@ -1324,6 +1324,6 @@ a { color: var(--blue-ink); }
   [data-site] .print-list .pl-when { display: block; color: #595959; }
 }
 
-/* Tip under the drafts (Master only): quiet muted line. */
-.draft-tip { margin: 0 14px 12px; font-size: 13px; line-height: 1.4; color: var(--muted); }
-@media print { .draft-tip { display: none !important; } }
+/* The current step's tip, right under the arrows (owner): quiet muted line. */
+.step-tip { margin: -4px 14px 10px; font-size: 13px; line-height: 1.4; color: var(--muted); }
+@media print { .step-tip { display: none !important; } }
