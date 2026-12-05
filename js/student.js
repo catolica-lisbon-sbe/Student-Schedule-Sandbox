@@ -1116,7 +1116,7 @@
     $('print-week').textContent = [currentDraft().name, data.terms.map(t => t.label).join(' and ')].filter(Boolean).join(' · ');
     // New design: one line per course, marked in its type colour (mandatory / elective) like the chips.
     const kind = e => !site.typeColors ? '' : state.fixed.has(e.course.code) ? ' class="pl-mand"' : ' class="pl-elec"';
-    $('print-list').innerHTML = (list.length ? '<h4>Your courses</h4>' : '') + list.map(e =>
+    $('print-list').innerHTML = (list.length ? `<h4>${site.trim ? 'Your courses and sections' : 'Your courses'}</h4>` : '') + list.map(e =>
       `<p${kind(e)}><b>${esc(e.course.name)}</b> <span class="pl-sec">${esc(e.option.label)}</span> ` +
       `<span class="pl-when">${shownSessions(e.option).map(s => `${S.WEEKDAYS_SHORT[s.day]} ${timeRange(s)}${s.room ? ' · ' + esc(s.room) : ''}`).join('; ')}</span></p>`).join('');
   }
