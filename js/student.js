@@ -207,6 +207,8 @@
   const LOCK = '<svg class="lock-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
   // Open padlock (Lucide "lock-open"): on the Mandatory arrow while the student is still choosing.
   const UNLOCK = '<svg class="lock-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>';
+  // Every padlock follows the Mandatory step (owner): open while choosing (step 1), closed after.
+  const padlock = () => site.twoSteps && state.step === 1 ? UNLOCK : LOCK;
 
   // Courses with a section picked: the ones on the timetable, in overlaps and exams.
   function entries() {
@@ -747,7 +749,7 @@
     return `<article class="tile${fresh.has(course.code) ? ' enter' : ''}${entry.locked ? ' locked' : ''}${mine.length ? ' conflict' : ''}${open ? ' open' : ''}" data-code="${esc(course.code)}"
         style="--course-color:${entry.color[0]};--course-bg:${entry.color[1]}">
       ${entry.locked
-        ? `<span class="tile-lock" title="Mandatory course, locked: remove it in step 1" aria-label="Locked mandatory course">${LOCK}</span>` + (state.step === 1 ? `<button type="button" class="tile-x" data-act="remove" title="Remove ${esc(course.name)}" aria-label="Remove ${esc(course.name)}">×</button>` : '')
+        ? `<span class="tile-lock" title="${state.step === 1 ? 'Mandatory course: locked when you go to Electives' : 'Mandatory course, locked: remove it in the Mandatory step'}" aria-label="Mandatory course">${padlock()}</span>` + (state.step === 1 ? `<button type="button" class="tile-x" data-act="remove" title="Remove ${esc(course.name)}" aria-label="Remove ${esc(course.name)}">×</button>` : '')
         : `<button type="button" class="tile-x" data-act="remove" title="Remove ${esc(course.name)}" aria-label="Remove ${esc(course.name)}">×</button>`}
       <b title="${esc(course.name)}">${esc(courseTitle(course))}</b>
       ${site.trim ? '' : `<span class="tile-name" title="${esc(course.name)}">${esc(course.name)}</span>`}
@@ -845,7 +847,7 @@
           // Only the short name fits; section, time and room are in the tooltip.
           const tip = `${e.course.name}\n${sectionLabel(s)} · ${timeRange(s)}${s.room ? ' · ' + s.room : ''}${clash ? '\n⚠ Overlaps with another class' : ''}`;
           html += `<div class="event${clash ? ' clash' : ''}${clash && pulse.has(s.id) ? ' pulse' : ''}${fading ? ' fading' : ''}${e.locked ? ' locked' : ''}" title="${esc(tip)}${e.locked ? '\nMandatory course (locked)' : ''}"${e.locked && state.step !== 1 ? '' : ' draggable="true"'} data-code="${esc(e.course.code)}" style="${place}">
-            ${e.locked ? `<span class="ev-lock${state.step === 1 ? ' with-x' : ''}">${LOCK}</span>` + (state.step === 1 ? `<button class="ev-remove" data-code="${esc(e.course.code)}" title="Remove ${esc(e.course.name)} from my timetable" aria-label="Remove ${esc(e.course.name)}">×</button>` : '') : `<button class="ev-remove" data-code="${esc(e.course.code)}" title="Remove ${esc(e.course.name)} from my timetable" aria-label="Remove ${esc(e.course.name)}">×</button>`}
+            ${e.locked ? `<span class="ev-lock${state.step === 1 ? ' with-x' : ''}">${padlock()}</span>` + (state.step === 1 ? `<button class="ev-remove" data-code="${esc(e.course.code)}" title="Remove ${esc(e.course.name)} from my timetable" aria-label="Remove ${esc(e.course.name)}">×</button>` : '') : `<button class="ev-remove" data-code="${esc(e.course.code)}" title="Remove ${esc(e.course.name)} from my timetable" aria-label="Remove ${esc(e.course.name)}">×</button>`}
             <b>${clash && lanes === 1 ? '<span class="warn">⚠</span> ' : ''}${esc(blockName(e.course))}</b>
           </div>`;
         });
@@ -947,7 +949,7 @@
     // (and can be dragged off) in step 1 only; electives always have the ×.
     const removable = !locked || (site.twoSteps && state.step === 1);
     const x = `<button class="ev-remove" data-code="${esc(it.course.code)}" title="Remove ${esc(it.course.name)} from my timetable" aria-label="Remove ${esc(it.course.name)}">×</button>`;
-    const lock = locked && site.typeColors ? `<span class="ex-lock" aria-label="Mandatory course">${LOCK}</span>` : '';
+    const lock = locked && site.typeColors ? `<span class="ex-lock" aria-label="Mandatory course">${padlock()}</span>` : '';
     return `<span class="ex-chip${clash ? ' clash' : ''}${locked ? ' locked' : ''}"${removable ? ' draggable="true"' : ''} data-code="${esc(it.course.code)}" style="--chip-fg:${it.color[0]};--chip-bg:${it.color[1]}"
       title="${esc(it.course.name)} – ${esc(seasonName(it.exam))} exam">${esc(it.course.name)}${lock}${removable ? x : ''}</span>`;
   }
