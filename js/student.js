@@ -80,8 +80,10 @@
   function firstOption(course) {
     return course.options.length === 1 ? course.options[0].id : '';
   }
-  // A draft is called "Draft name" until the student renames it (owner's choice).
-  const DEFAULT_DRAFT = 'Draft name';
+  // Drafts are called "Draft 1", "Draft 2"… until the student renames them (owner's choice, Dec 2026).
+  const DEFAULT_DRAFT = 'Draft 1';
+  // Older default names ("Draft name", "Draft name 2"…) become "Draft 1", "Draft 2"…
+  const renameOld = name => name === 'Draft name' ? 'Draft 1' : name.replace(/^Draft name (\d+)$/, 'Draft $1');
   const todayIdx = (new Date().getDay() + 6) % 7;
   const state = {
     // Drafts: named scenarios the student can switch between. Each keeps its own courses.
@@ -124,7 +126,7 @@
   const savedDrafts = Array.isArray(saved.drafts) && saved.drafts.length
     ? saved.drafts
     : [{ id: 'd1', name: DEFAULT_DRAFT, selections: saved.selections }];
-  state.drafts = savedDrafts.map(d => ({ id: String(d.id), name: String(d.name || 'Draft'), selections: restoreSelections(d.selections) }));
+  state.drafts = savedDrafts.map(d => ({ id: String(d.id), name: renameOld(String(d.name || 'Draft')), selections: restoreSelections(d.selections) }));
   state.draftId = (state.drafts.find(d => d.id === saved.draftId) || state.drafts[0]).id;
   state.selections = currentDraft().selections;
 
@@ -408,10 +410,10 @@
     update();
   }
 
-  // "Draft name", then "Draft name 2", "Draft name 3"… so two drafts never share a name.
+  // "Draft 1", then "Draft 2", "Draft 3"… so two drafts never share a name.
   function nextDraftName() {
     let name = DEFAULT_DRAFT;
-    for (let n = 2; state.drafts.some(d => d.name === name); n++) name = `${DEFAULT_DRAFT} ${n}`;
+    for (let n = 2; state.drafts.some(d => d.name === name); n++) name = `Draft ${n}`;
     return name;
   }
 
