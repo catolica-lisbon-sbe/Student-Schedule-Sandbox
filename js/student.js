@@ -1294,6 +1294,8 @@
   $('show-timetable').addEventListener('click', () => setView('timetable'));
 
   $('print').addEventListener('click', () => { preparePrint(); window.print(); });
+  // A short tip under the drafts (Master only, site.draftTip).
+  if (site.draftTip && $('draft-tip')) { $('draft-tip').textContent = site.draftTip; $('draft-tip').hidden = false; }
   window.addEventListener('beforeprint', preparePrint);
   // The browser prints the page title at the top of each page: the school's full name there (owner),
   // the tab title again afterwards.
