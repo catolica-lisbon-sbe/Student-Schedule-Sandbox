@@ -21,7 +21,7 @@
       twoSteps: true,
       trim: true,
       typeColors: { program: ['#22409E', '#E2E6F2', '#FFFFFF'], elective: ['#B78BFC', '#F1E9FE', '#2A1458'] },  // mandatory navy, electives Master purple (owner)
-      step1Intro: 'Tick your courses and section in which you were pre-enrolled, then go to Electives.',  // owner's words, Master only
+      step1Intro: 'Tick the courses and section in which you were pre-enrolled, then go to Electives.',  // owner's words, Master only
       fullNames: true,
     },
     undergraduate: {
