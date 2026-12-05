@@ -597,7 +597,7 @@
       <p class="pc-error" id="pc-error" role="alert" hidden></p>
       ${progs}
       ${period}
-      <p class="pc-intro">${site.trim ? 'Tick your courses and section, then go to Electives.' : 'Tick the courses Student Affairs enrolled you in, and choose your section. They will be locked in every draft.'}</p>
+      <p class="pc-intro">${site.trim ? (site.step1Intro || 'Tick your courses and section, then go to Electives.') : 'Tick the courses Student Affairs enrolled you in, and choose your section. They will be locked in every draft.'}</p>
       ${[...groups].map(([name, cs]) => `<div class="list-divider">${esc(name)} · ${cs.length}</div>${cs.map(row).join('')}`).join('') || '<p class="cc-meta" style="padding:4px">No courses of your program in this period.</p>'}
     </div>`;
   }

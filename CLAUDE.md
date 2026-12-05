@@ -103,7 +103,7 @@ Undergraduate Programs. The root `index.html` and `admin.html` only redirect to 
   buttons beside the stamp (owner put them back); search, a Period dropdown always shown (owner, Dec 2026) and a "Filter" button for Program; tiles show
   short name and section only (full name on hover, exams only in the exam lists); the banner appears only
   when something is wrong (overlaps, missing sections); no "Press + Add…" hint; no "Times to be confirmed" (removed by the owner); no "No exam date found for …" line; footer "**Disclaimer:** This is a beta planning tool, not an enrollment platform. Timetables are subject to changes. Always confirm on the official platforms." (owner's words), shown quietly (mono "DISCLAIMER" label, muted text, no tinted band); step 1 says
-  "Tick your courses and section, then go to Electives." Master has the same trimmed page since 5 Dec 2026.
+  "Tick your courses and section, then go to Electives." (Master: "Tick your courses and section in which you were pre-enrolled, then go to Electives.", `step1Intro` in `js/site.js`) Master has the same trimmed page since 5 Dec 2026.
 - **Master = same new design (owner, 5 Dec 2026, "apply the same changes to master"):** `master/index.html` is the
   undergraduate page with `data-site="master"` and the "Master Programs" tag; `js/site.js` gives master the same flags
   (`twoSteps`, `trim`, `typeColors`, `fullNames`). Mandatory courses are **navy `#22409E`** (brand navy `#05217F` lightened, owner) on both sites (white text);
