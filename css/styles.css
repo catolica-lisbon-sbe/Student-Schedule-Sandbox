@@ -1012,9 +1012,6 @@ a { color: var(--blue-ink); }
   .draft-menu, .tile .sec-list { animation: ds-pop 200ms var(--ease-studio); transform-origin: top left; }
   .toast { animation: ds-toast 500ms var(--ease-studio); }
   .theme-toggle svg.turn-in { animation: ds-turn 250ms var(--ease-studio); }
-  .studio-credit:not(.is-in) .pm-arrow, .studio-credit:not(.is-in) .pm-cursor { opacity: 0; }
-  .studio-credit.is-in .pm-arrow { animation: ds-rise 700ms var(--ease-spring) both; }
-  .studio-credit.is-in .pm-cursor { animation: ds-rise 700ms var(--ease-spring) 120ms both, ds-blink 500ms step-end 820ms 3; }
 }
 @keyframes ds-swap { from { opacity: 0; transform: scale(.8); filter: blur(3px); } }
 @keyframes ds-draw { to { stroke-dashoffset: 0; } }
@@ -1024,8 +1021,6 @@ a { color: var(--blue-ink); }
 @keyframes ds-pop { from { opacity: 0; transform: scale(.95); } }
 @keyframes ds-toast { from { opacity: 0; transform: translateY(16px); } }
 @keyframes ds-turn { from { opacity: 0; transform: rotate(-90deg) scale(.6); } }
-@keyframes ds-rise { from { opacity: 0; transform: translateY(40px); filter: blur(30px); } }
-@keyframes ds-blink { 50% { opacity: 0; } }
 
 /* Phones: the wider monospace labels don't fit beside the stamp, so the two draft buttons stack. */
 @media (max-width: 520px) { .draft-panel .actions { flex-direction: column; } .draft-panel .btn.small { padding: 4px 8px; } }
