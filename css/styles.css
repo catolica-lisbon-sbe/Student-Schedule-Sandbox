@@ -979,14 +979,15 @@ a { color: var(--blue-ink); }
 .stamp-arrow { border-right-color: var(--sketch); border-bottom-color: var(--sketch); }
 .stamp:focus-visible { outline-color: var(--ring); }
 
-/* "Brought to you by >_ Automation Studio" (design system StudioCredit, without the email). */
+/* ">_ Automation Studio · © Católica Lisbon SBE 2026": the design system StudioCredit, one short, quiet line (option C, owner, 06/12/2026), without the email on the student pages. */
 .studio-credit {
   margin: 14px 0 0; padding-top: 20px; border-top: 1px solid var(--border);
-  display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 6px;
-  font-size: 13px; color: var(--muted);
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 8px;
+  font-size: 12px; line-height: 16px; color: var(--muted); text-align: center;
 }
-.sc-studio { display: inline-flex; align-items: center; gap: 5px; color: var(--text); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
-.prompt-mark { width: 16px; height: 16px; fill: #FFFFFF; overflow: hidden; } .prompt-mark .pm-ground { fill: #0061FF; }   /* the >_ in white on an Azul Institucional square, as the favicon, in both themes (owner, 05/12/2026) */
+.sc-studio { display: inline-flex; align-items: center; gap: 5px; }
+.sc-copy { font-weight: 700; }
+.prompt-mark { flex: none; width: 12px; height: 12px; fill: #FFFFFF; overflow: hidden; } .prompt-mark .pm-ground { fill: #0061FF; }   /* the >_ in white on an Azul Institucional square, as the favicon, in both themes */
 @media print { .studio-credit { display: none !important; } }
 
 /* Add button: "Added" with a check. */
