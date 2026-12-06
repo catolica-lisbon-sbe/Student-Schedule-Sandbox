@@ -986,7 +986,7 @@ a { color: var(--blue-ink); }
   font-size: 12px; line-height: 16px; color: var(--muted); text-align: center;
 }
 .sc-studio { display: inline-flex; align-items: center; gap: 5px; text-transform: uppercase; letter-spacing: .04em; font-size: 11px; }   /* AUTOMATION STUDIO in capitals (owner, 06/12/2026) */
-.sc-copy { font-weight: 700; }
+.sc-copy { font-weight: 400; }
 .prompt-mark { flex: none; width: 12px; height: 12px; fill: #FFFFFF; overflow: hidden; } .prompt-mark .pm-ground { fill: #0061FF; }   /* the >_ in white on an Azul Institucional square, as the favicon, in both themes */
 @media print { .studio-credit { display: none !important; } }
 
