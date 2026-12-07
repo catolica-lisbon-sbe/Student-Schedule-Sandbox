@@ -604,9 +604,9 @@
     b1.className = `step${one ? ' on' : ' done'}`;
     b1.toggleAttribute('aria-current', one);
     if (one) b1.setAttribute('aria-current', 'step');
-    b1.title = one ? 'Lock your mandatory courses and go to Electives' : 'Unlock and edit your mandatory courses';
+    b1.title = one ? 'You are here: tick your mandatory courses and section' : 'Back to Mandatory: unlock and change your mandatory courses';
     b2.className = `step${one ? '' : ' on'}`;
-    b2.title = one ? 'Lock your mandatory courses and go to Electives' : '';
+    b2.title = one ? 'Go to Electives (your mandatory courses get locked)' : 'You are here: choose your electives';
     b2.toggleAttribute('aria-current', !one);
     if (!one) b2.setAttribute('aria-current', 'step');
     box.dataset.step = state.step;
@@ -1326,9 +1326,10 @@
   if ($('stepper')) $('stepper').addEventListener('click', e => {
     const btn = e.target.closest('button[data-step]');
     if (!btn) return;
-    // The Mandatory arrow is a lock switch (owner): open (step 1) → lock and go to Electives; closed → unlock.
+    // Each arrow opens its own step, as the instructions say (owner, 7 Dec 2026): Mandatory = tick and
+    // change the mandatory courses (unlocked), Electives = lock them and choose electives. The current step does nothing.
     const n = Number(btn.dataset.step);
-    goToStep(n === 1 && state.step === 1 ? 2 : n);
+    if (n !== state.step) goToStep(n);
   });
 
   // Your courses: remove, open the section dropdown, choose a section.

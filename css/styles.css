@@ -1287,6 +1287,11 @@ a { color: var(--blue-ink); }
 .step.done .step-lock:not(.step-unlock) { display: inline-flex; }
 .step.on .step-unlock { display: inline-flex; }   /* open padlock while choosing (owner) */
 .step-lock .lock-ic { width: 13px; height: 13px; }
+/* The arrows are plain step tabs (owner, 7 Dec 2026): the current step is not a button to press;
+   pointing at the other one fills it in its colour (the done step darkens a little). */
+.stepper .step[aria-current] { cursor: default; }
+.stepper .step:not([aria-current]):not(.done):hover { background: var(--st); color: var(--st-on); }
+.stepper .step.done:not([aria-current]):hover { filter: brightness(.9); }
 
 /* Master: mandatory courses in Master purple (owner, 5 Dec 2026); undergraduate keeps Verde Licenciaturas. */
 :root[data-site="master"] { --elec: #B78BFC; --elec-ink: #6E45D6; --elec-tint: #F1E9FE; --elec-on: #2A1458; }
