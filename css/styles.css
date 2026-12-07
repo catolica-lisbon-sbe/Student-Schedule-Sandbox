@@ -1205,6 +1205,9 @@ a { color: var(--blue-ink); }
 /* Full course names on the undergraduate timetable: up to three lines, then "…" (the full name is in the tooltip). */
 [data-site] .event b { font-size: 11px; line-height: 1.15; overflow-wrap: normal; word-break: normal; hyphens: none;
   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+/* The section (shift number) on its own line under the course name (owner, Dec 2026): the name then gets two lines. */
+[data-site] .event b { -webkit-line-clamp: 2; }
+.event .ev-sec { display: block; font-size: 11px; line-height: 1.15; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* Steps as consecutive process arrows (owner, Dec 2026): two chevrons that fit into each other.
    Current step filled in its colour, done step tinted, the other grey. */
 [data-site] .stepper { grid-template-columns: 1fr 1fr; gap: 0; }

@@ -933,11 +933,11 @@
           const clash = clashIds.has(s.id);
           // The section the student is about to replace is faded while another one is tried.
           const fading = ghost && ghost.course === e.course;
-          // Only the short name fits; section, time and room are in the tooltip.
+          // The name and its section (shift number) after it; time and room are in the tooltip.
           const tip = `${e.course.name}\n${sectionLabel(s)} · ${timeRange(s)}${s.room ? ' · ' + s.room : ''}${clash ? '\n⚠ Overlaps with another class' : ''}`;
           html += `<div class="event${clash ? ' clash' : ''}${clash && pulse.has(s.id) ? ' pulse' : ''}${fading ? ' fading' : ''}${e.locked ? ' locked' : ''}" title="${esc(tip)}${e.locked ? '\nMandatory course (locked)' : ''}"${e.locked && state.step !== 1 ? '' : ' draggable="true"'} data-code="${esc(e.course.code)}" style="${place}">
             ${e.locked ? `<span class="ev-lock${state.step === 1 ? ' with-x' : ''}">${padlock()}</span>` + (state.step === 1 ? `<button class="ev-remove" data-code="${esc(e.course.code)}" title="Remove ${esc(e.course.name)} from my timetable" aria-label="Remove ${esc(e.course.name)}">×</button>` : '') : `<button class="ev-remove" data-code="${esc(e.course.code)}" title="Remove ${esc(e.course.name)} from my timetable" aria-label="Remove ${esc(e.course.name)}">×</button>`}
-            <b>${clash && lanes === 1 ? '<span class="warn">⚠</span> ' : ''}${esc(blockName(e.course))}</b>
+            <b>${clash && lanes === 1 ? '<span class="warn">⚠</span> ' : ''}${esc(blockName(e.course))}</b><span class="ev-sec">${esc(sectionLabel(s))}</span>
           </div>`;
         });
         html += '</div>';
