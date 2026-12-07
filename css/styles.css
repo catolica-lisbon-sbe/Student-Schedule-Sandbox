@@ -1417,3 +1417,4 @@ a { color: var(--blue-ink); }
 .step1-fields:empty, .sidebar:not(.step-1) .step1-fields { display: none; }
 .step1-fields .field { min-width: 0; }
 [data-site] .list-panel .filters { border-bottom: 0; }
+.step1-fields .step-tip { margin: 0 2px 2px; }
