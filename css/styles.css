@@ -1410,3 +1410,10 @@ a { color: var(--blue-ink); }
   .suggest.on { animation: suggest-in .18s ease-out; }
   @keyframes suggest-in { from { opacity: 0; transform: translateY(-3px); } }
 }
+
+/* Step 1's Program and Period above the step arrows (owner, 7 Dec 2026); step 2's search and Period
+   (.filters) take the same place, so the arrows always sit under Period. */
+.step1-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 10px 12px 0; }
+.step1-fields:empty, .sidebar:not(.step-1) .step1-fields { display: none; }
+.step1-fields .field { min-width: 0; }
+[data-site] .list-panel .filters { border-bottom: 0; }

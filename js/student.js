@@ -644,8 +644,12 @@
         <select id="my-period"><option value="">All periods</option>${data.units.map(u =>
           `<option value="${esc(u.code)}"${u.code === state.unit ? ' selected' : ''}>${esc(unitNames.get(u.code))}</option>`).join('')}</select>
       </label>`;
+    // Program and Period sit above the step arrows (owner, 7 Dec 2026), outside the scrolling list.
+    const fields = $('step1-fields');
+    const html = progs + (state.myProgram ? period : '');
+    if (fields.dataset.html !== html || !fields.contains(document.activeElement)) { fields.innerHTML = html; fields.dataset.html = html; }
     if (!state.myProgram) {
-      $('course-list').innerHTML = `<div class="step1">${progs}<p class="pc-intro">Choose your program to see its courses.</p>` +
+      $('course-list').innerHTML = `<div class="step1"><p class="pc-intro">Choose your program to see its courses.</p>` +
         `<button type="button" class="pc-skip" data-act="skip">I have no program courses: go to Electives</button></div>`;
       return;
     }
@@ -686,8 +690,6 @@
     // No "Lock and add electives" button (owner): the step arrows lead on, the Electives one moves.
     $('course-list').innerHTML = `<div class="step1">
       <p class="pc-error" id="pc-error" role="alert" hidden></p>
-      ${progs}
-      ${period}
       ${site.trim ? '' : '<p class="pc-intro">Tick the courses Student Affairs enrolled you in, and choose your section. They will be locked in every draft.</p>'}
       ${[...groups].map(([name, cs]) => `<div class="list-divider">${esc(name)} · ${cs.length}</div>${cs.map(row).join('')}`).join('') || '<p class="cc-meta" style="padding:4px">No courses of your program in this period.</p>'}
     </div>`;
@@ -1293,7 +1295,8 @@
   });
 
   // Step 1: the program, the tick boxes and the section of each ticked course.
-  $('course-list').addEventListener('change', e => {
+  // (Program and Period are in #step1-fields, the rest in the list: one listener on the panel.)
+  $('course-list').closest('.list-panel').addEventListener('change', e => {
     const t = e.target;
     if (t.id === 'my-period') {
       state.unit = t.value;

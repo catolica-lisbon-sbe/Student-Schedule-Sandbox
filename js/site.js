@@ -21,7 +21,7 @@
       twoSteps: true,
       trim: true,
       typeColors: { program: ['#22409E', '#E2E6F2', '#FFFFFF'], elective: ['#B78BFC', '#F1E9FE', '#2A1458'] },  // mandatory navy, electives Master purple (owner)
-      step1Intro: 'Choose your program below, then tick the MANDATORY courses and section in which you were pre-enrolled, then go to ELECTIVES.',  // owner's words
+      step1Intro: 'Choose your program above, then tick the MANDATORY courses and section in which you were pre-enrolled, then go to ELECTIVES.',  // owner's words
       step2Intro: 'After selecting the Electives, print your draft or save it as a PDF. Have several options ready for your enrollment day.',  // under the Electives arrow (owner)
       fullNames: true,
     },
@@ -42,7 +42,7 @@
       // One colour per kind of course (owner's choice, Dec 2026): mandatory = navy, electives = Verde
       // Licenciaturas; [fill, tint, text on the fill]. Blue stays for buttons and commands.
       typeColors: { program: ['#22409E', '#E2E6F2', '#FFFFFF'], elective: ['#6CC9CC', '#E2F5F5', '#0B3D3E'] },  // mandatory navy, electives Verde Licenciaturas (owner)
-      step1Intro: 'Choose your program below, then tick your MANDATORY courses and section, then go to ELECTIVES.',  // owner's words (no pre-enrolment on undergraduate)
+      step1Intro: 'Choose your program above, then tick your MANDATORY courses and section, then go to ELECTIVES.',  // owner's words (no pre-enrolment on undergraduate)
       step2Intro: 'After selecting the Electives, print your draft or save it as a PDF. Have several options ready for your enrollment day.',
       // Timetable blocks show the full course name, not the short one (owner, Dec 2026).
       fullNames: true,
