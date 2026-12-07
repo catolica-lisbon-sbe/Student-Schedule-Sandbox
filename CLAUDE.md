@@ -129,7 +129,7 @@ Undergraduate Programs. The root `index.html` and `admin.html` only redirect to 
   are grouped by period (owner's choice "B"): one column per trimester like the grids (stacking where they stack), semester courses once in a row "Semester 1 · Both trimesters" across; a course appears there only once its section is picked; a saved course whose section is no longer offered sits in an orange "⚠ Choose a new section" box on top (dashed chip with its section dropdown and ×, owner); the groups hold outlined chips (short name + section, ⚠ and red outline on overlap, lock or ×); grid blocks are
   filled with the type colour (text colour = third value in `TYPE_COLORS`), overlapping blocks raspberry stripes (`#CC4A59`/`#B83E4D`, owner's choice "E").
   Exam chips look like the "Your courses" chips (outlined in the type colour, same padlock/× rule, red outline on a same-day exam; the ⚠ only on the date).
-  Blocks show the **full course name** (`fullNames` in `js/site.js`, up to three lines, 11px).
+  Blocks show the **full course name** (`fullNames` in `js/site.js`, up to two lines, 11px) with the **section** (shift number, e.g. TP1) on its own line under it (`.ev-sec`, owner, 7 Dec 2026).
 - Some notes below describe the old pages (e.g. "added courses pinned at the top"); the preview and new versions differ:
   "Your courses" tiles above the timetable, and added courses also stay in the course list with a black
   "Added ✓" / "Remove ✕" button; section lists never grow wider than the course card. Subtitle, in bold:
