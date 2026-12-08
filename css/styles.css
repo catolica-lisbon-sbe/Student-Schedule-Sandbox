@@ -979,10 +979,10 @@ a { color: var(--blue-ink); }
 .stamp-arrow { border-right-color: var(--sketch); border-bottom-color: var(--sketch); }
 .stamp:focus-visible { outline-color: var(--ring); }
 
-/* ">_ Automation Studio · © Católica Lisbon SBE 2026": the design system StudioCredit, one short, quiet line (option C, owner, 06/12/2026), without the email on the student pages. */
+/* ">_ Automation Studio   © Católica Lisbon SBE 2026": the design system StudioCredit, spaced apart with no dot (owner, 08/12/2026), one short, quiet line (option C, owner, 06/12/2026), without the email on the student pages. */
 .studio-credit {
   margin: 14px 0 0; padding-top: 20px; border-top: 1px solid var(--border);
-  display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 8px;
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 16px;
   font-size: 12px; line-height: 16px; color: var(--muted); text-align: center;
 }
 .sc-studio { display: inline-flex; align-items: center; gap: 5px; text-transform: uppercase; letter-spacing: .04em; font-size: 11px; }   /* AUTOMATION STUDIO in capitals (owner, 06/12/2026) */
