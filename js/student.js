@@ -523,7 +523,7 @@
     const shown = data.courses.filter(c => (matches(c) || c.code === state.picking) && !state.fixed.has(c.code));
     const none = `<p class="cc-meta" style="padding:4px">No courses match your search or filters.</p>`;
     if (!site.twoSteps) {
-      $('course-list').innerHTML = `<div class="list-divider">All courses · ${shown.length}</div>` +
+      $('course-list').innerHTML = `<div class="list-divider">All courses</div>` +
         (shown.map(c => cardHtml(c, list)).join('') || none);
       return;
     }
@@ -532,8 +532,8 @@
     const electives = shown.filter(isElective);
     const others = shown.filter(c => !isElective(c));
     $('course-list').innerHTML = suggestHtml(list) + (shown.length ? '' : none) +
-      (electives.length ? `<div class="list-divider elec">Electives · ${electives.length}</div>` + electives.map(c => cardHtml(c, list)).join('') : '') +
-      (others.length ? `<div class="list-divider elec">Other courses · ${others.length}</div>` + others.map(c => cardHtml(c, list)).join('') : '');
+      (electives.length ? `<div class="list-divider elec">Electives</div>` + electives.map(c => cardHtml(c, list)).join('') : '') +
+      (others.length ? `<div class="list-divider elec">Other courses</div>` + others.map(c => cardHtml(c, list)).join('') : '');
   }
 
   /* ---------- Suggest an elective (step 2) ---------- */
