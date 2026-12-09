@@ -670,7 +670,7 @@
     if (fields.dataset.html !== progs || !fields.contains(document.activeElement)) { fields.innerHTML = progs; fields.dataset.html = progs; }
     // Period sits under the arrows in step 1 (owner, 9 Dec 2026): Program, sentence, arrows, Period.
     const per = $('step1-period');
-    const perHtml = state.myProgram ? (yearField ? `<div class="year-period">${period}${yearField}</div>` : period) : '';
+    const perHtml = state.myProgram ? (yearField ? `<div class="year-period">${yearField}${period}</div>` : period) : '';
     if (per.dataset.html !== perHtml || !per.contains(document.activeElement)) { per.innerHTML = perHtml; per.dataset.html = perHtml; }
     if (stepTip && stepTip.previousElementSibling !== fields.firstElementChild) fields.firstElementChild.after(stepTip);
     if (!state.myProgram) {
