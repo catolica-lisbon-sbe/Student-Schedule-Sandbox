@@ -8,9 +8,9 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <meta name="color-scheme" content="light dark">
-<link rel="stylesheet" href="../css/styles.css?v=20261209e">
-<script src="../js/site.js?v=20261209e"></script>
-<script src="../js/theme.js?v=20261209e"></script>
+<link rel="stylesheet" href="../css/styles.css?v=20261209f">
+<script src="../js/site.js?v=20261209f"></script>
+<script src="../js/theme.js?v=20261209f"></script>
 </head>
 <body>
 <header class="app-header">
@@ -46,6 +46,28 @@
       <p class="lead">On GitHub, open <a href="https://github.com/catolica-lisbon-sbe/Student-Schedule-Sandbox/actions/workflows/fetch-bullet.yml" target="_blank" rel="noopener">Actions → Fetch from Bullet</a>, click <b>Run workflow</b>, choose the semester and “save”. About 2 minutes after it finishes, the new fetch appears here.</p>
       <p class="lead" id="bullet-info" role="status">Looking for a fetch from Bullet…</p>
       <button class="btn primary" id="bullet-load" disabled>Load latest from Bullet</button>
+      <details class="semester-help">
+        <summary>Getting the Semester 2 timetables</summary>
+        <ol>
+          <li>On GitHub, open <a href="https://github.com/catolica-lisbon-sbe/Student-Schedule-Sandbox/actions/workflows/fetch-bullet.yml" target="_blank" rel="noopener">Actions → Fetch from Bullet</a> and click <b>Run workflow</b>:
+            <ul>
+              <li><b>Semester:</b> 2 (keeps only Bullet's Units S2, T3 and T4).</li>
+              <li><b>Academic year:</b> leave empty (= 2026/27; it looks at classes from January to July 2027).</li>
+              <li><b>Mode:</b> start with <b>check</b>. It saves nothing; the run's summary lists how many classes it found for each site, with samples.</li>
+            </ul>
+          </li>
+          <li>If the counts look right, run it again with <b>save</b>. This only updates the drafts; students see nothing yet.</li>
+          <li>Here, click <b>Load latest from Bullet</b> and read the warnings.</li>
+          <li>Click <b>Preview in the student view</b> to check it in this browser, then <b>Publish to students</b>.</li>
+          <li>Do steps 3 and 4 on the <a href="../undergraduate/admin.html">Undergraduate admin page</a> too.</li>
+        </ol>
+        <p><b>Before publishing</b></p>
+        <ul>
+          <li><b>Reference week:</b> if Bullet only holds one week so far, “check” shows few rows: that is expected. If that week is dated outside January–July 2027, the fetch finds 0 rows, so you know before saving. The summary lists the reference week of Trimester 3 and Trimester 4; with one week in Bullet it is chosen for you, and you can change it in the dropdown.</li>
+          <li><b>Students lose Semester 1 at that moment.</b> Courses they saved that are not taught in Semester 2 drop out of their drafts, including their locked mandatory courses. If students still need Semester 1 for enrollment, publish Semester 2 after that.</li>
+          <li><b>Exams:</b> the Semester 1 exams are all before Semester 2 classes start, so students see no exam dates. When the Semester 2 exam planner is ready, publish it under “Publish an exam calendar” below.</li>
+        </ul>
+      </details>
     </div>
     <p id="current-preview" class="lead" style="margin-top:12px" hidden></p>
     </div>
@@ -175,8 +197,8 @@
 
 <script src="../vendor/xlsx.full.min.js"></script>
 <script src="data/timetable-data.js"></script>
-<script src="../js/parser.js?v=20261209e"></script>
-<script src="../js/exams.js?v=20261209e"></script>
-<script src="../js/admin.js?v=20261209e"></script>
+<script src="../js/parser.js?v=20261209f"></script>
+<script src="../js/exams.js?v=20261209f"></script>
+<script src="../js/admin.js?v=20261209f"></script>
 </body>
 </html>

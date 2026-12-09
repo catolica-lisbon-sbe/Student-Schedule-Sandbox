@@ -1453,3 +1453,10 @@ a { color: var(--blue-ink); }
   [data-site] .sc-studio { font-size: 9px; }
   [data-site] .prompt-mark { width: 10px; height: 10px; }
 }
+
+/* Admin: "Getting the Semester 2 timetables" instructions under the Bullet load button (owner, 9 Dec 2026). */
+.semester-help { margin-top: 14px; border: 1px solid var(--border); border-radius: var(--radius-card); padding: 0 14px; font-size: 14px; }
+.admin .semester-help summary { margin: 10px 0; }
+.semester-help ol, .semester-help ul { margin: 0 0 10px; padding-left: 20px; }
+.semester-help li { margin: 4px 0; }
+.semester-help > p { margin: 10px 0 4px; }

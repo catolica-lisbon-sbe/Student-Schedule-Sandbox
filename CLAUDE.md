@@ -298,6 +298,7 @@ header) and a centered beta disclaimer in the footer (replaces the old "Always c
   Students see one semester at a time: the draft holds one semester.
 - The run's summary (Actions page) lists counts and samples per site; the repo is public, so it never shows
   personal data or the secret.
+- Admin pages: a fold-out "Getting the Semester 2 timetables" (`.semester-help`, under the Bullet load button, both sites; owner, 9 Dec 2026) lists the steps (Run workflow: semester 2, year empty, check then save; load, preview, publish on both sites) and what to know first (reference week, students lose Semester 1, no exam dates until the Semester 2 planner is published).
 - Admin page: "Or: load the latest fetch from Bullet" loads the draft into the same summary/warnings as an
   upload; the admin then publishes as usual. The CSV upload stays as the fallback.
 - Secrets `BULLET_CLIENT_ID`, `BULLET_CLIENT_SECRET` are GitHub repository secrets, set by the owner.
