@@ -144,7 +144,10 @@
 
   // MP_Man_SEI_S1_PA -> MP_Man_SEI, MP_Fin_S3_PB -> MP_Fin, MSc_Econ_1 -> MSc_Econ
   // Undergraduate: Y1_LIC_GEST_SECTION_2 -> LIC_GEST, Y2_IUP_BA_SECTION_REOFFER_1 -> IUP_BA, Y1_PPE -> PPE
+  // Masters in Finance tracks (Semester 2 2026/27: MP_Fin_1_PE, MP_Fin_2_Intl_A, MP_Fin_3_FinMkts…) all count
+  // as Masters in Finance (owner, 9 Dec 2026).
   function programmeOf(group) {
+    if (/^MP_Fin_/i.test(group)) return 'MP_Fin';
     return group.replace(/^Y\d+_/i, '').replace(/_SECTION(_REOFFER)?(_\d+)?$/i, '')
       .replace(/_S\d+(_P[A-Z0-9]+)?$/i, '').replace(/_\d+$/, '');
   }
@@ -152,6 +155,7 @@
   // Full program names for the Program filter, given by the program office.
   // A code that isn't listed here shows as the code itself, and the admin page warns.
   const PROGRAM_NAMES = {
+    ELEC_MSC_FIN: 'Electives in Finance',
     ELEC_MSC_MAN: 'Electives in Management',
     MP_Fin: 'Masters in Finance',
     MP_Man_ICF: 'Intl MSc Management (Corporate Finance)',

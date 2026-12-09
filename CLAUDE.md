@@ -193,7 +193,9 @@ EndTime, Week, Annotations. Other columns are ignored. Headers match case-insens
   (kept, clipped in the grid), non-weekday rows (skipped), invalid times, missing values, duplicates,
   same code with different names. Errors (missing columns, no usable rows) block applying.
 - Program filter: StudentGroup with the class/group suffix removed
-  (`MP_Man_SEI_S1_PA` → `MP_Man_SEI`, `MSc_Econ_1` → `MSc_Econ`), shown with the full names in
+  (`MP_Man_SEI_S1_PA` → `MP_Man_SEI`, `MSc_Econ_1` → `MSc_Econ`; every Masters in Finance track, e.g. `MP_Fin_1_PE`,
+  `MP_Fin_2_Intl_A`, `MP_Fin_3_FinMkts` (Semester 2 2026/27) → `MP_Fin`, owner 9 Dec 2026; `ELEC_MSC_FIN` = "Electives in Finance",
+  an elective group like every `ELEC_*`), shown with the full names in
   `PROGRAM_NAMES` (`js/parser.js`, names given by the owner, e.g. `MP_Fin` → "Masters in Finance").
   A code not in that list shows as the code and the admin gets a warning to send its name.
   Period filter = Unit (`S1` → "Semester 1 (S1)", `T1` → "Trimester 1 (T1)").
