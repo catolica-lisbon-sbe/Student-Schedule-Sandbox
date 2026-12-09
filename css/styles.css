@@ -1423,3 +1423,33 @@ a { color: var(--blue-ink); }
 [data-site] .list-panel .filters:not(.filters-period) { padding-bottom: 8px; }
 [data-site] .list-panel .filters-period { padding-top: 0; padding-bottom: 4px; }
 .sidebar:not(.step-1) .step-tip { margin: 0 14px 8px; }
+
+/* ---------- Printout in line with the Sandbox design system (owner, 9 Dec 2026) ---------- */
+/* Same tokens as on screen: 8px containers, #DADADA lines, #595959 muted text, mono labels;
+   the exam lists say which trimester they belong to (the grids are on page 1); the overlap box
+   is as readable as on screen; the Automation Studio credit line closes the printout. */
+.print-term { display: none; }
+@media print {
+  [data-site] .print-term { display: inline; }
+  [data-site] .ex-season h4 {
+    font-family: "Geist Mono", ui-monospace, monospace; font-size: 12px; font-weight: 600; letter-spacing: .06em;
+    color: #131313; padding-bottom: 6px; margin: 0 0 8px; border-bottom: 1px solid var(--blue);
+  }
+  [data-site] .ex-list { border-color: #DADADA; border-radius: 8px; }
+  [data-site] .ex-season h4 small { font: inherit; color: inherit; }
+  [data-site] .ex-season + .ex-season { margin-top: 14px; }
+  [data-site] .tt-inner > .banner {
+    font-size: 11px; line-height: 1.4; padding: 6px 12px; margin: 10px 0 2px; border-radius: 8px;
+    break-inside: avoid;
+  }
+  [data-site] .tt-inner > .banner ul { margin: 4px 0 0; padding-left: 16px; }
+  [data-site] .print-list { margin-top: 10px; }
+  [data-site] .app-footer { padding: 0; }
+  [data-site] .beta-note { font-size: 10px; color: #595959; padding: 8px 0 0; margin: 0; }
+  [data-site] .studio-credit {
+    display: flex !important; margin: 6px 0 0; padding-top: 6px; border-top: 1px solid #DADADA;
+    font-size: 9px; line-height: 12px; color: #595959; gap: 4px 12px;
+  }
+  [data-site] .sc-studio { font-size: 9px; }
+  [data-site] .prompt-mark { width: 10px; height: 10px; }
+}

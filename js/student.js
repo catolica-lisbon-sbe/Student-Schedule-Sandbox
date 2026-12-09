@@ -962,11 +962,11 @@
       }
       // The exams of this trimester sit under its grid.
       const mine = term ? periods.filter(p => seasonTerm.get(p.id) === term) : periods;
-      return `<div class="tt-term">${term ? `<h3>${esc(term.label)}</h3>` : ''}<div class="timetable">${html}</div>${mine.map(seasonHtml).join('')}</div>`;
+      return `<div class="tt-term">${term ? `<h3>${esc(term.label)}</h3>` : ''}<div class="timetable">${html}</div>${mine.map(p => seasonHtml(p, term && term.label)).join('')}</div>`;
     });
     // Exam seasons that fall in no trimester of the timetable get a column of their own.
     const loose = terms[0] ? periods.filter(p => !seasonTerm.get(p.id)) : [];
-    if (loose.length) grids.push(`<div class="tt-term"><h3>Other exams</h3>${loose.map(seasonHtml).join('')}</div>`);
+    if (loose.length) grids.push(`<div class="tt-term"><h3>Other exams</h3>${loose.map(p => seasonHtml(p, '')).join('')}</div>`);
     $('timetable').innerHTML = grids.join('');
 
     $('day-tabs').innerHTML = S.WEEKDAYS_SHORT.map((d, i) =>
@@ -1079,7 +1079,8 @@
   }
 
   // One list by date per season (owner's choice), under the timetable of its trimester.
-  function seasonHtml(p) {
+  // termLabel: the trimester the list sits under, printed in its heading (on paper the grids are on page 1).
+  function seasonHtml(p, termLabel) {
     const inSeason = d => (examInfo.byDate.get(d) || []).filter(it => it.exam.period === p.id);
     const rows = E.seasonDays(p).filter(d => inSeason(d).length).map(d => {
       const clash = examInfo.clashDates.has(d);
@@ -1088,7 +1089,7 @@
     }).join('');
     // Where several seasons share a trimester (undergraduate), each list says which one it is.
     return `<div class="ex-season">
-      <h4>Exams${site.seasonsByTerm ? '' : ` <small>· ${esc(p.season)}</small>`}</h4>
+      <h4>Exams${termLabel ? `<span class="print-term"> · ${esc(termLabel)}</span>` : ''}${site.seasonsByTerm ? '' : ` <small>· ${esc(p.season)}</small>`}</h4>
       <ul class="ex-list">${rows || `<li class="empty">No exams for your courses in this ${site.seasonsByTerm ? 'trimester' : 'season'}.</li>`}</ul>
     </div>`;
   }
