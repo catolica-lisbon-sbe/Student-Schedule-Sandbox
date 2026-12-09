@@ -1418,3 +1418,4 @@ a { color: var(--blue-ink); }
 .step1-fields .field { min-width: 0; }
 [data-site] .list-panel .filters { border-bottom: 0; }
 .step1-fields .step-tip { margin: 0 2px 2px; }
+.step1-period { padding-top: 0; padding-bottom: 4px; }

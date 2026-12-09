@@ -650,8 +650,11 @@
       </label>`;
     // Program and Period sit above the step arrows (owner, 7 Dec 2026), outside the scrolling list.
     const fields = $('step1-fields');
-    const html = progs + (state.myProgram ? period : '');
-    if (fields.dataset.html !== html || !fields.contains(document.activeElement)) { fields.innerHTML = html; fields.dataset.html = html; }
+    if (fields.dataset.html !== progs || !fields.contains(document.activeElement)) { fields.innerHTML = progs; fields.dataset.html = progs; }
+    // Period sits under the arrows in step 1 (owner, 9 Dec 2026): Program, sentence, arrows, Period.
+    const per = $('step1-period');
+    const perHtml = state.myProgram ? period : '';
+    if (per.dataset.html !== perHtml || !per.contains(document.activeElement)) { per.innerHTML = perHtml; per.dataset.html = perHtml; }
     if (stepTip && stepTip.previousElementSibling !== fields.firstElementChild) fields.firstElementChild.after(stepTip);
     if (!state.myProgram) {
       $('course-list').innerHTML = `<div class="step1"><p class="pc-intro">Choose your program to see its courses.</p>` +
@@ -1300,7 +1303,7 @@
   });
 
   // Step 1: the program, the tick boxes and the section of each ticked course.
-  // (Program and Period are in #step1-fields, the rest in the list: one listener on the panel.)
+  // (Program is in #step1-fields, Period in #step1-period, the rest in the list: one listener on the panel.)
   $('course-list').closest('.list-panel').addEventListener('change', e => {
     const t = e.target;
     if (t.id === 'my-period') {
