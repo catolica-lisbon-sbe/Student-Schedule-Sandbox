@@ -612,10 +612,10 @@
     if (!one) b2.setAttribute('aria-current', 'step');
     box.dataset.step = state.step;
     // The step's tip sits right under the arrows (owner): step 1 = how to tick, step 2 = Master's print tip.
-    // Step 1's sentence sits right under "Your program" (renderStep1 puts it there, owner 7 Dec 2026);
-    // step 2's tip stays under the arrows.
+    // Each step reads: its fields, its sentence, the arrows, Period (owner, 9 Dec 2026). Step 1's sentence
+    // sits right under "Your program" (renderStep1 puts it there); step 2's goes between Search and the arrows.
     const tip = stepTip;
-    if (tip && !one && tip.previousElementSibling !== box) box.after(tip);
+    if (tip && !one && tip.nextElementSibling !== box) box.before(tip);
     if (tip) {
       const text = one ? (site.trim ? (site.step1Intro || 'Tick your courses and section, then go to Electives.') : '') : (site.step2Intro || '');
       // The words MANDATORY and ELECTIVES (in capitals in the text) become small buttons in the step

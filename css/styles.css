@@ -1419,3 +1419,7 @@ a { color: var(--blue-ink); }
 [data-site] .list-panel .filters { border-bottom: 0; }
 .step1-fields .step-tip { margin: 0 2px 2px; }
 .step1-period { padding-top: 0; padding-bottom: 4px; }
+/* Step 2: Search, the tip, the arrows, then Period under them (owner, 9 Dec 2026). */
+[data-site] .list-panel .filters:not(.filters-period) { padding-bottom: 8px; }
+[data-site] .list-panel .filters-period { padding-top: 0; padding-bottom: 4px; }
+.sidebar:not(.step-1) .step-tip { margin: 0 14px 8px; }
