@@ -43,6 +43,8 @@
       // Licenciaturas; [fill, tint, text on the fill]. Blue stays for buttons and commands.
       typeColors: { program: ['#22409E', '#E2E6F2', '#FFFFFF'], elective: ['#6CC9CC', '#E2F5F5', '#0B3D3E'] },  // mandatory navy, electives Verde Licenciaturas (owner)
       step1Intro: 'Choose your program above, then tick your MANDATORY courses and section, then go to ELECTIVES.',  // owner's words (no pre-enrolment on undergraduate)
+      // Mandatory courses ordered by year (1st, 2nd, 3rd: the Y1_/Y2_/Y3_ of the student group), owner 9 Dec 2026.
+      byYear: true,
       step2Intro: 'After selecting the Electives, print your draft or save it as a PDF. Have several options ready for your enrollment day.',
       // Timetable blocks show the full course name, not the short one (owner, Dec 2026).
       fullNames: true,

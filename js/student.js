@@ -93,6 +93,7 @@
     search: '',
     programme: '',
     unit: '',
+    year: 0,          // Year filter in step 1 (undergraduate, site.byYear)
     day: todayIdx < 5 ? todayIdx : 0,
     view: 'courses',
     // A course with several sections whose card shows "Choose your section" before it is
@@ -141,6 +142,7 @@
   }
   if (saved.programme && data.programmes.some(p => p.code === saved.programme)) state.programme = saved.programme;
   if (saved.unit && data.units.some(u => u.code === saved.unit)) state.unit = saved.unit;
+  if (site.byYear && Number(saved.year) > 0) state.year = Number(saved.year);   // Year filter in step 1 (undergraduate)
   // Programs a student can belong to in step 1 (electives are not a program).
   const isElective = c => c.programmes.some(p => /^ELEC/i.test(p));
   const ownPrograms = data.programmes.filter(p => !/^ELEC/i.test(p.code));
@@ -168,6 +170,7 @@
       draftId: state.draftId,
       programme: state.programme,
       unit: state.unit,
+      year: state.year || 0,
       fixed: [...state.fixed],
       myProgram: state.myProgram,
       step: state.step,
@@ -639,6 +642,20 @@
   // Step 1: the student's program, then its courses by period, each with a tick box and,
   // once ticked, the section Student Affairs gave them.
   function renderStep1(list) {
+    // Undergraduate (site.byYear, owner 9 Dec 2026): the year(s) of a course in the chosen program, from the
+    // Y1_/Y2_… of its student groups; the list is ordered by year and can be filtered by year.
+    const ordinal = n => n + (n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th');
+    const yearsOf = c => !site.byYear ? [] : [...new Set(c.groups
+      .filter(g => state.myProgram === ALL_PROGRAMS || S.programmeOf(g) === state.myProgram)
+      .map(g => (g.match(/^Y(\d+)_/i) || [])[1]).filter(Boolean).map(Number))].sort((a, b) => a - b);
+    const yearOf = c => { const ys = yearsOf(c); return ys.length ? ys[0] : 99; };
+    const years = site.byYear && state.myProgram
+      ? [...new Set(data.courses.filter(inMyProgram).flatMap(yearsOf))].sort((a, b) => a - b) : [];
+    if (state.year && !years.includes(state.year)) state.year = 0;
+    const yearField = years.length > 1 ? `<label class="field">Year
+        <select id="my-year"><option value="0">All years</option>${years.map(y =>
+          `<option value="${y}"${y === state.year ? ' selected' : ''}>${ordinal(y)} year</option>`).join('')}</select>
+      </label>` : '';
     const progs = `<label class="field">Your program
         <select id="my-program"><option value="">Choose your program…</option><option value="${ALL_PROGRAMS}"${state.myProgram === ALL_PROGRAMS ? ' selected' : ''}>All programs</option>${ownPrograms.map(p =>
           `<option value="${esc(p.code)}"${p.code === state.myProgram ? ' selected' : ''}>${esc(p.label)}</option>`).join('')}</select>
@@ -653,7 +670,7 @@
     if (fields.dataset.html !== progs || !fields.contains(document.activeElement)) { fields.innerHTML = progs; fields.dataset.html = progs; }
     // Period sits under the arrows in step 1 (owner, 9 Dec 2026): Program, sentence, arrows, Period.
     const per = $('step1-period');
-    const perHtml = state.myProgram ? period : '';
+    const perHtml = state.myProgram ? (yearField ? `<div class="year-period">${period}${yearField}</div>` : period) : '';
     if (per.dataset.html !== perHtml || !per.contains(document.activeElement)) { per.innerHTML = perHtml; per.dataset.html = perHtml; }
     if (stepTip && stepTip.previousElementSibling !== fields.firstElementChild) fields.firstElementChild.after(stepTip);
     if (!state.myProgram) {
@@ -661,11 +678,15 @@
         `<button type="button" class="pc-skip" data-act="skip">I have no program courses: go to Electives</button></div>`;
       return;
     }
-    const courses = data.courses.filter(c => inMyProgram(c) && (!state.unit || c.units.includes(state.unit)));
+    const courses = data.courses.filter(c => inMyProgram(c) && (!state.unit || c.units.includes(state.unit))
+      && (!state.year || yearsOf(c).includes(state.year)));
     const order = u => { const i = data.units.findIndex(x => x.code === u); return i < 0 ? 99 : i; };
+    // By year first (the earliest when a course is in several), then by period: "1st year · Semester 2".
     const groups = new Map();
-    courses.slice().sort((a, b) => order(a.units[0]) - order(b.units[0]) || a.name.localeCompare(b.name)).forEach(c => {
-      const key = c.units.map(u => unitNames.get(u) || u).join(' / ') || 'Other';
+    courses.slice().sort((a, b) => yearOf(a) - yearOf(b) || order(a.units[0]) - order(b.units[0]) || a.name.localeCompare(b.name)).forEach(c => {
+      const y = site.byYear ? (state.year || yearOf(c)) : 0;
+      const period = c.units.map(u => unitNames.get(u) || u).join(' / ') || 'Other';
+      const key = (y && y < 99 ? ordinal(y) + ' year · ' : '') + period;
       if (!groups.has(key)) groups.set(key, []);
       groups.get(key).push(c);
     });
@@ -699,7 +720,7 @@
     $('course-list').innerHTML = `<div class="step1">
       <p class="pc-error" id="pc-error" role="alert" hidden></p>
       ${site.trim ? '' : '<p class="pc-intro">Tick the courses Student Affairs enrolled you in, and choose your section. They will be locked in every draft.</p>'}
-      ${[...groups].map(([name, cs]) => `<div class="list-divider">${esc(name)}</div>${cs.map(row).join('')}`).join('') || '<p class="cc-meta" style="padding:4px">No courses of your program in this period.</p>'}
+      ${[...groups].map(([name, cs]) => `<div class="list-divider">${esc(name)}</div>${cs.map(row).join('')}`).join('') || `<p class="cc-meta" style="padding:4px">No courses of your program in this period${state.year ? ' and year' : ''}.</p>`}
     </div>`;
   }
 
@@ -1307,7 +1328,10 @@
   // (Program is in #step1-fields, Period in #step1-period, the rest in the list: one listener on the panel.)
   $('course-list').closest('.list-panel').addEventListener('change', e => {
     const t = e.target;
-    if (t.id === 'my-period') {
+    if (t.id === 'my-year') {
+      state.year = Number(t.value) || 0;
+      update();
+    } else if (t.id === 'my-period') {
       state.unit = t.value;
       if ($('unit')) $('unit').value = state.unit;
       update();

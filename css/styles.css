@@ -1460,3 +1460,8 @@ a { color: var(--blue-ink); }
 .semester-help ol, .semester-help ul { margin: 0 0 10px; padding-left: 20px; }
 .semester-help li { margin: 4px 0; }
 .semester-help > p { margin: 10px 0 4px; }
+
+/* Undergraduate step 1: Period and Year side by side under the arrows (owner, 9 Dec 2026). */
+.year-period { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 8px; }
+.year-period .field { min-width: 0; }
+.year-period select { width: 100%; text-overflow: ellipsis; }
