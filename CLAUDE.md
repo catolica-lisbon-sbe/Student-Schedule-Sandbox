@@ -67,13 +67,11 @@ Undergraduate Programs. The root `index.html` and `admin.html` only redirect to 
 - Undergraduate groups look like `Y1_LIC_GEST_SECTION_2`, `Y2_IUP_BA_SECTION_REOFFER_1`, `Y1_PPE`;
   `programmeOf` drops the year and section → `LIC_GEST`, `IUP_BA`, `PPE` (names in `PROGRAM_NAMES`, shown on the admin page).
 
-## Three versions (since 4 Dec 2026)
-- `preview/master/` and `preview/undergraduate/` = the **November 2026 design that teams are testing**. Leave it
-  as it is (owner's choice, 4 Dec 2026): it keeps its own code in `preview/js/` and `preview/css/styles.css`, data,
-  fonts and logos from the root (`../../<site>/data/…`, `../../assets/…`). A data-rule fix in `js/parser.js` /
-  `js/exams.js` must also go into the `preview/js/` copy. Bump `?v=` in both `preview/*/index.html` when it changes.
-- `master/` and `undergraduate/` (the student addresses) = the **new versions the owner works on now**: they
-  started as a copy of the preview (its `student.js` and `styles.css` became the root `js/`/`css/`), and the
+## Current versions (preview removed 10 Dec 2026)
+- The November 2026 preview (`preview/master/`, `preview/undergraduate/`, own code in `preview/js/`, `preview/css/`) was
+  deleted on 10 Dec 2026 (owner); it is in git history if ever needed (before that commit).
+- `master/` and `undergraduate/` (the student addresses) = the **only versions**: they
+  started as a copy of the November preview (its `student.js` and `styles.css` became the root `js/`/`css/`), and the
   Automation Studio design system (`01_PROJECTS\Design System\automation-studio-ds`) is applied here.
   Students see these addresses, so every push is visible to them. Admin pages use the same root code
   (checked 4 Dec: upload, Bullet load, "Preview in the student view").
