@@ -2,7 +2,7 @@
  * A draft: students see it only after the admin loads it and clicks
  * "Publish to students". Replaced by every fetch; do not edit by hand. */
 window.BULLET_DRAFT = {
- "fetchedAt": "2026-12-10T19:00:16Z",
+ "fetchedAt": "2026-12-11T15:59:18Z",
  "semester": 2,
  "academicYear": "2026/2027",
  "source": "Bullet API · Semester 2 2026/27",
@@ -308,96 +308,6 @@ window.BULLET_DRAFT = {
    "Annotations": ""
   },
   {
-   "ModuleName": "Brand Management",
-   "ModuleAcronym": "Brand Mgmt",
-   "ModuleCode": "L35.1213",
-   "Typology": "TP",
-   "SectionName": "TP1",
-   "StudentGroup": "MP_Man_SMkt_S1",
-   "Unit": "T3",
-   "Classroom": "Auditorium 521-A",
-   "WeekdayName": "Friday",
-   "StartTime": "09:30",
-   "EndTime": "11:00",
-   "Week": "2027-02-01",
-   "Annotations": ""
-  },
-  {
-   "ModuleName": "Brand Management",
-   "ModuleAcronym": "Brand Mgmt",
-   "ModuleCode": "L35.1213",
-   "Typology": "TP",
-   "SectionName": "TP1",
-   "StudentGroup": "MP_Man_SMkt_S1",
-   "Unit": "T3",
-   "Classroom": "Auditorium 512-B",
-   "WeekdayName": "Wednesday",
-   "StartTime": "09:30",
-   "EndTime": "11:00",
-   "Week": "2027-02-01",
-   "Annotations": ""
-  },
-  {
-   "ModuleName": "Brand Management",
-   "ModuleAcronym": "Brand Mgmt",
-   "ModuleCode": "L35.1213",
-   "Typology": "TP",
-   "SectionName": "TP2",
-   "StudentGroup": "MP_Man_SMkt_S2",
-   "Unit": "T3",
-   "Classroom": "Auditorium 521-B",
-   "WeekdayName": "Friday",
-   "StartTime": "11:00",
-   "EndTime": "12:30",
-   "Week": "2027-02-01",
-   "Annotations": ""
-  },
-  {
-   "ModuleName": "Brand Management",
-   "ModuleAcronym": "Brand Mgmt",
-   "ModuleCode": "L35.1213",
-   "Typology": "TP",
-   "SectionName": "TP2",
-   "StudentGroup": "MP_Man_SMkt_S2",
-   "Unit": "T3",
-   "Classroom": "Auditorium 512-B",
-   "WeekdayName": "Wednesday",
-   "StartTime": "11:00",
-   "EndTime": "12:30",
-   "Week": "2027-02-01",
-   "Annotations": ""
-  },
-  {
-   "ModuleName": "Brand Management",
-   "ModuleAcronym": "Brand Mgmt",
-   "ModuleCode": "L35.1213",
-   "Typology": "TP",
-   "SectionName": "TP3",
-   "StudentGroup": "MP_Man_SMkt_S3,MP_Man_IMkt_S1,MP_Man_IMkt_S2",
-   "Unit": "T3",
-   "Classroom": "Auditorium 521-A",
-   "WeekdayName": "Friday",
-   "StartTime": "15:30",
-   "EndTime": "17:00",
-   "Week": "2027-02-01",
-   "Annotations": ""
-  },
-  {
-   "ModuleName": "Brand Management",
-   "ModuleAcronym": "Brand Mgmt",
-   "ModuleCode": "L35.1213",
-   "Typology": "TP",
-   "SectionName": "TP3",
-   "StudentGroup": "MP_Man_SMkt_S3,MP_Man_IMkt_S1,MP_Man_IMkt_S2",
-   "Unit": "T3",
-   "Classroom": "Auditorium 512-A",
-   "WeekdayName": "Wednesday",
-   "StartTime": "15:30",
-   "EndTime": "17:00",
-   "Week": "2027-02-01",
-   "Annotations": ""
-  },
-  {
    "ModuleName": "Business Cycles and Stabilization Policy",
    "ModuleAcronym": "Bus Cycles",
    "ModuleCode": "L35.1939",
@@ -418,39 +328,9 @@ window.BULLET_DRAFT = {
    "ModuleCode": "L35.1214",
    "Typology": "TP",
    "SectionName": "TP1",
-   "StudentGroup": "MP_Man_SEI_S1_PA",
+   "StudentGroup": "MSc_Bus_S2",
    "Unit": "T3",
    "Classroom": "Auditorium 521-A",
-   "WeekdayName": "Thursday",
-   "StartTime": "09:30",
-   "EndTime": "11:00",
-   "Week": "2027-02-01",
-   "Annotations": ""
-  },
-  {
-   "ModuleName": "Business Ethics and Social Responsibility",
-   "ModuleAcronym": "Bus Ethics & SR",
-   "ModuleCode": "L35.1214",
-   "Typology": "TP",
-   "SectionName": "TP1",
-   "StudentGroup": "MP_Man_SEI_S1_PA",
-   "Unit": "T3",
-   "Classroom": "Auditorium 521-A",
-   "WeekdayName": "Tuesday",
-   "StartTime": "09:30",
-   "EndTime": "11:00",
-   "Week": "2027-02-01",
-   "Annotations": ""
-  },
-  {
-   "ModuleName": "Business Ethics and Social Responsibility",
-   "ModuleAcronym": "Bus Ethics & SR",
-   "ModuleCode": "L35.1214",
-   "Typology": "TP",
-   "SectionName": "TP2",
-   "StudentGroup": "MP_Man_SEI_S2_PA",
-   "Unit": "T3",
-   "Classroom": "Auditorium 521-B",
    "WeekdayName": "Thursday",
    "StartTime": "11:00",
    "EndTime": "12:30",
@@ -462,10 +342,10 @@ window.BULLET_DRAFT = {
    "ModuleAcronym": "Bus Ethics & SR",
    "ModuleCode": "L35.1214",
    "Typology": "TP",
-   "SectionName": "TP2",
-   "StudentGroup": "MP_Man_SEI_S2_PA",
+   "SectionName": "TP1",
+   "StudentGroup": "MSc_Bus_S2",
    "Unit": "T3",
-   "Classroom": "Auditorium 521-B",
+   "Classroom": "Auditorium 521-A",
    "WeekdayName": "Tuesday",
    "StartTime": "11:00",
    "EndTime": "12:30",
@@ -477,14 +357,14 @@ window.BULLET_DRAFT = {
    "ModuleAcronym": "Bus Ethics & SR",
    "ModuleCode": "L35.1214",
    "Typology": "TP",
-   "SectionName": "TP3",
-   "StudentGroup": "MP_Man_SEI_S3_PA",
-   "Unit": "T3",
+   "SectionName": "TP1",
+   "StudentGroup": "MP_Man_SMkt_S1",
+   "Unit": "T4",
    "Classroom": "Auditorium 521-A",
    "WeekdayName": "Thursday",
-   "StartTime": "15:30",
-   "EndTime": "17:00",
-   "Week": "2027-02-01",
+   "StartTime": "11:00",
+   "EndTime": "12:30",
+   "Week": "2027-04-12",
    "Annotations": ""
   },
   {
@@ -492,14 +372,14 @@ window.BULLET_DRAFT = {
    "ModuleAcronym": "Bus Ethics & SR",
    "ModuleCode": "L35.1214",
    "Typology": "TP",
-   "SectionName": "TP3",
-   "StudentGroup": "MP_Man_SEI_S3_PA",
-   "Unit": "T3",
+   "SectionName": "TP1",
+   "StudentGroup": "MP_Man_SMkt_S1",
+   "Unit": "T4",
    "Classroom": "Auditorium 521-A",
    "WeekdayName": "Tuesday",
-   "StartTime": "15:30",
-   "EndTime": "17:00",
-   "Week": "2027-02-01",
+   "StartTime": "11:00",
+   "EndTime": "12:30",
+   "Week": "2027-04-12",
    "Annotations": ""
   },
   {
@@ -507,10 +387,10 @@ window.BULLET_DRAFT = {
    "ModuleAcronym": "Bus Ethics & SR",
    "ModuleCode": "L35.1214",
    "Typology": "TP",
-   "SectionName": "TP4",
-   "StudentGroup": "MSc_Bus_S1,MSc_Bus_S2",
+   "SectionName": "TP2",
+   "StudentGroup": "MSc_Bus_S1",
    "Unit": "T3",
-   "Classroom": "Classroom 514",
+   "Classroom": "Auditorium 521-B",
    "WeekdayName": "Thursday",
    "StartTime": "14:00",
    "EndTime": "15:30",
@@ -522,14 +402,74 @@ window.BULLET_DRAFT = {
    "ModuleAcronym": "Bus Ethics & SR",
    "ModuleCode": "L35.1214",
    "Typology": "TP",
-   "SectionName": "TP4",
-   "StudentGroup": "MSc_Bus_S1,MSc_Bus_S2",
+   "SectionName": "TP2",
+   "StudentGroup": "MSc_Bus_S1",
    "Unit": "T3",
-   "Classroom": "Classroom 514",
+   "Classroom": "Auditorium 521-B",
    "WeekdayName": "Tuesday",
    "StartTime": "14:00",
    "EndTime": "15:30",
    "Week": "2027-02-01",
+   "Annotations": ""
+  },
+  {
+   "ModuleName": "Business Ethics and Social Responsibility",
+   "ModuleAcronym": "Bus Ethics & SR",
+   "ModuleCode": "L35.1214",
+   "Typology": "TP",
+   "SectionName": "TP2",
+   "StudentGroup": "MP_Man_SMkt_S2,MP_Man_IMkt_S2",
+   "Unit": "T4",
+   "Classroom": "Auditorium 521-A",
+   "WeekdayName": "Thursday",
+   "StartTime": "14:00",
+   "EndTime": "15:30",
+   "Week": "2027-04-12",
+   "Annotations": ""
+  },
+  {
+   "ModuleName": "Business Ethics and Social Responsibility",
+   "ModuleAcronym": "Bus Ethics & SR",
+   "ModuleCode": "L35.1214",
+   "Typology": "TP",
+   "SectionName": "TP2",
+   "StudentGroup": "MP_Man_SMkt_S2,MP_Man_IMkt_S2",
+   "Unit": "T4",
+   "Classroom": "Auditorium 521-A",
+   "WeekdayName": "Tuesday",
+   "StartTime": "14:00",
+   "EndTime": "15:30",
+   "Week": "2027-04-12",
+   "Annotations": ""
+  },
+  {
+   "ModuleName": "Business Ethics and Social Responsibility",
+   "ModuleAcronym": "Bus Ethics & SR",
+   "ModuleCode": "L35.1214",
+   "Typology": "TP",
+   "SectionName": "TP3",
+   "StudentGroup": "MP_Man_SEI_S3_PA,MP_Man_SMkt_S3",
+   "Unit": "T4",
+   "Classroom": "Auditorium 521-A",
+   "WeekdayName": "Thursday",
+   "StartTime": "15:30",
+   "EndTime": "17:00",
+   "Week": "2027-04-12",
+   "Annotations": ""
+  },
+  {
+   "ModuleName": "Business Ethics and Social Responsibility",
+   "ModuleAcronym": "Bus Ethics & SR",
+   "ModuleCode": "L35.1214",
+   "Typology": "TP",
+   "SectionName": "TP3",
+   "StudentGroup": "MP_Man_SEI_S3_PA,MP_Man_SMkt_S3",
+   "Unit": "T4",
+   "Classroom": "Auditorium 521-A",
+   "WeekdayName": "Tuesday",
+   "StartTime": "15:30",
+   "EndTime": "17:00",
+   "Week": "2027-04-12",
    "Annotations": ""
   },
   {
@@ -539,12 +479,27 @@ window.BULLET_DRAFT = {
    "Typology": "TP",
    "SectionName": "TP1",
    "StudentGroup": "ELEC_MSC_MAN",
-   "Unit": "T3",
+   "Unit": "T4",
    "Classroom": "Auditorium 512-A",
-   "WeekdayName": "Thursday",
-   "StartTime": "15:30",
-   "EndTime": "17:00",
-   "Week": "2027-02-01",
+   "WeekdayName": "Friday",
+   "StartTime": "09:30",
+   "EndTime": "11:00",
+   "Week": "2027-04-12",
+   "Annotations": ""
+  },
+  {
+   "ModuleName": "Business Model Innovation",
+   "ModuleAcronym": "Bus Model Innov",
+   "ModuleCode": "L35.1695",
+   "Typology": "TP",
+   "SectionName": "TP1",
+   "StudentGroup": "ELEC_MSC_MAN",
+   "Unit": "T4",
+   "Classroom": "Auditorium 512-A",
+   "WeekdayName": "Tuesday",
+   "StartTime": "09:30",
+   "EndTime": "11:00",
+   "Week": "2027-04-12",
    "Annotations": ""
   },
   {
@@ -554,12 +509,42 @@ window.BULLET_DRAFT = {
    "Typology": "TP",
    "SectionName": "TP2",
    "StudentGroup": "ELEC_MSC_MAN",
-   "Unit": "T3",
+   "Unit": "T4",
    "Classroom": "Auditorium 512-A",
+   "WeekdayName": "Friday",
+   "StartTime": "11:00",
+   "EndTime": "12:30",
+   "Week": "2027-04-12",
+   "Annotations": ""
+  },
+  {
+   "ModuleName": "Business Model Innovation",
+   "ModuleAcronym": "Bus Model Innov",
+   "ModuleCode": "L35.1695",
+   "Typology": "TP",
+   "SectionName": "TP2",
+   "StudentGroup": "ELEC_MSC_MAN",
+   "Unit": "T4",
+   "Classroom": "Auditorium 512-A",
+   "WeekdayName": "Tuesday",
+   "StartTime": "11:00",
+   "EndTime": "12:30",
+   "Week": "2027-04-12",
+   "Annotations": ""
+  },
+  {
+   "ModuleName": "Business Research Methods (B)",
+   "ModuleAcronym": "Bus Res Meth (B)",
+   "ModuleCode": "L35.1622",
+   "Typology": "PL",
+   "SectionName": "PL1",
+   "StudentGroup": "MSc_Bus_S1",
+   "Unit": "S2",
+   "Classroom": "Classroom 527",
    "WeekdayName": "Thursday",
-   "StartTime": "17:00",
-   "EndTime": "18:30",
-   "Week": "2027-02-01",
+   "StartTime": "09:30",
+   "EndTime": "11:00",
+   "Week": "2027-04-12",
    "Annotations": ""
   },
   {
@@ -572,9 +557,24 @@ window.BULLET_DRAFT = {
    "Unit": "S2",
    "Classroom": "Classroom 527",
    "WeekdayName": "Tuesday",
-   "StartTime": "15:30",
-   "EndTime": "17:00",
-   "Week": "2027-02-01,2027-04-12",
+   "StartTime": "09:30",
+   "EndTime": "11:00",
+   "Week": "2027-02-01",
+   "Annotations": ""
+  },
+  {
+   "ModuleName": "Business Research Methods (B)",
+   "ModuleAcronym": "Bus Res Meth (B)",
+   "ModuleCode": "L35.1622",
+   "Typology": "PL",
+   "SectionName": "PL2",
+   "StudentGroup": "MSc_Bus_S2",
+   "Unit": "S2",
+   "Classroom": "Classroom 528",
+   "WeekdayName": "Monday",
+   "StartTime": "11:00",
+   "EndTime": "12:30",
+   "Week": "2027-02-01",
    "Annotations": ""
   },
   {
@@ -587,9 +587,9 @@ window.BULLET_DRAFT = {
    "Unit": "S2",
    "Classroom": "Classroom 528",
    "WeekdayName": "Thursday",
-   "StartTime": "12:30",
-   "EndTime": "14:00",
-   "Week": "2027-02-01,2027-04-12",
+   "StartTime": "15:30",
+   "EndTime": "17:00",
+   "Week": "2027-04-12",
    "Annotations": ""
   },
   {
@@ -674,12 +674,12 @@ window.BULLET_DRAFT = {
    "Typology": "PL",
    "SectionName": "PL1",
    "StudentGroup": "MSc_Bus_Analytics_S1",
-   "Unit": "T4",
+   "Unit": "T3",
    "Classroom": "Classroom 527",
    "WeekdayName": "Friday",
    "StartTime": "11:00",
    "EndTime": "12:30",
-   "Week": "2027-04-12",
+   "Week": "2027-02-01",
    "Annotations": ""
   },
   {
@@ -689,12 +689,12 @@ window.BULLET_DRAFT = {
    "Typology": "T",
    "SectionName": "T1",
    "StudentGroup": "MSc_Bus_Analytics_S1",
-   "Unit": "T4",
+   "Unit": "T3",
    "Classroom": "Classroom 527",
    "WeekdayName": "Thursday",
    "StartTime": "11:00",
    "EndTime": "12:30",
-   "Week": "2027-04-12",
+   "Week": "2027-02-01",
    "Annotations": ""
   },
   {
@@ -704,18 +704,18 @@ window.BULLET_DRAFT = {
    "Typology": "T",
    "SectionName": "T1",
    "StudentGroup": "MSc_Bus_Analytics_S1",
-   "Unit": "T4",
+   "Unit": "T3",
    "Classroom": "Classroom 527",
    "WeekdayName": "Tuesday",
    "StartTime": "17:00",
    "EndTime": "18:30",
-   "Week": "2027-04-12",
+   "Week": "2027-02-01",
    "Annotations": ""
   },
   {
    "ModuleName": "Climate Finance",
    "ModuleAcronym": "Clim Fin",
-   "ModuleCode": "TBD 2026_27_S2_8",
+   "ModuleCode": "L35.2170",
    "Typology": "TP",
    "SectionName": "TP1",
    "StudentGroup": "ELEC_MSC_FIN",
@@ -730,7 +730,7 @@ window.BULLET_DRAFT = {
   {
    "ModuleName": "Climate Finance",
    "ModuleAcronym": "Clim Fin",
-   "ModuleCode": "TBD 2026_27_S2_8",
+   "ModuleCode": "L35.2170",
    "Typology": "TP",
    "SectionName": "TP1",
    "StudentGroup": "ELEC_MSC_FIN",
@@ -765,10 +765,10 @@ window.BULLET_DRAFT = {
    "SectionName": "TP1",
    "StudentGroup": "ELEC_MSC_MAN",
    "Unit": "T4",
-   "Classroom": "Classroom 526",
-   "WeekdayName": "Thursday",
-   "StartTime": "14:00",
-   "EndTime": "15:30",
+   "Classroom": "Classroom 528",
+   "WeekdayName": "Monday",
+   "StartTime": "12:30",
+   "EndTime": "14:00",
    "Week": "2027-04-12",
    "Annotations": ""
   },
@@ -780,10 +780,10 @@ window.BULLET_DRAFT = {
    "SectionName": "TP1",
    "StudentGroup": "ELEC_MSC_MAN",
    "Unit": "T4",
-   "Classroom": "Classroom 528",
-   "WeekdayName": "Tuesday",
-   "StartTime": "14:00",
-   "EndTime": "15:30",
+   "Classroom": "Classroom 526",
+   "WeekdayName": "Wednesday",
+   "StartTime": "12:30",
+   "EndTime": "14:00",
    "Week": "2027-04-12",
    "Annotations": ""
   },
@@ -797,8 +797,8 @@ window.BULLET_DRAFT = {
    "Unit": "T4",
    "Classroom": "Auditorium 522-A",
    "WeekdayName": "Thursday",
-   "StartTime": "11:00",
-   "EndTime": "12:30",
+   "StartTime": "09:30",
+   "EndTime": "11:00",
    "Week": "2027-04-12",
    "Annotations": ""
   },
@@ -812,8 +812,8 @@ window.BULLET_DRAFT = {
    "Unit": "T4",
    "Classroom": "Auditorium 522-A",
    "WeekdayName": "Tuesday",
-   "StartTime": "11:00",
-   "EndTime": "12:30",
+   "StartTime": "09:30",
+   "EndTime": "11:00",
    "Week": "2027-04-12",
    "Annotations": ""
   },
@@ -970,7 +970,7 @@ window.BULLET_DRAFT = {
   {
    "ModuleName": "Debt Investments in Private Markets",
    "ModuleAcronym": "DebtMkt",
-   "ModuleCode": "TBD 2026_27_S2_4",
+   "ModuleCode": "L35.2171",
    "Typology": "TP",
    "SectionName": "TP1",
    "StudentGroup": "ELEC_MSC_FIN",
@@ -985,7 +985,7 @@ window.BULLET_DRAFT = {
   {
    "ModuleName": "Debt Investments in Private Markets",
    "ModuleAcronym": "DebtMkt",
-   "ModuleCode": "TBD 2026_27_S2_4",
+   "ModuleCode": "L35.2171",
    "Typology": "TP",
    "SectionName": "TP1",
    "StudentGroup": "ELEC_MSC_FIN",
@@ -1010,66 +1010,6 @@ window.BULLET_DRAFT = {
    "StartTime": "09:30",
    "EndTime": "12:30",
    "Week": "2027-02-01",
-   "Annotations": ""
-  },
-  {
-   "ModuleName": "Digital Advertising Strategy",
-   "ModuleAcronym": "Dig Advert Strat",
-   "ModuleCode": "L35.2097",
-   "Typology": "TP",
-   "SectionName": "TP1",
-   "StudentGroup": "ELEC_MSC_MAN",
-   "Unit": "T4",
-   "Classroom": "Classroom 513",
-   "WeekdayName": "Friday",
-   "StartTime": "09:30",
-   "EndTime": "11:00",
-   "Week": "2027-04-12",
-   "Annotations": ""
-  },
-  {
-   "ModuleName": "Digital Advertising Strategy",
-   "ModuleAcronym": "Dig Advert Strat",
-   "ModuleCode": "L35.2097",
-   "Typology": "TP",
-   "SectionName": "TP1",
-   "StudentGroup": "ELEC_MSC_MAN",
-   "Unit": "T4",
-   "Classroom": "Classroom 514",
-   "WeekdayName": "Wednesday",
-   "StartTime": "14:00",
-   "EndTime": "15:30",
-   "Week": "2027-04-12",
-   "Annotations": ""
-  },
-  {
-   "ModuleName": "Digital Advertising Strategy",
-   "ModuleAcronym": "Dig Advert Strat",
-   "ModuleCode": "L35.2097",
-   "Typology": "TP",
-   "SectionName": "TP2",
-   "StudentGroup": "ELEC_MSC_MAN",
-   "Unit": "T4",
-   "Classroom": "Auditorium 521-B",
-   "WeekdayName": "Friday",
-   "StartTime": "11:00",
-   "EndTime": "12:30",
-   "Week": "2027-04-12",
-   "Annotations": ""
-  },
-  {
-   "ModuleName": "Digital Advertising Strategy",
-   "ModuleAcronym": "Dig Advert Strat",
-   "ModuleCode": "L35.2097",
-   "Typology": "TP",
-   "SectionName": "TP2",
-   "StudentGroup": "ELEC_MSC_MAN",
-   "Unit": "T4",
-   "Classroom": "Auditorium 512-A",
-   "WeekdayName": "Wednesday",
-   "StartTime": "15:30",
-   "EndTime": "17:00",
-   "Week": "2027-04-12",
    "Annotations": ""
   },
   {
@@ -1109,12 +1049,12 @@ window.BULLET_DRAFT = {
    "Typology": "TP",
    "SectionName": "TP1",
    "StudentGroup": "ELEC_MSC_MAN",
-   "Unit": "T3",
+   "Unit": "T4",
    "Classroom": "Auditorium 512-B",
    "WeekdayName": "Wednesday",
    "StartTime": "17:00",
    "EndTime": "20:00",
-   "Week": "2027-02-01",
+   "Week": "2027-04-12",
    "Annotations": ""
   },
   {
@@ -1213,7 +1153,7 @@ window.BULLET_DRAFT = {
    "ModuleCode": "L35.1220",
    "Typology": "TP",
    "SectionName": "TP1",
-   "StudentGroup": "MP_Man_IMkt_S1,MP_Man_IMkt_S2,MP_Man_IEI_S2_PA,MP_Man_ISC_S1_PA,MP_Man_ISC_S3_PA,MP_Man_ICF_S2",
+   "StudentGroup": "MP_Man_IMkt_S1,MP_Man_ISC_S1_PA",
    "Unit": "T4",
    "Classroom": "Auditorium 521-A",
    "WeekdayName": "Thursday",
@@ -1228,7 +1168,7 @@ window.BULLET_DRAFT = {
    "ModuleCode": "L35.1220",
    "Typology": "TP",
    "SectionName": "TP1",
-   "StudentGroup": "MP_Man_IMkt_S1,MP_Man_IMkt_S2,MP_Man_IEI_S2_PA,MP_Man_ISC_S1_PA,MP_Man_ISC_S3_PA,MP_Man_ICF_S2",
+   "StudentGroup": "MP_Man_IMkt_S1,MP_Man_ISC_S1_PA",
    "Unit": "T4",
    "Classroom": "Auditorium 521",
    "WeekdayName": "Tuesday",
@@ -1273,10 +1213,40 @@ window.BULLET_DRAFT = {
    "ModuleCode": "L35.1220",
    "Typology": "TP",
    "SectionName": "TP3",
-   "StudentGroup": "MSc_Bus_S1,MSc_Bus_S2",
+   "StudentGroup": "MSc_Bus_S1",
    "Unit": "T4",
-   "Classroom": "Auditorium 521-B",
-   "WeekdayName": "Friday",
+   "Classroom": "Auditorium 521",
+   "WeekdayName": "Thursday",
+   "StartTime": "11:00",
+   "EndTime": "12:30",
+   "Week": "2027-04-12",
+   "Annotations": ""
+  },
+  {
+   "ModuleName": "Economics of Business and Markets",
+   "ModuleAcronym": "Econ Bus Mkts",
+   "ModuleCode": "L35.1220",
+   "Typology": "TP",
+   "SectionName": "TP3",
+   "StudentGroup": "MSc_Bus_S1",
+   "Unit": "T4",
+   "Classroom": "Auditorium 521",
+   "WeekdayName": "Tuesday",
+   "StartTime": "11:00",
+   "EndTime": "12:30",
+   "Week": "2027-04-12",
+   "Annotations": ""
+  },
+  {
+   "ModuleName": "Economics of Business and Markets",
+   "ModuleAcronym": "Econ Bus Mkts",
+   "ModuleCode": "L35.1220",
+   "Typology": "TP",
+   "SectionName": "TP4",
+   "StudentGroup": "MSc_Bus_S2",
+   "Unit": "T4",
+   "Classroom": "Auditorium 521",
+   "WeekdayName": "Thursday",
    "StartTime": "14:00",
    "EndTime": "15:30",
    "Week": "2027-04-12",
@@ -1287,11 +1257,11 @@ window.BULLET_DRAFT = {
    "ModuleAcronym": "Econ Bus Mkts",
    "ModuleCode": "L35.1220",
    "Typology": "TP",
-   "SectionName": "TP3",
-   "StudentGroup": "MSc_Bus_S1,MSc_Bus_S2",
+   "SectionName": "TP4",
+   "StudentGroup": "MSc_Bus_S2",
    "Unit": "T4",
-   "Classroom": "Auditorium 512-A",
-   "WeekdayName": "Wednesday",
+   "Classroom": "Auditorium 521",
+   "WeekdayName": "Tuesday",
    "StartTime": "14:00",
    "EndTime": "15:30",
    "Week": "2027-04-12",
@@ -1310,7 +1280,7 @@ window.BULLET_DRAFT = {
    "StartTime": "11:00",
    "EndTime": "12:30",
    "Week": "2027-04-12",
-   "Annotations": ""
+   "Annotations": "PL1 is paired with T1."
   },
   {
    "ModuleName": "Empirical Asset Pricing",
@@ -1325,7 +1295,7 @@ window.BULLET_DRAFT = {
    "StartTime": "09:30",
    "EndTime": "11:00",
    "Week": "2027-04-12",
-   "Annotations": ""
+   "Annotations": "PL2A is paired with T2."
   },
   {
    "ModuleName": "Empirical Asset Pricing",
@@ -1340,7 +1310,7 @@ window.BULLET_DRAFT = {
    "StartTime": "12:30",
    "EndTime": "14:00",
    "Week": "2027-04-12",
-   "Annotations": ""
+   "Annotations": "PL2B is paired with T2."
   },
   {
    "ModuleName": "Empirical Asset Pricing",
@@ -1355,7 +1325,7 @@ window.BULLET_DRAFT = {
    "StartTime": "15:30",
    "EndTime": "17:00",
    "Week": "2027-04-12",
-   "Annotations": ""
+   "Annotations": "PL3 is paired with T3."
   },
   {
    "ModuleName": "Empirical Asset Pricing",
@@ -1370,7 +1340,7 @@ window.BULLET_DRAFT = {
    "StartTime": "11:00",
    "EndTime": "12:30",
    "Week": "2027-04-12",
-   "Annotations": ""
+   "Annotations": "PL4 is paired with T4."
   },
   {
    "ModuleName": "Empirical Asset Pricing",
@@ -1385,7 +1355,7 @@ window.BULLET_DRAFT = {
    "StartTime": "09:30",
    "EndTime": "11:00",
    "Week": "2027-04-12",
-   "Annotations": ""
+   "Annotations": "PL5 is paired with T5."
   },
   {
    "ModuleName": "Empirical Asset Pricing",
@@ -1400,7 +1370,7 @@ window.BULLET_DRAFT = {
    "StartTime": "11:00",
    "EndTime": "12:30",
    "Week": "2027-04-12",
-   "Annotations": ""
+   "Annotations": "T1 is paired with PL1."
   },
   {
    "ModuleName": "Empirical Asset Pricing",
@@ -1415,7 +1385,7 @@ window.BULLET_DRAFT = {
    "StartTime": "09:30",
    "EndTime": "11:00",
    "Week": "2027-04-12",
-   "Annotations": ""
+   "Annotations": "T1 is paired with PL1."
   },
   {
    "ModuleName": "Empirical Asset Pricing",
@@ -1430,7 +1400,7 @@ window.BULLET_DRAFT = {
    "StartTime": "12:30",
    "EndTime": "14:00",
    "Week": "2027-04-12",
-   "Annotations": ""
+   "Annotations": "T2 is paired with PL2A or PL2B, as assigned."
   },
   {
    "ModuleName": "Empirical Asset Pricing",
@@ -1445,7 +1415,7 @@ window.BULLET_DRAFT = {
    "StartTime": "11:00",
    "EndTime": "12:30",
    "Week": "2027-04-12",
-   "Annotations": ""
+   "Annotations": "T2 is paired with PL2A or PL2B, as assigned."
   },
   {
    "ModuleName": "Empirical Asset Pricing",
@@ -1460,7 +1430,7 @@ window.BULLET_DRAFT = {
    "StartTime": "12:30",
    "EndTime": "14:00",
    "Week": "2027-04-12",
-   "Annotations": ""
+   "Annotations": "T3 is paired with PL3."
   },
   {
    "ModuleName": "Empirical Asset Pricing",
@@ -1475,7 +1445,7 @@ window.BULLET_DRAFT = {
    "StartTime": "14:00",
    "EndTime": "15:30",
    "Week": "2027-04-12",
-   "Annotations": ""
+   "Annotations": "T3 is paired with PL3."
   },
   {
    "ModuleName": "Empirical Asset Pricing",
@@ -1490,7 +1460,7 @@ window.BULLET_DRAFT = {
    "StartTime": "15:30",
    "EndTime": "17:00",
    "Week": "2027-04-12",
-   "Annotations": ""
+   "Annotations": "T4 is paired with PL4."
   },
   {
    "ModuleName": "Empirical Asset Pricing",
@@ -1505,7 +1475,7 @@ window.BULLET_DRAFT = {
    "StartTime": "15:30",
    "EndTime": "17:00",
    "Week": "2027-04-12",
-   "Annotations": ""
+   "Annotations": "T4 is paired with PL4."
   },
   {
    "ModuleName": "Empirical Asset Pricing",
@@ -1520,7 +1490,7 @@ window.BULLET_DRAFT = {
    "StartTime": "17:00",
    "EndTime": "18:30",
    "Week": "2027-04-12",
-   "Annotations": ""
+   "Annotations": "T5 is paired with PL5."
   },
   {
    "ModuleName": "Empirical Asset Pricing",
@@ -1535,7 +1505,7 @@ window.BULLET_DRAFT = {
    "StartTime": "17:00",
    "EndTime": "18:30",
    "Week": "2027-04-12",
-   "Annotations": ""
+   "Annotations": "T5 is paired with PL5."
   },
   {
    "ModuleName": "Empirical Corporate Finance",
@@ -1550,7 +1520,7 @@ window.BULLET_DRAFT = {
    "StartTime": "08:00",
    "EndTime": "09:30",
    "Week": "2027-02-01",
-   "Annotations": ""
+   "Annotations": "PL1 is paired with T1."
   },
   {
    "ModuleName": "Empirical Corporate Finance",
@@ -1565,7 +1535,7 @@ window.BULLET_DRAFT = {
    "StartTime": "15:30",
    "EndTime": "17:00",
    "Week": "2027-02-01",
-   "Annotations": ""
+   "Annotations": "PL2A is paired with T2."
   },
   {
    "ModuleName": "Empirical Corporate Finance",
@@ -1580,7 +1550,7 @@ window.BULLET_DRAFT = {
    "StartTime": "14:00",
    "EndTime": "15:30",
    "Week": "2027-02-01",
-   "Annotations": ""
+   "Annotations": "PL2B is paired with T2."
   },
   {
    "ModuleName": "Empirical Corporate Finance",
@@ -1595,7 +1565,7 @@ window.BULLET_DRAFT = {
    "StartTime": "15:30",
    "EndTime": "17:00",
    "Week": "2027-02-01",
-   "Annotations": ""
+   "Annotations": "PL3 is paired with T3."
   },
   {
    "ModuleName": "Empirical Corporate Finance",
@@ -1610,7 +1580,7 @@ window.BULLET_DRAFT = {
    "StartTime": "11:00",
    "EndTime": "12:30",
    "Week": "2027-02-01",
-   "Annotations": ""
+   "Annotations": "PL4 is paired with T4."
   },
   {
    "ModuleName": "Empirical Corporate Finance",
@@ -1625,7 +1595,7 @@ window.BULLET_DRAFT = {
    "StartTime": "14:00",
    "EndTime": "15:30",
    "Week": "2027-02-01",
-   "Annotations": ""
+   "Annotations": "PL5 is paired with T5."
   },
   {
    "ModuleName": "Empirical Corporate Finance",
@@ -1640,7 +1610,7 @@ window.BULLET_DRAFT = {
    "StartTime": "08:00",
    "EndTime": "09:30",
    "Week": "2027-02-01",
-   "Annotations": ""
+   "Annotations": "T1 is paired with PL1."
   },
   {
    "ModuleName": "Empirical Corporate Finance",
@@ -1655,7 +1625,7 @@ window.BULLET_DRAFT = {
    "StartTime": "08:00",
    "EndTime": "09:30",
    "Week": "2027-02-01",
-   "Annotations": ""
+   "Annotations": "T1 is paired with PL1."
   },
   {
    "ModuleName": "Empirical Corporate Finance",
@@ -1670,7 +1640,7 @@ window.BULLET_DRAFT = {
    "StartTime": "09:30",
    "EndTime": "11:00",
    "Week": "2027-02-01",
-   "Annotations": ""
+   "Annotations": "T2 is paired with PL2A or PL2B, as assigned."
   },
   {
    "ModuleName": "Empirical Corporate Finance",
@@ -1685,7 +1655,7 @@ window.BULLET_DRAFT = {
    "StartTime": "08:00",
    "EndTime": "09:30",
    "Week": "2027-02-01",
-   "Annotations": ""
+   "Annotations": "T2 is paired with PL2A or PL2B, as assigned."
   },
   {
    "ModuleName": "Empirical Corporate Finance",
@@ -1700,7 +1670,7 @@ window.BULLET_DRAFT = {
    "StartTime": "08:00",
    "EndTime": "09:30",
    "Week": "2027-02-01",
-   "Annotations": ""
+   "Annotations": "T3 is paired with PL3."
   },
   {
    "ModuleName": "Empirical Corporate Finance",
@@ -1715,7 +1685,7 @@ window.BULLET_DRAFT = {
    "StartTime": "08:00",
    "EndTime": "09:30",
    "Week": "2027-02-01",
-   "Annotations": ""
+   "Annotations": "T3 is paired with PL3."
   },
   {
    "ModuleName": "Empirical Corporate Finance",
@@ -1730,7 +1700,7 @@ window.BULLET_DRAFT = {
    "StartTime": "08:00",
    "EndTime": "09:30",
    "Week": "2027-02-01",
-   "Annotations": ""
+   "Annotations": "T4 is paired with PL4."
   },
   {
    "ModuleName": "Empirical Corporate Finance",
@@ -1745,7 +1715,7 @@ window.BULLET_DRAFT = {
    "StartTime": "09:30",
    "EndTime": "11:00",
    "Week": "2027-02-01",
-   "Annotations": ""
+   "Annotations": "T4 is paired with PL4."
   },
   {
    "ModuleName": "Empirical Corporate Finance",
@@ -1760,7 +1730,7 @@ window.BULLET_DRAFT = {
    "StartTime": "09:30",
    "EndTime": "11:00",
    "Week": "2027-02-01",
-   "Annotations": ""
+   "Annotations": "T5 is paired with PL5."
   },
   {
    "ModuleName": "Empirical Corporate Finance",
@@ -1775,7 +1745,7 @@ window.BULLET_DRAFT = {
    "StartTime": "09:30",
    "EndTime": "11:00",
    "Week": "2027-02-01",
-   "Annotations": ""
+   "Annotations": "T5 is paired with PL5."
   },
   {
    "ModuleName": "Entrepreneurial Finance",
@@ -1838,9 +1808,9 @@ window.BULLET_DRAFT = {
    "Annotations": ""
   },
   {
-   "ModuleName": "Entrepreneurship by Acquisition",
+   "ModuleName": "Entrepreneurship Through Acquisition",
    "ModuleAcronym": "EthroughA",
-   "ModuleCode": "TBD 2026_27_S2_5",
+   "ModuleCode": "L35.2174",
    "Typology": "TP",
    "SectionName": "TP1",
    "StudentGroup": "ELEC_MSC_FIN",
@@ -1853,9 +1823,9 @@ window.BULLET_DRAFT = {
    "Annotations": ""
   },
   {
-   "ModuleName": "Entrepreneurship by Acquisition",
+   "ModuleName": "Entrepreneurship Through Acquisition",
    "ModuleAcronym": "EthroughA",
-   "ModuleCode": "TBD 2026_27_S2_5",
+   "ModuleCode": "L35.2174",
    "Typology": "TP",
    "SectionName": "TP1",
    "StudentGroup": "ELEC_MSC_FIN",
@@ -2146,9 +2116,9 @@ window.BULLET_DRAFT = {
    "StudentGroup": "ELEC_MSC_MAN",
    "Unit": "T4",
    "Classroom": "Classroom 506",
-   "WeekdayName": "Thursday",
-   "StartTime": "15:30",
-   "EndTime": "17:00",
+   "WeekdayName": "Wednesday",
+   "StartTime": "12:30",
+   "EndTime": "14:00",
    "Week": "2027-04-12",
    "Annotations": ""
   },
@@ -2440,7 +2410,7 @@ window.BULLET_DRAFT = {
   {
    "ModuleName": "Fund Selection and Wealth Management",
    "ModuleAcronym": "FSWM",
-   "ModuleCode": "TBD 2026_27_S2_6",
+   "ModuleCode": "L35.2175",
    "Typology": "TP",
    "SectionName": "TP1",
    "StudentGroup": "ELEC_MSC_FIN",
@@ -2455,7 +2425,7 @@ window.BULLET_DRAFT = {
   {
    "ModuleName": "Fund Selection and Wealth Management",
    "ModuleAcronym": "FSWM",
-   "ModuleCode": "TBD 2026_27_S2_6",
+   "ModuleCode": "L35.2175",
    "Typology": "TP",
    "SectionName": "TP1",
    "StudentGroup": "ELEC_MSC_FIN",
@@ -2476,7 +2446,7 @@ window.BULLET_DRAFT = {
    "StudentGroup": "MSc_Bus_Analytics_S1",
    "Unit": "T3",
    "Classroom": "Classroom 527",
-   "WeekdayName": "Thursday",
+   "WeekdayName": "Friday",
    "StartTime": "11:00",
    "EndTime": "12:30",
    "Week": "2027-02-01",
@@ -2492,8 +2462,8 @@ window.BULLET_DRAFT = {
    "Unit": "T3",
    "Classroom": "Classroom 527",
    "WeekdayName": "Tuesday",
-   "StartTime": "14:00",
-   "EndTime": "15:30",
+   "StartTime": "15:30",
+   "EndTime": "17:00",
    "Week": "2027-02-01",
    "Annotations": ""
   },
@@ -2560,7 +2530,7 @@ window.BULLET_DRAFT = {
   {
    "ModuleName": "Health Economics",
    "ModuleAcronym": "Health Econ",
-   "ModuleCode": "L35.1050",
+   "ModuleCode": "L35.2176",
    "Typology": "TP",
    "SectionName": "TP1",
    "StudentGroup": "MSc_Econ_1",
@@ -2575,7 +2545,7 @@ window.BULLET_DRAFT = {
   {
    "ModuleName": "Health Economics",
    "ModuleAcronym": "Health Econ",
-   "ModuleCode": "L35.1050",
+   "ModuleCode": "L35.2176",
    "Typology": "TP",
    "SectionName": "TP1",
    "StudentGroup": "MSc_Econ_1",
@@ -3068,6 +3038,36 @@ window.BULLET_DRAFT = {
    "Annotations": ""
   },
   {
+   "ModuleName": "Lean Entrepreneurship Project",
+   "ModuleAcronym": "Lean Entrep Proj",
+   "ModuleCode": "L35.1436",
+   "Typology": "TP",
+   "SectionName": "TP2",
+   "StudentGroup": "ELEC_MSC_MAN",
+   "Unit": "S2",
+   "Classroom": "Classroom 514",
+   "WeekdayName": "Friday",
+   "StartTime": "14:00",
+   "EndTime": "15:30",
+   "Week": "2027-02-01,2027-04-12",
+   "Annotations": ""
+  },
+  {
+   "ModuleName": "Lean Entrepreneurship Project",
+   "ModuleAcronym": "Lean Entrep Proj",
+   "ModuleCode": "L35.1436",
+   "Typology": "TP",
+   "SectionName": "TP2",
+   "StudentGroup": "ELEC_MSC_MAN",
+   "Unit": "S2",
+   "Classroom": "Classroom 514",
+   "WeekdayName": "Friday",
+   "StartTime": "15:30",
+   "EndTime": "17:00",
+   "Week": "2027-02-01,2027-04-12",
+   "Annotations": ""
+  },
+  {
    "ModuleName": "Luxury Strategy",
    "ModuleAcronym": "Lux Strat",
    "ModuleCode": "L35.1882",
@@ -3193,10 +3193,10 @@ window.BULLET_DRAFT = {
    "ModuleCode": "L35.1484",
    "Typology": "TP",
    "SectionName": "TP1",
-   "StudentGroup": "MSc_Bus_S1,MSc_Bus_S2",
+   "StudentGroup": "MSc_Bus_S1",
    "Unit": "T3",
    "Classroom": "Classroom 514",
-   "WeekdayName": "Monday",
+   "WeekdayName": "Thursday",
    "StartTime": "11:00",
    "EndTime": "12:30",
    "Week": "2027-02-01",
@@ -3208,12 +3208,42 @@ window.BULLET_DRAFT = {
    "ModuleCode": "L35.1484",
    "Typology": "TP",
    "SectionName": "TP1",
-   "StudentGroup": "MSc_Bus_S1,MSc_Bus_S2",
+   "StudentGroup": "MSc_Bus_S1",
    "Unit": "T3",
    "Classroom": "Classroom 514",
-   "WeekdayName": "Wednesday",
+   "WeekdayName": "Tuesday",
    "StartTime": "11:00",
    "EndTime": "12:30",
+   "Week": "2027-02-01",
+   "Annotations": ""
+  },
+  {
+   "ModuleName": "Managerial Economics",
+   "ModuleAcronym": "Mgr Econ",
+   "ModuleCode": "L35.1484",
+   "Typology": "TP",
+   "SectionName": "TP2",
+   "StudentGroup": "MSc_Bus_S2",
+   "Unit": "T3",
+   "Classroom": "Classroom 514",
+   "WeekdayName": "Thursday",
+   "StartTime": "14:00",
+   "EndTime": "15:30",
+   "Week": "2027-02-01",
+   "Annotations": ""
+  },
+  {
+   "ModuleName": "Managerial Economics",
+   "ModuleAcronym": "Mgr Econ",
+   "ModuleCode": "L35.1484",
+   "Typology": "TP",
+   "SectionName": "TP2",
+   "StudentGroup": "MSc_Bus_S2",
+   "Unit": "T3",
+   "Classroom": "Classroom 514",
+   "WeekdayName": "Tuesday",
+   "StartTime": "14:00",
+   "EndTime": "15:30",
    "Week": "2027-02-01",
    "Annotations": ""
   },
@@ -3253,7 +3283,7 @@ window.BULLET_DRAFT = {
    "ModuleCode": "L35.1489",
    "Typology": "TP",
    "SectionName": "TP1",
-   "StudentGroup": "ELEC_MSC_MAN",
+   "StudentGroup": "MSc_Bus_S1,ELEC_MSC_MAN",
    "Unit": "T3",
    "Classroom": "Classroom 513",
    "WeekdayName": "Monday",
@@ -3268,7 +3298,7 @@ window.BULLET_DRAFT = {
    "ModuleCode": "L35.1489",
    "Typology": "TP",
    "SectionName": "TP2",
-   "StudentGroup": "MSc_Bus_S1,MSc_Bus_S2",
+   "StudentGroup": "ELEC_MSC_MAN,MSc_Bus_S2",
    "Unit": "T3",
    "Classroom": "Classroom 514",
    "WeekdayName": "Tuesday",
@@ -3283,7 +3313,7 @@ window.BULLET_DRAFT = {
    "ModuleCode": "L35.1489",
    "Typology": "TP",
    "SectionName": "TP3",
-   "StudentGroup": "MSc_Bus_S1,MSc_Bus_S2",
+   "StudentGroup": "ELEC_MSC_MAN",
    "Unit": "T3",
    "Classroom": "Classroom 514",
    "WeekdayName": "Tuesday",
@@ -3313,7 +3343,7 @@ window.BULLET_DRAFT = {
    "ModuleCode": "L35.1575",
    "Typology": "TP",
    "SectionName": "TP1",
-   "StudentGroup": "MP_Man_IMkt_S1,MP_Man_IMkt_S2,MP_Man_IEI_S2_PA,MP_Man_ISC_S1_PA,MP_Man_ISC_S3_PA,MP_Man_ICF_S2",
+   "StudentGroup": "MP_Man_IMkt_S1,MP_Man_IMkt_S2,MP_Man_ISC_S1_PA",
    "Unit": "T4",
    "Classroom": "Auditorium 521-A",
    "WeekdayName": "Thursday",
@@ -3328,7 +3358,7 @@ window.BULLET_DRAFT = {
    "ModuleCode": "L35.1575",
    "Typology": "TP",
    "SectionName": "TP1",
-   "StudentGroup": "MP_Man_IMkt_S1,MP_Man_IMkt_S2,MP_Man_IEI_S2_PA,MP_Man_ISC_S1_PA,MP_Man_ISC_S3_PA,MP_Man_ICF_S2",
+   "StudentGroup": "MP_Man_IMkt_S1,MP_Man_IMkt_S2,MP_Man_ISC_S1_PA",
    "Unit": "T4",
    "Classroom": "Classroom 517",
    "WeekdayName": "Tuesday",
@@ -3373,7 +3403,7 @@ window.BULLET_DRAFT = {
    "ModuleCode": "L35.1575",
    "Typology": "TP",
    "SectionName": "TP3",
-   "StudentGroup": "MP_Man_IMkt_S2,MP_Man_IEI_S2_PA,ELEC_MSC_MAN,MP_Man_ISC_S3_PA",
+   "StudentGroup": "MP_Man_IEI_S1_PA,MP_Man_IEI_S2_PA,MP_Man_ISC_S1_PA,MP_Man_ICF_S1,MP_Man_ISC_S3_PA,MP_Man_ICF_S2",
    "Unit": "T4",
    "Classroom": "Classroom 517",
    "WeekdayName": "Monday",
@@ -3388,7 +3418,7 @@ window.BULLET_DRAFT = {
    "ModuleCode": "L35.1575",
    "Typology": "TP",
    "SectionName": "TP3",
-   "StudentGroup": "MP_Man_IMkt_S2,MP_Man_IEI_S2_PA,ELEC_MSC_MAN,MP_Man_ISC_S3_PA",
+   "StudentGroup": "MP_Man_IEI_S1_PA,MP_Man_IEI_S2_PA,MP_Man_ISC_S1_PA,MP_Man_ICF_S1,MP_Man_ISC_S3_PA,MP_Man_ICF_S2",
    "Unit": "T4",
    "Classroom": "Classroom 514",
    "WeekdayName": "Wednesday",
@@ -3518,81 +3548,6 @@ window.BULLET_DRAFT = {
    "Annotations": ""
   },
   {
-   "ModuleName": "Methods in Finance",
-   "ModuleAcronym": "Methods Fin",
-   "ModuleCode": "L35.1852",
-   "Typology": "PL",
-   "SectionName": "PL",
-   "StudentGroup": "MP_Man_ICF_S1,MP_Man_ICF_S2",
-   "Unit": "T3",
-   "Classroom": "Classroom 513",
-   "WeekdayName": "Thursday",
-   "StartTime": "14:00",
-   "EndTime": "15:30",
-   "Week": "2027-02-01",
-   "Annotations": ""
-  },
-  {
-   "ModuleName": "Methods in Finance",
-   "ModuleAcronym": "Methods Fin",
-   "ModuleCode": "L35.1852",
-   "Typology": "T",
-   "SectionName": "T1",
-   "StudentGroup": "MP_Man_ICF_S1",
-   "Unit": "T3",
-   "Classroom": "Classroom 513",
-   "WeekdayName": "Thursday",
-   "StartTime": "09:30",
-   "EndTime": "11:00",
-   "Week": "2027-02-01",
-   "Annotations": ""
-  },
-  {
-   "ModuleName": "Methods in Finance",
-   "ModuleAcronym": "Methods Fin",
-   "ModuleCode": "L35.1852",
-   "Typology": "T",
-   "SectionName": "T1",
-   "StudentGroup": "MP_Man_ICF_S1",
-   "Unit": "T3",
-   "Classroom": "Classroom 514",
-   "WeekdayName": "Tuesday",
-   "StartTime": "09:30",
-   "EndTime": "11:00",
-   "Week": "2027-02-01",
-   "Annotations": ""
-  },
-  {
-   "ModuleName": "Methods in Finance",
-   "ModuleAcronym": "Methods Fin",
-   "ModuleCode": "L35.1852",
-   "Typology": "T",
-   "SectionName": "T2",
-   "StudentGroup": "MP_Man_ICF_S2",
-   "Unit": "T3",
-   "Classroom": "Classroom 513",
-   "WeekdayName": "Thursday",
-   "StartTime": "15:30",
-   "EndTime": "17:00",
-   "Week": "2027-02-01",
-   "Annotations": ""
-  },
-  {
-   "ModuleName": "Methods in Finance",
-   "ModuleAcronym": "Methods Fin",
-   "ModuleCode": "L35.1852",
-   "Typology": "T",
-   "SectionName": "T2",
-   "StudentGroup": "MP_Man_ICF_S2",
-   "Unit": "T3",
-   "Classroom": "Classroom 513",
-   "WeekdayName": "Tuesday",
-   "StartTime": "15:30",
-   "EndTime": "17:00",
-   "Week": "2027-02-01",
-   "Annotations": ""
-  },
-  {
    "ModuleName": "Microeconometrics",
    "ModuleAcronym": "Microeconometr",
    "ModuleCode": "L35.1447",
@@ -3658,12 +3613,12 @@ window.BULLET_DRAFT = {
    "ModuleCode": "L35.1240",
    "Typology": "TP",
    "SectionName": "TP1",
-   "StudentGroup": "MP_Man_SMkt_S3",
+   "StudentGroup": "MP_Man_SEI_S2_PA,MP_Man_IEI_S1_PA,MP_Man_IEI_S2_PA,MP_Man_ISC_S1_PA,MP_Man_ICF_S1,MP_Man_ISC_S3_PA,MP_Man_ICF_S2",
    "Unit": "T4",
    "Classroom": "Classroom 514",
    "WeekdayName": "Monday",
-   "StartTime": "11:00",
-   "EndTime": "12:30",
+   "StartTime": "09:30",
+   "EndTime": "11:00",
    "Week": "2027-04-12",
    "Annotations": ""
   },
@@ -3673,37 +3628,7 @@ window.BULLET_DRAFT = {
    "ModuleCode": "L35.1240",
    "Typology": "TP",
    "SectionName": "TP1",
-   "StudentGroup": "MP_Man_SMkt_S3",
-   "Unit": "T4",
-   "Classroom": "Auditorium 512-B",
-   "WeekdayName": "Wednesday",
-   "StartTime": "11:00",
-   "EndTime": "12:30",
-   "Week": "2027-04-12",
-   "Annotations": ""
-  },
-  {
-   "ModuleName": "Operations Management",
-   "ModuleAcronym": "Ops Mgmt",
-   "ModuleCode": "L35.1240",
-   "Typology": "TP",
-   "SectionName": "TP2",
-   "StudentGroup": "MP_Man_SEI_S3_PA",
-   "Unit": "T4",
-   "Classroom": "Classroom 516",
-   "WeekdayName": "Monday",
-   "StartTime": "12:30",
-   "EndTime": "14:00",
-   "Week": "2027-04-12",
-   "Annotations": ""
-  },
-  {
-   "ModuleName": "Operations Management",
-   "ModuleAcronym": "Ops Mgmt",
-   "ModuleCode": "L35.1240",
-   "Typology": "TP",
-   "SectionName": "TP2",
-   "StudentGroup": "MP_Man_SEI_S3_PA",
+   "StudentGroup": "MP_Man_SEI_S2_PA,MP_Man_IEI_S1_PA,MP_Man_IEI_S2_PA,MP_Man_ISC_S1_PA,MP_Man_ICF_S1,MP_Man_ISC_S3_PA,MP_Man_ICF_S2",
    "Unit": "T4",
    "Classroom": "Auditorium 512-B",
    "WeekdayName": "Wednesday",
@@ -3717,8 +3642,38 @@ window.BULLET_DRAFT = {
    "ModuleAcronym": "Ops Mgmt",
    "ModuleCode": "L35.1240",
    "Typology": "TP",
+   "SectionName": "TP2",
+   "StudentGroup": "MP_Man_SEI_S3_PA,MSc_Bus_S1",
+   "Unit": "T4",
+   "Classroom": "Classroom 516",
+   "WeekdayName": "Monday",
+   "StartTime": "11:00",
+   "EndTime": "12:30",
+   "Week": "2027-04-12",
+   "Annotations": ""
+  },
+  {
+   "ModuleName": "Operations Management",
+   "ModuleAcronym": "Ops Mgmt",
+   "ModuleCode": "L35.1240",
+   "Typology": "TP",
+   "SectionName": "TP2",
+   "StudentGroup": "MP_Man_SEI_S3_PA,MSc_Bus_S1",
+   "Unit": "T4",
+   "Classroom": "Auditorium 512-B",
+   "WeekdayName": "Wednesday",
+   "StartTime": "11:00",
+   "EndTime": "12:30",
+   "Week": "2027-04-12",
+   "Annotations": ""
+  },
+  {
+   "ModuleName": "Operations Management",
+   "ModuleAcronym": "Ops Mgmt",
+   "ModuleCode": "L35.1240",
+   "Typology": "TP",
    "SectionName": "TP3",
-   "StudentGroup": "MP_Man_SEI_S3_PA,MP_Man_SMkt_S3,MP_Man_IMkt_S2,MP_Man_IEI_S2_PA,MP_Man_ISC_S3_PA,MP_Man_ICF_S2",
+   "StudentGroup": "MP_Man_SMkt_S2,MP_Man_IMkt_S1,MP_Man_IMkt_S2,MSc_Bus_S2",
    "Unit": "T4",
    "Classroom": "Auditorium 512-B",
    "WeekdayName": "Thursday",
@@ -3733,7 +3688,7 @@ window.BULLET_DRAFT = {
    "ModuleCode": "L35.1240",
    "Typology": "TP",
    "SectionName": "TP3",
-   "StudentGroup": "MP_Man_SEI_S3_PA,MP_Man_SMkt_S3,MP_Man_IMkt_S2,MP_Man_IEI_S2_PA,MP_Man_ISC_S3_PA,MP_Man_ICF_S2",
+   "StudentGroup": "MP_Man_SMkt_S2,MP_Man_IMkt_S1,MP_Man_IMkt_S2,MSc_Bus_S2",
    "Unit": "T4",
    "Classroom": "Classroom 513",
    "WeekdayName": "Tuesday",
@@ -3748,7 +3703,7 @@ window.BULLET_DRAFT = {
    "ModuleCode": "L35.1240",
    "Typology": "TP",
    "SectionName": "TP4",
-   "StudentGroup": "MSc_Bus_S1,MSc_Bus_S2",
+   "StudentGroup": "MP_Man_SEI_S3_PA,MP_Man_SMkt_S3,MSc_Bus_S1",
    "Unit": "T4",
    "Classroom": "Classroom 514",
    "WeekdayName": "Thursday",
@@ -3763,7 +3718,7 @@ window.BULLET_DRAFT = {
    "ModuleCode": "L35.1240",
    "Typology": "TP",
    "SectionName": "TP4",
-   "StudentGroup": "MSc_Bus_S1,MSc_Bus_S2",
+   "StudentGroup": "MP_Man_SEI_S3_PA,MP_Man_SMkt_S3,MSc_Bus_S1",
    "Unit": "T4",
    "Classroom": "Classroom 514",
    "WeekdayName": "Tuesday",
@@ -3994,6 +3949,21 @@ window.BULLET_DRAFT = {
    "WeekdayName": "Tuesday",
    "StartTime": "18:30",
    "EndTime": "20:00",
+   "Week": "2027-04-12",
+   "Annotations": ""
+  },
+  {
+   "ModuleName": "Product and Service Innovation",
+   "ModuleAcronym": "Prd and SI",
+   "ModuleCode": "L35.2177",
+   "Typology": "TP",
+   "SectionName": "TP1",
+   "StudentGroup": "ELEC_MSC_MAN",
+   "Unit": "T4",
+   "Classroom": "Classroom 513",
+   "WeekdayName": "Friday",
+   "StartTime": "11:00",
+   "EndTime": "14:00",
    "Week": "2027-04-12",
    "Annotations": ""
   },
@@ -4433,36 +4403,6 @@ window.BULLET_DRAFT = {
    "Annotations": ""
   },
   {
-   "ModuleName": "SDGs as Business Strategy",
-   "ModuleAcronym": "SDGs Bus Strat",
-   "ModuleCode": "L35.1972",
-   "Typology": "TP",
-   "SectionName": "TP1",
-   "StudentGroup": "ELEC_MSC_MAN",
-   "Unit": "T3",
-   "Classroom": "Auditorium 520-A",
-   "WeekdayName": "Monday",
-   "StartTime": "11:00",
-   "EndTime": "12:30",
-   "Week": "2027-02-01",
-   "Annotations": ""
-  },
-  {
-   "ModuleName": "SDGs as Business Strategy",
-   "ModuleAcronym": "SDGs Bus Strat",
-   "ModuleCode": "L35.1972",
-   "Typology": "TP",
-   "SectionName": "TP1",
-   "StudentGroup": "ELEC_MSC_MAN",
-   "Unit": "T3",
-   "Classroom": "Classroom 527",
-   "WeekdayName": "Wednesday",
-   "StartTime": "12:30",
-   "EndTime": "14:00",
-   "Week": "2027-02-01",
-   "Annotations": ""
-  },
-  {
    "ModuleName": "Service Operations",
    "ModuleAcronym": "Service Ops",
    "ModuleCode": "L35.2099",
@@ -4651,9 +4591,9 @@ window.BULLET_DRAFT = {
    "StudentGroup": "ELEC_MSC_MAN",
    "Unit": "T4",
    "Classroom": "Auditorium 522-B",
-   "WeekdayName": "Thursday",
-   "StartTime": "09:30",
-   "EndTime": "11:00",
+   "WeekdayName": "Monday",
+   "StartTime": "12:30",
+   "EndTime": "14:00",
    "Week": "2027-04-12",
    "Annotations": ""
   },
@@ -4666,9 +4606,9 @@ window.BULLET_DRAFT = {
    "StudentGroup": "ELEC_MSC_MAN",
    "Unit": "T4",
    "Classroom": "Classroom 528",
-   "WeekdayName": "Tuesday",
-   "StartTime": "09:30",
-   "EndTime": "11:00",
+   "WeekdayName": "Wednesday",
+   "StartTime": "12:30",
+   "EndTime": "14:00",
    "Week": "2027-04-12",
    "Annotations": ""
   },
@@ -5093,36 +5033,6 @@ window.BULLET_DRAFT = {
    "Annotations": ""
   },
   {
-   "ModuleName": "Supply Chain Management",
-   "ModuleAcronym": "Supply Ch Mgmt",
-   "ModuleCode": "L35.1250",
-   "Typology": "TP",
-   "SectionName": "TP1",
-   "StudentGroup": "ELEC_MSC_MAN",
-   "Unit": "T4",
-   "Classroom": "Classroom 514",
-   "WeekdayName": "Monday",
-   "StartTime": "12:30",
-   "EndTime": "14:00",
-   "Week": "2027-04-12",
-   "Annotations": ""
-  },
-  {
-   "ModuleName": "Supply Chain Management",
-   "ModuleAcronym": "Supply Ch Mgmt",
-   "ModuleCode": "L35.1250",
-   "Typology": "TP",
-   "SectionName": "TP1",
-   "StudentGroup": "ELEC_MSC_MAN",
-   "Unit": "T4",
-   "Classroom": "Classroom 516",
-   "WeekdayName": "Wednesday",
-   "StartTime": "09:30",
-   "EndTime": "11:00",
-   "Week": "2027-04-12",
-   "Annotations": ""
-  },
-  {
    "ModuleName": "Sustainable Finance",
    "ModuleAcronym": "Sust Fin",
    "ModuleCode": "L35.1993",
@@ -5250,10 +5160,10 @@ window.BULLET_DRAFT = {
    "SectionName": "TP1",
    "StudentGroup": "ELEC_MSC_MAN",
    "Unit": "T4",
-   "Classroom": "Auditorium 522-A",
-   "WeekdayName": "Tuesday",
-   "StartTime": "09:30",
-   "EndTime": "11:00",
+   "Classroom": "Classroom 525",
+   "WeekdayName": "Wednesday",
+   "StartTime": "14:00",
+   "EndTime": "15:30",
    "Week": "2027-04-12",
    "Annotations": ""
   },
@@ -5265,10 +5175,10 @@ window.BULLET_DRAFT = {
    "SectionName": "TP1",
    "StudentGroup": "ELEC_MSC_MAN",
    "Unit": "T4",
-   "Classroom": "Classroom 525",
+   "Classroom": "Auditorium 522-A",
    "WeekdayName": "Wednesday",
-   "StartTime": "14:00",
-   "EndTime": "15:30",
+   "StartTime": "15:30",
+   "EndTime": "17:00",
    "Week": "2027-04-12",
    "Annotations": ""
   },
@@ -5282,8 +5192,8 @@ window.BULLET_DRAFT = {
    "Unit": "T4",
    "Classroom": "Auditorium 521-A",
    "WeekdayName": "Friday",
-   "StartTime": "12:30",
-   "EndTime": "14:00",
+   "StartTime": "09:30",
+   "EndTime": "11:00",
    "Week": "2027-04-12",
    "Annotations": ""
   },
@@ -5296,9 +5206,39 @@ window.BULLET_DRAFT = {
    "StudentGroup": "ELEC_MSC_MAN",
    "Unit": "T4",
    "Classroom": "Auditorium 522-A",
-   "WeekdayName": "Wednesday",
-   "StartTime": "12:30",
-   "EndTime": "14:00",
+   "WeekdayName": "Tuesday",
+   "StartTime": "09:30",
+   "EndTime": "11:00",
+   "Week": "2027-04-12",
+   "Annotations": ""
+  },
+  {
+   "ModuleName": "The Macroeconomics of Artificial Intelligence",
+   "ModuleAcronym": "Macro of AI",
+   "ModuleCode": "L35.2178",
+   "Typology": "TP",
+   "SectionName": "TP1",
+   "StudentGroup": "MSc_Econ_1",
+   "Unit": "T4",
+   "Classroom": "Classroom 514",
+   "WeekdayName": "Thursday",
+   "StartTime": "11:00",
+   "EndTime": "12:30",
+   "Week": "2027-04-12",
+   "Annotations": ""
+  },
+  {
+   "ModuleName": "The Macroeconomics of Artificial Intelligence",
+   "ModuleAcronym": "Macro of AI",
+   "ModuleCode": "L35.2178",
+   "Typology": "TP",
+   "SectionName": "TP1",
+   "StudentGroup": "MSc_Econ_1",
+   "Unit": "T4",
+   "Classroom": "Classroom 514",
+   "WeekdayName": "Tuesday",
+   "StartTime": "11:00",
+   "EndTime": "12:30",
    "Week": "2027-04-12",
    "Annotations": ""
   },
