@@ -1,11 +1,16 @@
 # Fetch the timetable from Bullet's API (scripts/fetch_bullet.py).
-# Started by hand only: GitHub → Actions → "Fetch from Bullet" → Run workflow.
+# Runs by itself every day at 04:00 UTC (04:00 in Lisbon in winter, 05:00 in summer) in "save" mode, for the
+# semester in the repository variable SANDBOX_SEMESTER (1 or 2; GitHub → Settings → Secrets and variables →
+# Actions → Variables). It commits only when the classes changed, not when only the fetch time did.
+# Can also be started by hand: GitHub → Actions → "Fetch from Bullet" → Run workflow.
 # "Save draft" commits master/data/bullet-draft.js and undergraduate/data/bullet-draft.js;
 # students see nothing until the admin loads a draft and clicks "Publish to students".
 # The Bullet ID and secret are repository secrets (BULLET_CLIENT_ID, BULLET_CLIENT_SECRET).
 name: Fetch from Bullet
 
 on:
+  schedule:
+    - cron: '0 4 * * *'          # every day, 04:00 UTC
   workflow_dispatch:
     inputs:
       semester:
@@ -41,21 +46,29 @@ jobs:
         env:
           BULLET_CLIENT_ID: ${{ secrets.BULLET_CLIENT_ID }}
           BULLET_CLIENT_SECRET: ${{ secrets.BULLET_CLIENT_SECRET }}
-          SEMESTER: ${{ inputs.semester }}
+          SEMESTER: ${{ github.event_name == 'schedule' && vars.SANDBOX_SEMESTER || inputs.semester }}
           ACADEMIC_YEAR: ${{ inputs.academic_year }}
-          MODE: ${{ inputs.mode }}
-        run: python3 scripts/fetch_bullet.py
+          MODE: ${{ github.event_name == 'schedule' && 'save' || inputs.mode }}
+        run: |
+          if [ "$SEMESTER" != "1" ] && [ "$SEMESTER" != "2" ]; then
+            echo "::error::Set the repository variable SANDBOX_SEMESTER to 1 or 2 (Settings → Secrets and variables → Actions → Variables)."
+            exit 1
+          fi
+          python3 scripts/fetch_bullet.py
 
       - name: Save the drafts
-        if: inputs.mode == 'save'
+        if: github.event_name == 'schedule' || inputs.mode == 'save'
+        env:
+          SEMESTER: ${{ github.event_name == 'schedule' && vars.SANDBOX_SEMESTER || inputs.semester }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add master/data undergraduate/data
-          if git diff --cached --quiet; then
+          # Only the fetch time changed (same classes): no commit, so the daily run doesn't fill the history.
+          if git diff --cached --quiet -I'"fetchedAt"'; then
             echo "Nothing changed since the last fetch."
           else
-            git commit -m "Fetch Bullet timetable: semester ${{ inputs.semester }} (draft, not published)"
+            git commit -m "Fetch Bullet timetable: semester $SEMESTER (draft, not published)"
             git pull --rebase origin "${GITHUB_REF_NAME}"
             git push
           fi

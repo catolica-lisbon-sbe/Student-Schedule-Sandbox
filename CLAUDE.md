@@ -288,8 +288,11 @@ header) and a centered beta disclaimer in the footer (replaces the old "Always c
   credentials at `https://clsbe-is.bulletscheduling.com/connect/token`, scope `bestlegacy_api_scope`.
   Classes come from `createeventallcsv`, or `allRows` if that one is refused (403); when both are refused the
   run lists what the client may read, to send to Bullet. The API sends no CORS headers, so browsers (the admin page) can't call it: only the GitHub task does.
-- **GitHub Action "Fetch from Bullet"** (`.github/workflows/fetch-bullet.yml`, manual Run only, owner's
-  choice) runs `scripts/fetch_bullet.py` (Python standard library). Inputs: semester **1** (Units S1/T1/T2)
+- **GitHub Action "Fetch from Bullet"** (`.github/workflows/fetch-bullet.yml`) runs **every day at 04:00 UTC**
+  (owner, 11 Dec 2026, like bullet-timetable) in save mode for the semester in the repository variable
+  **`SANDBOX_SEMESTER`** (1 or 2, set to 2 on 11 Dec 2026; the owner changes it when students start planning the
+  other semester), committing only when the classes changed (`git diff -I'"fetchedAt"'`); it never publishes
+  to students (owner chose daily fetch only, not auto-publish). It can still be run by hand. It runs `scripts/fetch_bullet.py` (Python standard library). Inputs: semester **1** (Units S1/T1/T2)
   or **2** (S2/T3/T4), academic year (empty = current; switches on 1 May), mode **check** (summary only)
   or **save**. It calls `GET /api/Events/createeventallcsv/{start}/{end}` **one week per request** (Bullet sends each class once per request, its first date in the range, so monthly requests kept only one week a month), keeps only rows of
   the chosen semester's Units, splits by event type: **"Aula Mestrado" → master, "Aula Licenciatura" →
