@@ -1083,9 +1083,8 @@ a { color: var(--blue-ink); }
 .app-header .theme-toggle { position: static; align-self: center; }
 .th-title-row { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 8px 12px; }   /* no line under the title: the program line is enough (owner) */
 .th-title-row h1 { margin: 0; font-size: 32px; line-height: 40px; font-weight: 700; }
-/* The title starts the page again (owner, 11 Dec 2026): looks like the title, underlined on hover. */
-.th-home { color: inherit; text-decoration: none; }
-.th-home:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+/* The title starts the page again (owner, 11 Dec 2026): looks exactly like the title, no underline on hover (owner). */
+.th-home, .th-home:hover { color: inherit; text-decoration: none; }
 .th-home:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 4px; }
 .th-tag {
   align-self: center; display: inline-flex; align-items: center; height: 20px; padding: 0 8px; box-sizing: border-box;

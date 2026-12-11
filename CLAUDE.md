@@ -70,7 +70,7 @@ Undergraduate Programs. The root `index.html` and `admin.html` only redirect to 
   Master one would show the same way). Left out of the program names added to same-name courses (`nameNote`).
 - **Title resets** (owner, 11 Dec 2026): "Schedule Sandbox" in the header is a link (`#home-link`, `href="./"`); clicking
   it does what Clear all does plus back to the start (no program, step 1, search and filters empty, top of page), with
-  the same "Draft cleared · Undo" toast (Undo also brings the program back). Other drafts are kept. `clearAll(reset)` in `js/student.js`.
+  the same "Draft cleared · Undo" toast (Undo also brings the program back). Other drafts are kept. It looks exactly like the title: no underline on hover (owner). `clearAll(reset)` in `js/student.js`.
 - Undergraduate groups look like `Y1_LIC_GEST_SECTION_2`, `Y2_IUP_BA_SECTION_REOFFER_1`, `Y1_PPE`;
   `programmeOf` drops the year and section → `LIC_GEST`, `IUP_BA`, `PPE` (names in `PROGRAM_NAMES`, shown on the admin page).
 
