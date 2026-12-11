@@ -8,9 +8,9 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <meta name="color-scheme" content="light dark">
-<link rel="stylesheet" href="../css/styles.css?v=20261209k">
-<script src="../js/site.js?v=20261209k"></script>
-<script src="../js/theme.js?v=20261209k"></script>
+<link rel="stylesheet" href="../css/styles.css?v=20261211a">
+<script src="../js/site.js?v=20261211a"></script>
+<script src="../js/theme.js?v=20261211a"></script>
 </head>
 <body>
 <header class="app-header">
@@ -61,6 +61,11 @@
           <li>Click <b>Preview in the student view</b> to check it in this browser, then <b>Publish to students</b>.</li>
           <li>Do steps 3 and 4 on the <a href="../undergraduate/admin.html">Undergraduate admin page</a> too.</li>
         </ol>
+        <p><b>Daily fetch</b></p>
+        <ul>
+          <li>Fetch from Bullet runs by itself every day at 04:00 (05:00 in summer) and saves a new draft when the classes changed; it never publishes. So steps 1 and 2 are only needed for a fresh fetch during the day.</li>
+          <li><b>Semester:</b> the daily run uses the GitHub setting <b>SANDBOX_SEMESTER</b>, now <b>2</b>. When students start planning the other semester, change it on GitHub under <a href="https://github.com/catolica-lisbon-sbe/Student-Schedule-Sandbox/settings/variables/actions" target="_blank" rel="noopener">Settings → Secrets and variables → Actions → Variables</a>.</li>
+        </ul>
         <p><b>Before publishing</b></p>
         <ul>
           <li><b>Reference week:</b> if Bullet only holds one week so far, “check” shows few rows: that is expected. If that week is dated outside January–July 2027, the fetch finds 0 rows, so you know before saving. The summary lists the reference week of Trimester 3 and Trimester 4; with one week in Bullet it is chosen for you, and you can change it in the dropdown.</li>
@@ -197,8 +202,8 @@
 
 <script src="../vendor/xlsx.full.min.js"></script>
 <script src="data/timetable-data.js"></script>
-<script src="../js/parser.js?v=20261209k"></script>
-<script src="../js/exams.js?v=20261209k"></script>
-<script src="../js/admin.js?v=20261209k"></script>
+<script src="../js/parser.js?v=20261211a"></script>
+<script src="../js/exams.js?v=20261211a"></script>
+<script src="../js/admin.js?v=20261211a"></script>
 </body>
 </html>

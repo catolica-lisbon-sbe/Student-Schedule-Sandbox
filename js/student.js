@@ -601,7 +601,7 @@
     // Built once and then updated, so the arrows slide in only when the page opens (motion "D").
     if (!box.firstChild) {
       box.innerHTML =
-        `<button type="button" class="step" data-step="1"><span class="st">Mandatory</span><span class="step-lock" aria-hidden="true">${LOCK}</span><span class="step-lock step-unlock" aria-hidden="true">${UNLOCK}</span></button>` +
+        `<button type="button" class="step" data-step="1"><span class="st">Mandatory</span><span class="step-lock" aria-hidden="true">${LOCK}</span><span class="step-lock step-unlock" aria-hidden="true" title="Lock your mandatory courses and go to Electives">${UNLOCK}</span></button>` +
         `<button type="button" class="step" data-step="2"><span class="st">Electives</span></button>`;
     }
     const [b1, b2] = box.querySelectorAll('.step');
@@ -1362,6 +1362,9 @@
   if ($('stepper')) $('stepper').addEventListener('click', e => {
     const btn = e.target.closest('button[data-step]');
     if (!btn) return;
+    // The open padlock on Mandatory (step 1) locks the mandatory courses and opens Electives; the rest of
+    // the Mandatory arrow still does nothing there (owner, 11 Dec 2026).
+    if (state.step === 1 && e.target.closest('.step-unlock')) { goToStep(2); return; }
     // Each arrow opens its own step, as the instructions say (owner, 7 Dec 2026): Mandatory = tick and
     // change the mandatory courses (unlocked), Electives = lock them and choose electives. The current step does nothing.
     const n = Number(btn.dataset.step);

@@ -1465,3 +1465,9 @@ a { color: var(--blue-ink); }
 .year-period { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 8px; }
 .year-period .field { min-width: 0; }
 .year-period select { width: 100%; text-overflow: ellipsis; }
+
+/* The open padlock on Mandatory (step 1) is its own button: it locks the mandatory courses and opens
+   Electives (owner, 11 Dec 2026). Only the padlock reacts, not the rest of the arrow. */
+.step.on .step-unlock { cursor: pointer; padding: 4px; margin: -4px; border-radius: 4px; transition: background-color .15s, transform .15s; }
+.step.on .step-unlock:hover { background: rgba(255, 255, 255, .22); transform: scale(1.15); }
+@media (prefers-reduced-motion: reduce) { .step.on .step-unlock:hover { transform: none; } }
