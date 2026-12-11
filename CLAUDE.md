@@ -64,6 +64,13 @@ Undergraduate Programs. The root `index.html` and `admin.html` only redirect to 
   courses still show under "All programs"). Exams = planner **Cycle UG**, all three seasons (Midterms,
   Endterms, Final Exams) shown **with the planner's names**, because Endterms and Final Exams fall in the
   same trimester. No pre-enrolment sentence. Wording: "Undergraduate Programs".
+- **Exchange** (owner, 11 Dec 2026, testing on undergraduate first): Bullet group `Exchange Ug` (added to a course's
+  StudentGroup list, e.g. `Y2_IUP_BA_SECTION_1,Exchange Ug`) → `programmeOf` gives `EXCHANGE`, shown as **"Exchange"** in
+  "Your program", so exchange students see the courses open to them. Any group starting with "Exchange" counts (a
+  Master one would show the same way). Left out of the program names added to same-name courses (`nameNote`).
+- **Title resets** (owner, 11 Dec 2026): "Schedule Sandbox" in the header is a link (`#home-link`, `href="./"`); clicking
+  it does what Clear all does plus back to the start (no program, step 1, search and filters empty, top of page), with
+  the same "Draft cleared · Undo" toast (Undo also brings the program back). Other drafts are kept. `clearAll(reset)` in `js/student.js`.
 - Undergraduate groups look like `Y1_LIC_GEST_SECTION_2`, `Y2_IUP_BA_SECTION_REOFFER_1`, `Y1_PPE`;
   `programmeOf` drops the year and section → `LIC_GEST`, `IUP_BA`, `PPE` (names in `PROGRAM_NAMES`, shown on the admin page).
 

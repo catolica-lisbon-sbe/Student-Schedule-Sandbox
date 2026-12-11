@@ -152,7 +152,7 @@
   const nameCount = new Map();
   data.courses.forEach(c => nameCount.set(c.name, (nameCount.get(c.name) || 0) + 1));
   const nameNote = c => nameCount.get(c.name) > 1
-    ? c.programmes.filter(p => !/^ELEC/i.test(p)).map(p => progLabel.get(p) || p).join(' / ') : '';
+    ? c.programmes.filter(p => !/^ELEC/i.test(p) && p !== 'EXCHANGE').map(p => progLabel.get(p) || p).join(' / ') : '';
   // Step 1 "All programs" (owner): the courses of every program, for students who don't find theirs.
   const ALL_PROGRAMS = '*';
   const inMyProgram = c => state.myProgram === ALL_PROGRAMS
@@ -1549,21 +1549,34 @@
     const toast = $('undo-toast');
     if (toast) toast.remove();
   }
-  $('clear-all').addEventListener('click', () => {
+  // reset = clicking the "Schedule Sandbox" title (owner, 11 Dec 2026): everything "Clear all" does, plus
+  // back to the start (no program chosen, step 1, search and filters empty, top of the page). Same Undo.
+  function clearAll(reset) {
     // Two steps (undergraduate): "Clear all" also clears the locked program courses and goes
     // back to step 1, so the timetable really is empty (they are shared by every draft).
     const withFixed = site.twoSteps && state.fixed.size > 0;
-    if (!state.selections.size && !withFixed) return;
+    const hasCourses = state.selections.size > 0 || withFixed;
+    if (!hasCourses && !reset) return;
     hideUndo();
     const draft = currentDraft();
-    undo = { draft, selections: new Map(draft.selections), timer: setTimeout(hideUndo, 7000),
-      fixed: withFixed ? new Map(state.fixed) : null, step: state.step };
+    const before = { draft, selections: new Map(draft.selections), fixed: withFixed ? new Map(state.fixed) : null,
+      step: state.step, myProgram: state.myProgram };
     draft.selections.clear();
     if (withFixed) { state.fixed.clear(); state.step = 1; }
+    if (reset) {
+      state.myProgram = ''; state.step = 1;
+      state.search = ''; $('search').value = '';
+      state.unit = ''; state.year = 0; state.programme = '';
+      state.suggest = { on: false, i: 0 };
+      state.editFixed = state.editSel = '';
+    }
     state.pickFixed = '';
     state.picking = state.open = '';
     state.preview = null;
     update();
+    if (reset) window.scrollTo({ top: 0 });
+    if (!hasCourses) return;                 // nothing was removed: no Undo needed
+    undo = Object.assign(before, { reset, timer: setTimeout(hideUndo, 7000) });
     const toast = document.createElement('div');
     toast.id = 'undo-toast';
     toast.className = 'toast';
@@ -1579,11 +1592,15 @@
           u.fixed.forEach((sel, code) => { if (!state.fixed.has(code)) state.fixed.set(code, sel); });
           state.step = u.step;
         }
+        if (u.reset && !state.myProgram) { state.myProgram = u.myProgram; state.step = u.step; }
         update();
       }
     });
     document.body.appendChild(toast);
-  });
+  }
+  $('clear-all').addEventListener('click', () => clearAll(false));
+  // The title is a link to the page itself, so it still works before the script runs.
+  $('home-link').addEventListener('click', e => { e.preventDefault(); clearAll(true); });
 
   // The draft stamp opens a small menu: switch, new, duplicate, rename, delete.
   $('draft-stamp').addEventListener('click', e => {
