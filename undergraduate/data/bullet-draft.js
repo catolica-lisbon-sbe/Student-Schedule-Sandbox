@@ -2,7 +2,7 @@
  * A draft: students see it only after the admin loads it and clicks
  * "Publish to students". Replaced by every fetch; do not edit by hand. */
 window.BULLET_DRAFT = {
- "fetchedAt": "2026-12-14T20:26:36Z",
+ "fetchedAt": "2026-12-16T00:01:41Z",
  "semester": 2,
  "academicYear": "2026/2027",
  "source": "Bullet API · Semester 2 2026/27",
@@ -3445,7 +3445,7 @@ window.BULLET_DRAFT = {
   {
    "ModuleName": "Learn in Action I",
    "ModuleAcronym": "Learn Action I",
-   "ModuleCode": "L15.4312",
+   "ModuleCode": "L15.4342",
    "Typology": "O",
    "SectionName": "TP-BA1",
    "StudentGroup": "Y1_IUP_BA_SECTION_1",
@@ -3460,7 +3460,7 @@ window.BULLET_DRAFT = {
   {
    "ModuleName": "Learn in Action I",
    "ModuleAcronym": "Learn Action I",
-   "ModuleCode": "L15.4312",
+   "ModuleCode": "L15.4342",
    "Typology": "O",
    "SectionName": "TP-BA2",
    "StudentGroup": "Y1_IUP_BA_SECTION_2",
@@ -3475,7 +3475,7 @@ window.BULLET_DRAFT = {
   {
    "ModuleName": "Learn in Action I",
    "ModuleAcronym": "Learn Action I",
-   "ModuleCode": "L15.4312",
+   "ModuleCode": "L15.4342",
    "Typology": "O",
    "SectionName": "TP-BA3",
    "StudentGroup": "Y1_IUP_BA_SECTION_3",
@@ -3490,7 +3490,7 @@ window.BULLET_DRAFT = {
   {
    "ModuleName": "Learn in Action I",
    "ModuleAcronym": "Learn Action I",
-   "ModuleCode": "L15.4312",
+   "ModuleCode": "L15.4342",
    "Typology": "O",
    "SectionName": "TP-BA4",
    "StudentGroup": "Y1_IUP_BA_SECTION_4",
@@ -3505,7 +3505,7 @@ window.BULLET_DRAFT = {
   {
    "ModuleName": "Learn in Action I",
    "ModuleAcronym": "Learn Action I",
-   "ModuleCode": "L15.4312",
+   "ModuleCode": "L15.4342",
    "Typology": "O",
    "SectionName": "TP-E1",
    "StudentGroup": "Y1_LIC_ECON_SECTION_1",
@@ -3520,7 +3520,7 @@ window.BULLET_DRAFT = {
   {
    "ModuleName": "Learn in Action I",
    "ModuleAcronym": "Learn Action I",
-   "ModuleCode": "L15.4312",
+   "ModuleCode": "L15.4342",
    "Typology": "O",
    "SectionName": "TP-EF1",
    "StudentGroup": "Y1_IUP_EF_SECTION_1",
@@ -3535,7 +3535,7 @@ window.BULLET_DRAFT = {
   {
    "ModuleName": "Learn in Action I",
    "ModuleAcronym": "Learn Action I",
-   "ModuleCode": "L15.4312",
+   "ModuleCode": "L15.4342",
    "Typology": "O",
    "SectionName": "TP-G1",
    "StudentGroup": "Y1_LIC_GEST_SECTION_1",
@@ -3550,7 +3550,7 @@ window.BULLET_DRAFT = {
   {
    "ModuleName": "Learn in Action I",
    "ModuleAcronym": "Learn Action I",
-   "ModuleCode": "L15.4312",
+   "ModuleCode": "L15.4342",
    "Typology": "O",
    "SectionName": "TP-G2",
    "StudentGroup": "Y1_LIC_GEST_SECTION_2",
@@ -3565,7 +3565,7 @@ window.BULLET_DRAFT = {
   {
    "ModuleName": "Learn in Action I",
    "ModuleAcronym": "Learn Action I",
-   "ModuleCode": "L15.4312",
+   "ModuleCode": "L15.4342",
    "Typology": "O",
    "SectionName": "TP-G3",
    "StudentGroup": "Y1_LIC_GEST_SECTION_3",
@@ -3580,7 +3580,7 @@ window.BULLET_DRAFT = {
   {
    "ModuleName": "Learn in Action I",
    "ModuleAcronym": "Learn Action I",
-   "ModuleCode": "L15.4312",
+   "ModuleCode": "L15.4342",
    "Typology": "O",
    "SectionName": "TP-G4",
    "StudentGroup": "Y1_LIC_GEST_SECTION_4",
@@ -3595,7 +3595,7 @@ window.BULLET_DRAFT = {
   {
    "ModuleName": "Learn in Action I",
    "ModuleAcronym": "Learn Action I",
-   "ModuleCode": "L15.4312",
+   "ModuleCode": "L15.4342",
    "Typology": "O",
    "SectionName": "TP-MDA1",
    "StudentGroup": "Y1_IUP_MDA_SECTION_1",
