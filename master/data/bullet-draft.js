@@ -2,7 +2,7 @@
  * A draft: students see it only after the admin loads it and clicks
  * "Publish to students". Replaced by every fetch; do not edit by hand. */
 window.BULLET_DRAFT = {
- "fetchedAt": "2026-12-16T00:01:41Z",
+ "fetchedAt": "2026-12-16T15:04:35Z",
  "semester": 2,
  "academicYear": "2026/2027",
  "source": "Bullet API · Semester 2 2026/27",
@@ -1058,9 +1058,9 @@ window.BULLET_DRAFT = {
    "Annotations": ""
   },
   {
-   "ModuleName": "Economic Globalization",
-   "ModuleAcronym": "Econ Globaliz",
-   "ModuleCode": "L35.1422",
+   "ModuleName": "Economic Growth",
+   "ModuleAcronym": "Econ Growth",
+   "ModuleCode": "L35.1423",
    "Typology": "TP",
    "SectionName": "TP1",
    "StudentGroup": "MSc_Econ_1",
@@ -1073,9 +1073,9 @@ window.BULLET_DRAFT = {
    "Annotations": ""
   },
   {
-   "ModuleName": "Economic Globalization",
-   "ModuleAcronym": "Econ Globaliz",
-   "ModuleCode": "L35.1422",
+   "ModuleName": "Economic Growth",
+   "ModuleAcronym": "Econ Growth",
+   "ModuleCode": "L35.1423",
    "Typology": "TP",
    "SectionName": "TP1",
    "StudentGroup": "MSc_Econ_1",

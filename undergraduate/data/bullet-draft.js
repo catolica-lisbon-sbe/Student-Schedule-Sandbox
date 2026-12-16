@@ -2,7 +2,7 @@
  * A draft: students see it only after the admin loads it and clicks
  * "Publish to students". Replaced by every fetch; do not edit by hand. */
 window.BULLET_DRAFT = {
- "fetchedAt": "2026-12-16T00:01:41Z",
+ "fetchedAt": "2026-12-16T15:04:35Z",
  "semester": 2,
  "academicYear": "2026/2027",
  "source": "Bullet API · Semester 2 2026/27",
@@ -1469,12 +1469,12 @@ window.BULLET_DRAFT = {
    "Typology": "TP",
    "SectionName": "TP1",
    "StudentGroup": "ELEC_UG",
-   "Unit": "T3",
+   "Unit": "T4",
    "Classroom": "Auditorium 520-B",
-   "WeekdayName": "Monday",
+   "WeekdayName": "Friday",
    "StartTime": "11:00",
    "EndTime": "12:30",
-   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -1484,12 +1484,12 @@ window.BULLET_DRAFT = {
    "Typology": "TP",
    "SectionName": "TP1",
    "StudentGroup": "ELEC_UG",
-   "Unit": "T3",
+   "Unit": "T4",
    "Classroom": "Auditorium 520-B",
    "WeekdayName": "Wednesday",
-   "StartTime": "12:30",
-   "EndTime": "14:00",
-   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
+   "StartTime": "11:00",
+   "EndTime": "12:30",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
