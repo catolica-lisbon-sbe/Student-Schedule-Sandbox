@@ -1474,3 +1474,6 @@ a { color: var(--blue-ink); }
 .step.on .step-unlock { cursor: pointer; padding: 4px; margin: -4px; border-radius: 4px; transition: background-color .15s, transform .15s; }
 .step.on .step-unlock:hover { background: rgba(255, 255, 255, .22); transform: scale(1.15); }
 @media (prefers-reduced-motion: reduce) { .step.on .step-unlock:hover { transform: none; } }
+
+/* Exchange students: no Mandatory/Electives steps or step sentence (owner, 17 Dec 2026). */
+[data-site] .stepper[hidden], [data-site] .step-tip[hidden] { display: none !important; }

@@ -67,7 +67,7 @@ Undergraduate Programs. The root `index.html` and `admin.html` only redirect to 
 - **Exchange** (owner, 11 Dec 2026, testing on undergraduate first): Bullet group `Exchange Ug` (added to a course's
   StudentGroup list, e.g. `Y2_IUP_BA_SECTION_1,Exchange Ug`) → `programmeOf` gives `EXCHANGE`, shown as **"Exchange"** in
   "Your program", so exchange students see the courses open to them. Any group starting with "Exchange" counts (a
-  Master one would show the same way). Left out of the program names added to same-name courses (`nameNote`).
+  Master one would show the same way). Left out of the program names added to same-name courses (`nameNote`). With "Exchange" chosen there are no steps (owner, 17 Dec 2026): no Mandatory/Electives arrows and no step sentence, only Period and the list; the student stays on step 1 (`isExchange()` in `js/student.js`; ticked courses still go in `fixed`).
 - **Title resets** (owner, 11 Dec 2026): "Schedule Sandbox" in the header is a link (`#home-link`, `href="./"`); clicking
   it does what Clear all does plus back to the start (no program, step 1, search and filters empty, top of page), with
   the same "Draft cleared · Undo" toast (Undo also brings the program back). Other drafts are kept. It looks exactly like the title: no underline on hover (owner). `clearAll(reset)` in `js/student.js`.

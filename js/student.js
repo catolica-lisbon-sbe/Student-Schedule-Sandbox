@@ -161,8 +161,11 @@
   if (site.twoSteps) {
     state.fixed = restoreSelections(saved.fixed);
     if (saved.myProgram === ALL_PROGRAMS || ownPrograms.some(p => p.code === saved.myProgram)) state.myProgram = saved.myProgram;
-    state.step = saved.step === 2 ? 2 : 1;
+    state.step = saved.step === 2 && !isExchange() ? 2 : 1;
   }
+  // Exchange students (program "Exchange", owner 17 Dec 2026): no Mandatory/Electives steps, only Period and the
+  // list of courses open to them; they stay on the first screen.
+  function isExchange() { return state.myProgram === 'EXCHANGE'; }
 
   function persist() {
     save(STORE_KEY, {
@@ -596,8 +599,10 @@
   // The two steps above the course list; the done step can be reopened to change it.
   const stepTip = document.getElementById('step-tip');   // moved between step 1's fields and the arrows
   function renderSteps() {
+    if (isExchange()) state.step = 1;
     const one = state.step === 1;
     const box = $('stepper');
+    box.hidden = isExchange();
     // Built once and then updated, so the arrows slide in only when the page opens (motion "D").
     if (!box.firstChild) {
       box.innerHTML =
@@ -627,7 +632,7 @@
       const html = esc(text).replace(/\b(MANDATORY|ELECTIVES)\b/g, (w) =>
         `<button type="button" class="tip-step" data-goto="${w === 'MANDATORY' ? 1 : 2}">${w.charAt(0) + w.slice(1).toLowerCase()}</button>`);
       if (tip.dataset.text !== text) { tip.innerHTML = html; tip.dataset.text = text; }
-      tip.hidden = !text;
+      tip.hidden = !text || isExchange();
     }
     $('sidebar-bar').textContent = barText();
     $('sidebar').classList.toggle('step-1', one);
