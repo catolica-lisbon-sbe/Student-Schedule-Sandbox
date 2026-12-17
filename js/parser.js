@@ -504,19 +504,33 @@
     const pairs = new Map(pls.map(p => [p.name, []]));
     const noted = new Set();
 
+    // Pairing notes (owner, 17 Dec 2026): a lecture's note naming PLs ("TP2 is paired with PL2A or PL2B") and a
+    // PL's note naming lectures ("PL1 is paired with TP1") both decide pairing. Pairing notes are not shown to students.
+    const pairNote = (pl, lect) => { const list = pairs.get(pl.name); if (!list.includes(lect)) list.push(lect); noted.add(lect); };
+    const plNotes = [];   // PL notes that name only PLs (e.g. a lecture that no longer exists): checked below
     secs.forEach(s => {
       s.notes.forEach(note => {
         const mentioned = pls.filter(p => mentions(note, p.name));
         if (mentioned.length && s.typ === lectureTyp) {
-          noted.add(s);
-          mentioned.forEach(p => pairs.get(p.name).push(s));
+          mentioned.forEach(p => pairNote(p, s));
+        } else if (s.typ === 'PL' && lectures.some(l => mentions(note, l.name))) {
+          lectures.filter(l => mentions(note, l.name)).forEach(l => pairNote(s, l));
+        } else if (s.typ === 'PL' && mentioned.length) {
+          plNotes.push([s, note]);
         } else {
           if (mentioned.length) {
-            add('warning', `${course.name}: the note on ${s.typ} section ${s.name} mentions PL sections, but only ${lectureTyp || 'T'} notes decide pairing. It is shown to students as a normal note.`, course.code);
+            add('warning', `${course.name}: the note on ${s.typ} section ${s.name} mentions PL sections, but only ${lectureTyp || 'T'} and PL notes decide pairing. It is shown to students as a normal note.`, course.code);
           }
           s.studentNotes.push(note);
         }
       });
+    });
+    // A PL note that names no lecture section of this course (e.g. "PL1 is paired with T1" after T became TP): not shown to
+    // students; a warning only if the PL is not paired by a lecture note either.
+    plNotes.forEach(([p, note]) => {
+      if (!pairs.get(p.name).length) {
+        add('warning', `${course.name}: the note on PL section ${p.name} ("${note}") names no ${lectureTyp || 'T'} section of this course (${lectures.map(l => l.name).join(', ')}), so it can't pair it. It is not shown to students.`, course.code);
+      }
     });
 
     const free = lectures.filter(l => !noted.has(l));

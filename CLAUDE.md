@@ -177,6 +177,9 @@ EndTime, Week, Annotations. Other columns are ignored. Headers match case-insens
 - **Pairing (decided by the admin, never by the student)** happens only in courses that have PL sections:
   - The lecture typology is `T`; if the course has PLs but no T, `TP` plays that role (e.g. Macroeconomics: PL1 + TP1).
   - A lecture row whose Annotations mention PL section names (e.g. "For PL-G1, PL-G2 and PL-E1.") is paired with those PLs.
+  - A PL row whose Annotations mention lecture section names (e.g. "PL1 is paired with TP1.") is paired with those too
+    (owner, 17 Dec 2026). Pairing notes on either side are not shown to students. A PL note that names only PLs (e.g. an old
+    "PL1 is paired with T1" after T became TP) is hidden too; it gets a warning only if the PL ends up unpaired.
     Name matching is exact-token: "PL1" does not match "PL1-A" or "PL10".
   - A PL not mentioned in any note is paired with the lecture section(s) that have no pairing note (usually the single T).
   - If several lecture sections have no note, PLs are matched by section number (PL1-A → T1) and the admin gets a warning. (The 2026/27 sample has no notes, so Business Research Methods and Marketing Research rely on this.)
