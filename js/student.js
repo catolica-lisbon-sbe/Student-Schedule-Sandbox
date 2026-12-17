@@ -605,6 +605,7 @@
     const one = state.step === 1;
     const box = $('stepper');
     box.hidden = isExchange();
+    $('sidebar').classList.toggle('exchange', isExchange());
     // Built once and then updated, so the arrows slide in only when the page opens (motion "D").
     if (!box.firstChild) {
       box.innerHTML =
@@ -627,14 +628,15 @@
     const tip = stepTip;
     if (tip && !one && tip.nextElementSibling !== box) box.before(tip);
     if (tip) {
-      const text = one ? (site.trim ? (site.step1Intro || 'Tick your courses and section, then go to Electives.') : '') : (site.step2Intro || '');
+      // Exchange students get their own sentence under "Your program" (owner's words, 17 Dec 2026).
+      const text = isExchange() ? 'Select your courses from the list below.' : one ? (site.trim ? (site.step1Intro || 'Tick your courses and section, then go to Electives.') : '') : (site.step2Intro || '');
       // The words MANDATORY and ELECTIVES (in capitals in the text) become small buttons in the step
       // colours, linked to the arrows above: they underline in turn after the arrows slide in, pointing
       // at one nudges its arrow, clicking it opens that step (owner, Dec 2026).
       const html = esc(text).replace(/\b(MANDATORY|ELECTIVES)\b/g, (w) =>
         `<button type="button" class="tip-step" data-goto="${w === 'MANDATORY' ? 1 : 2}">${w.charAt(0) + w.slice(1).toLowerCase()}</button>`);
       if (tip.dataset.text !== text) { tip.innerHTML = html; tip.dataset.text = text; }
-      tip.hidden = !text || isExchange();
+      tip.hidden = !text;
     }
     $('sidebar-bar').textContent = barText();
     $('sidebar').classList.toggle('step-1', one);
