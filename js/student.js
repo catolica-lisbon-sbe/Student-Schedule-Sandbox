@@ -217,8 +217,10 @@
     return pairs.map(([code, sel, locked]) => {
       const course = data.byCode.get(code);
       const option = course.options.find(o => o.id === sel.option) || null;
-      const color = colorFor(sel, locked);
-      return { course, option, color, locked };
+      // mand = shown as mandatory (navy, padlock). Exchange students' courses are shown as electives (owner, 17 Dec 2026).
+      const mand = locked && !isExchange();
+      const color = colorFor(sel, mand);
+      return { course, option, color, locked, mand };
     });
   }
 
@@ -722,7 +724,7 @@
         ${section}</div>`;
     };
     // No "Lock and add electives" button (owner): the step arrows lead on, the Electives one moves.
-    $('course-list').innerHTML = `<div class="step1">
+    $('course-list').innerHTML = `<div class="step1${isExchange() ? ' exchange' : ''}">
       <p class="pc-error" id="pc-error" role="alert" hidden></p>
       ${site.trim ? '' : '<p class="pc-intro">Tick the courses Student Affairs enrolled you in, and choose your section. They will be locked in every draft.</p>'}
       ${[...groups].map(([name, cs]) => `<div class="list-divider">${esc(name)}</div>${cs.map(row).join('')}`).join('') || `<p class="cc-meta" style="padding:4px">No courses of your program in this period${state.year ? ' and year' : ''}.</p>`}
@@ -871,9 +873,9 @@
       ? [...new Set(entry.option.sections.flatMap(s => s.studentNotes))].map(n => `<span class="tile-note" title="${esc(n)}">ℹ ${esc(n)}</span>`).join('')
       : '';
 
-    return `<article class="tile${fresh.has(course.code) ? ' enter' : ''}${entry.locked ? ' locked' : ''}${mine.length ? ' conflict' : ''}${open ? ' open' : ''}" data-code="${esc(course.code)}"
+    return `<article class="tile${fresh.has(course.code) ? ' enter' : ''}${entry.mand ? ' locked' : ''}${mine.length ? ' conflict' : ''}${open ? ' open' : ''}" data-code="${esc(course.code)}"
         style="--course-color:${entry.color[0]};--course-bg:${entry.color[1]}">
-      ${entry.locked
+      ${entry.mand
         ? `<span class="tile-lock" title="${state.step === 1 ? 'Mandatory course: locked when you go to Electives' : 'Mandatory course, locked: remove it in the Mandatory step'}" aria-label="Mandatory course">${padlock()}</span>` + (state.step === 1 ? `<button type="button" class="tile-x" data-act="remove" title="Remove ${esc(course.name)}" aria-label="Remove ${esc(course.name)}">×</button>` : '')
         : `<button type="button" class="tile-x" data-act="remove" title="Remove ${esc(course.name)}" aria-label="Remove ${esc(course.name)}">×</button>`}
       <b title="${esc(course.name)}">${esc(courseTitle(course))}</b>
@@ -921,7 +923,7 @@
     if (current && current.option === option) return null;
     const sel = state.fixed.get(course.code) || state.selections.get(course.code);
     // Dashed in the colour the course will take: mandatory while it is picked in step 1.
-    const color = colorFor(sel, state.fixed.has(course.code) || state.pickFixed === course.code);
+    const color = colorFor(sel, (state.fixed.has(course.code) || state.pickFixed === course.code) && !isExchange());
     return { course, option, color, fits: optionFits(course, option, list) };
   }
 
@@ -971,8 +973,8 @@
           const fading = ghost && ghost.course === e.course;
           // The name and its section (shift number) after it; time and room are in the tooltip.
           const tip = `${e.course.name}\n${sectionLabel(s)} · ${timeRange(s)}${s.room ? ' · ' + s.room : ''}${clash ? '\n⚠ Overlaps with another class' : ''}`;
-          html += `<div class="event${clash ? ' clash' : ''}${clash && pulse.has(s.id) ? ' pulse' : ''}${fading ? ' fading' : ''}${e.locked ? ' locked' : ''}" title="${esc(tip)}${e.locked ? '\nMandatory course (locked)' : ''}"${e.locked && state.step !== 1 ? '' : ' draggable="true"'} data-code="${esc(e.course.code)}" style="${place}">
-            ${e.locked ? `<span class="ev-lock${state.step === 1 ? ' with-x' : ''}">${padlock()}</span>` + (state.step === 1 ? `<button class="ev-remove" data-code="${esc(e.course.code)}" title="Remove ${esc(e.course.name)} from my timetable" aria-label="Remove ${esc(e.course.name)}">×</button>` : '') : `<button class="ev-remove" data-code="${esc(e.course.code)}" title="Remove ${esc(e.course.name)} from my timetable" aria-label="Remove ${esc(e.course.name)}">×</button>`}
+          html += `<div class="event${clash ? ' clash' : ''}${clash && pulse.has(s.id) ? ' pulse' : ''}${fading ? ' fading' : ''}${e.mand ? ' locked' : ''}" title="${esc(tip)}${e.mand ? '\nMandatory course (locked)' : ''}"${e.locked && state.step !== 1 ? '' : ' draggable="true"'} data-code="${esc(e.course.code)}" style="${place}">
+            ${e.mand ? `<span class="ev-lock${state.step === 1 ? ' with-x' : ''}">${padlock()}</span>` + (state.step === 1 ? `<button class="ev-remove" data-code="${esc(e.course.code)}" title="Remove ${esc(e.course.name)} from my timetable" aria-label="Remove ${esc(e.course.name)}">×</button>` : '') : `<button class="ev-remove" data-code="${esc(e.course.code)}" title="Remove ${esc(e.course.name)} from my timetable" aria-label="Remove ${esc(e.course.name)}">×</button>`}
             <b>${clash && lanes === 1 ? '<span class="warn">⚠</span> ' : ''}${esc(blockName(e.course))}</b><span class="ev-sec">${esc(sectionLabel(s))}</span>
           </div>`;
         });
@@ -1074,8 +1076,9 @@
     // (and can be dragged off) in step 1 only; electives always have the ×.
     const removable = !locked || (site.twoSteps && state.step === 1);
     const x = `<button class="ev-remove" data-code="${esc(it.course.code)}" title="Remove ${esc(it.course.name)} from my timetable" aria-label="Remove ${esc(it.course.name)}">×</button>`;
-    const lock = locked && site.typeColors ? `<span class="ex-lock" aria-label="Mandatory course">${padlock()}</span>` : '';
-    return `<span class="ex-chip${clash ? ' clash' : ''}${locked ? ' locked' : ''}"${removable ? ' draggable="true"' : ''} data-code="${esc(it.course.code)}" style="--chip-fg:${it.color[0]};--chip-bg:${it.color[1]}"
+    const mand = locked && !isExchange();
+    const lock = mand && site.typeColors ? `<span class="ex-lock" aria-label="Mandatory course">${padlock()}</span>` : '';
+    return `<span class="ex-chip${clash ? ' clash' : ''}${mand ? ' locked' : ''}"${removable ? ' draggable="true"' : ''} data-code="${esc(it.course.code)}" style="--chip-fg:${it.color[0]};--chip-bg:${it.color[1]}"
       title="${esc(it.course.name)} – ${esc(seasonName(it.exam))} exam">${esc(it.course.name)}${lock}${removable ? x : ''}</span>`;
   }
 
@@ -1246,7 +1249,7 @@
     $('print-draft').textContent = currentDraft().name;
     $('print-week').textContent = [currentDraft().name, data.terms.map(t => t.label).join(' and ')].filter(Boolean).join(' · ');
     // New design: one line per course, marked in its type colour (mandatory / elective) like the chips.
-    const kind = e => !site.typeColors ? '' : state.fixed.has(e.course.code) ? ' class="pl-mand"' : ' class="pl-elec"';
+    const kind = e => !site.typeColors ? '' : state.fixed.has(e.course.code) && !isExchange() ? ' class="pl-mand"' : ' class="pl-elec"';
     $('print-list').innerHTML = (list.length ? `<h4>${site.trim ? 'Your courses and sections' : 'Your courses'}</h4>` : '') + list.map(e =>
       `<p${kind(e)}><b>${esc(e.course.name)}</b> <span class="pl-sec">${esc(e.option.label)}</span> ` +
       `<span class="pl-when">${shownSessions(e.option).map(s => `${S.WEEKDAYS_SHORT[s.day]} ${timeRange(s)}${s.room ? ' · ' + esc(s.room) : ''}`).join('; ')}</span></p>`).join('');
