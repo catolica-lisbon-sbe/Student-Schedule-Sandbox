@@ -2,8 +2,8 @@
  * To publish a new timetable, replace this file with the one downloaded
  * from the admin page (admin.html). Do not edit by hand. */
 window.SCHEDULE_DATA = {
- "generatedAt": "2026-12-11T16:11:29.243Z",
- "source": "Bullet API · Semester 2 2026/27 (fetched 11 Dec 2026, 15:59)",
+ "generatedAt": "2026-12-17T18:47:44.615Z",
+ "source": "Bullet API · Semester 2 2026/27 (fetched 17 Dec 2026, 18:34)",
  "referenceWeeks": {
   "T3": "2027-02-01",
   "T4": "2027-04-12"
@@ -21,7 +21,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Monday",
    "StartTime": "12:30",
    "EndTime": "15:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -36,7 +36,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Friday",
    "StartTime": "08:00",
    "EndTime": "09:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -51,7 +51,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Wednesday",
    "StartTime": "08:00",
    "EndTime": "09:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -64,24 +64,9 @@ window.SCHEDULE_DATA = {
    "Unit": "T4",
    "Classroom": "Classroom 527",
    "WeekdayName": "Friday",
-   "StartTime": "09:30",
-   "EndTime": "11:00",
-   "Week": "2027-04-12",
-   "Annotations": ""
-  },
-  {
-   "ModuleName": "Advanced Topics in Predictive Analytics",
-   "ModuleAcronym": "Adv Pred Analyt",
-   "ModuleCode": "L35.1898",
-   "Typology": "T",
-   "SectionName": "T1",
-   "StudentGroup": "MSc_Bus_Analytics_S1",
-   "Unit": "T4",
-   "Classroom": "Classroom 527",
-   "WeekdayName": "Thursday",
-   "StartTime": "14:00",
-   "EndTime": "15:30",
-   "Week": "2027-04-12",
+   "StartTime": "12:30",
+   "EndTime": "14:00",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -94,9 +79,24 @@ window.SCHEDULE_DATA = {
    "Unit": "T4",
    "Classroom": "Classroom 527",
    "WeekdayName": "Tuesday",
-   "StartTime": "09:30",
-   "EndTime": "11:00",
-   "Week": "2027-04-12",
+   "StartTime": "11:00",
+   "EndTime": "12:30",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
+   "Annotations": ""
+  },
+  {
+   "ModuleName": "Advanced Topics in Predictive Analytics",
+   "ModuleAcronym": "Adv Pred Analyt",
+   "ModuleCode": "L35.1898",
+   "Typology": "T",
+   "SectionName": "T1",
+   "StudentGroup": "MSc_Bus_Analytics_S1",
+   "Unit": "T4",
+   "Classroom": "Classroom 527",
+   "WeekdayName": "Wednesday",
+   "StartTime": "11:00",
+   "EndTime": "12:30",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -111,7 +111,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "18:30",
    "EndTime": "20:00",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -126,7 +126,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Wednesday",
    "StartTime": "12:30",
    "EndTime": "14:00",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -141,7 +141,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "14:00",
    "EndTime": "15:30",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -156,7 +156,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Wednesday",
    "StartTime": "09:30",
    "EndTime": "12:30",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -171,7 +171,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Friday",
    "StartTime": "14:00",
    "EndTime": "15:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -186,12 +186,12 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Friday",
    "StartTime": "15:30",
    "EndTime": "17:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
    "ModuleName": "Behavioral Finance",
-   "ModuleAcronym": "Behav Fin",
+   "ModuleAcronym": "Behav Finance",
    "ModuleCode": "L35.2096",
    "Typology": "TP",
    "SectionName": "TP1",
@@ -201,12 +201,12 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Friday",
    "StartTime": "17:00",
    "EndTime": "18:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
    "ModuleName": "Behavioral Finance",
-   "ModuleAcronym": "Behav Fin",
+   "ModuleAcronym": "Behav Finance",
    "ModuleCode": "L35.2096",
    "Typology": "TP",
    "SectionName": "TP1",
@@ -216,7 +216,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Tuesday",
    "StartTime": "18:30",
    "EndTime": "20:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -228,10 +228,10 @@ window.SCHEDULE_DATA = {
    "StudentGroup": "MSc_Bus_Analytics_S1",
    "Unit": "T4",
    "Classroom": "Classroom 527",
-   "WeekdayName": "Monday",
+   "WeekdayName": "Thursday",
    "StartTime": "18:30",
    "EndTime": "20:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -243,10 +243,10 @@ window.SCHEDULE_DATA = {
    "StudentGroup": "MSc_Bus_Analytics_S1",
    "Unit": "T4",
    "Classroom": "Classroom 527",
-   "WeekdayName": "Tuesday",
+   "WeekdayName": "Wednesday",
    "StartTime": "18:30",
    "EndTime": "20:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -261,7 +261,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Friday",
    "StartTime": "15:30",
    "EndTime": "17:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -276,7 +276,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Monday",
    "StartTime": "08:00",
    "EndTime": "09:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -291,7 +291,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Friday",
    "StartTime": "14:00",
    "EndTime": "15:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -306,7 +306,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Monday",
    "StartTime": "09:30",
    "EndTime": "11:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -321,7 +321,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Tuesday",
    "StartTime": "14:00",
    "EndTime": "17:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -330,13 +330,13 @@ window.SCHEDULE_DATA = {
    "ModuleCode": "L35.1214",
    "Typology": "TP",
    "SectionName": "TP1",
-   "StudentGroup": "MSc_Bus_S2",
+   "StudentGroup": "MSc_Bus_S1",
    "Unit": "T3",
-   "Classroom": "Auditorium 521-A",
+   "Classroom": "Auditorium 521-B",
    "WeekdayName": "Thursday",
-   "StartTime": "11:00",
-   "EndTime": "12:30",
-   "Week": "2027-02-01",
+   "StartTime": "14:00",
+   "EndTime": "15:30",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -345,13 +345,13 @@ window.SCHEDULE_DATA = {
    "ModuleCode": "L35.1214",
    "Typology": "TP",
    "SectionName": "TP1",
-   "StudentGroup": "MSc_Bus_S2",
+   "StudentGroup": "MSc_Bus_S1",
    "Unit": "T3",
-   "Classroom": "Auditorium 521-A",
+   "Classroom": "Auditorium 521-B",
    "WeekdayName": "Tuesday",
    "StartTime": "11:00",
    "EndTime": "12:30",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -366,7 +366,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "11:00",
    "EndTime": "12:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -381,7 +381,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Tuesday",
    "StartTime": "11:00",
    "EndTime": "12:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -390,13 +390,13 @@ window.SCHEDULE_DATA = {
    "ModuleCode": "L35.1214",
    "Typology": "TP",
    "SectionName": "TP2",
-   "StudentGroup": "MSc_Bus_S1",
+   "StudentGroup": "MSc_Bus_S2",
    "Unit": "T3",
-   "Classroom": "Auditorium 521-B",
+   "Classroom": "Auditorium 521-A",
    "WeekdayName": "Thursday",
-   "StartTime": "14:00",
-   "EndTime": "15:30",
-   "Week": "2027-02-01",
+   "StartTime": "11:00",
+   "EndTime": "12:30",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -405,13 +405,13 @@ window.SCHEDULE_DATA = {
    "ModuleCode": "L35.1214",
    "Typology": "TP",
    "SectionName": "TP2",
-   "StudentGroup": "MSc_Bus_S1",
+   "StudentGroup": "MSc_Bus_S2",
    "Unit": "T3",
-   "Classroom": "Auditorium 521-B",
+   "Classroom": "Auditorium 521-A",
    "WeekdayName": "Tuesday",
-   "StartTime": "14:00",
-   "EndTime": "15:30",
-   "Week": "2027-02-01",
+   "StartTime": "09:30",
+   "EndTime": "11:00",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -426,7 +426,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "14:00",
    "EndTime": "15:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -441,7 +441,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Tuesday",
    "StartTime": "14:00",
    "EndTime": "15:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -456,7 +456,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "15:30",
    "EndTime": "17:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -471,7 +471,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Tuesday",
    "StartTime": "15:30",
    "EndTime": "17:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -486,7 +486,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Friday",
    "StartTime": "09:30",
    "EndTime": "11:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -501,7 +501,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Tuesday",
    "StartTime": "09:30",
    "EndTime": "11:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -516,7 +516,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Friday",
    "StartTime": "11:00",
    "EndTime": "12:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -531,7 +531,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Tuesday",
    "StartTime": "11:00",
    "EndTime": "12:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -543,25 +543,10 @@ window.SCHEDULE_DATA = {
    "StudentGroup": "MSc_Bus_S1",
    "Unit": "S2",
    "Classroom": "Classroom 527",
-   "WeekdayName": "Thursday",
-   "StartTime": "09:30",
-   "EndTime": "11:00",
-   "Week": "2027-04-12",
-   "Annotations": ""
-  },
-  {
-   "ModuleName": "Business Research Methods (B)",
-   "ModuleAcronym": "Bus Res Meth (B)",
-   "ModuleCode": "L35.1622",
-   "Typology": "PL",
-   "SectionName": "PL1",
-   "StudentGroup": "MSc_Bus_S1",
-   "Unit": "S2",
-   "Classroom": "Classroom 527",
-   "WeekdayName": "Tuesday",
-   "StartTime": "09:30",
-   "EndTime": "11:00",
-   "Week": "2027-02-01",
+   "WeekdayName": "Monday",
+   "StartTime": "14:00",
+   "EndTime": "15:30",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -576,22 +561,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Monday",
    "StartTime": "11:00",
    "EndTime": "12:30",
-   "Week": "2027-02-01",
-   "Annotations": ""
-  },
-  {
-   "ModuleName": "Business Research Methods (B)",
-   "ModuleAcronym": "Bus Res Meth (B)",
-   "ModuleCode": "L35.1622",
-   "Typology": "PL",
-   "SectionName": "PL2",
-   "StudentGroup": "MSc_Bus_S2",
-   "Unit": "S2",
-   "Classroom": "Classroom 528",
-   "WeekdayName": "Thursday",
-   "StartTime": "15:30",
-   "EndTime": "17:00",
-   "Week": "2027-04-12",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -606,7 +576,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Monday",
    "StartTime": "09:30",
    "EndTime": "11:00",
-   "Week": "2027-02-01,2027-04-12",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -621,7 +591,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Wednesday",
    "StartTime": "09:30",
    "EndTime": "11:00",
-   "Week": "2027-02-01,2027-04-12",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -636,7 +606,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Tuesday",
    "StartTime": "08:00",
    "EndTime": "11:00",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -651,7 +621,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Monday",
    "StartTime": "08:00",
    "EndTime": "09:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -666,7 +636,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Monday",
    "StartTime": "09:30",
    "EndTime": "11:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -678,10 +648,10 @@ window.SCHEDULE_DATA = {
    "StudentGroup": "MSc_Bus_Analytics_S1",
    "Unit": "T3",
    "Classroom": "Classroom 527",
-   "WeekdayName": "Friday",
-   "StartTime": "11:00",
-   "EndTime": "12:30",
-   "Week": "2027-02-01",
+   "WeekdayName": "Wednesday",
+   "StartTime": "08:00",
+   "EndTime": "09:30",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -693,10 +663,10 @@ window.SCHEDULE_DATA = {
    "StudentGroup": "MSc_Bus_Analytics_S1",
    "Unit": "T3",
    "Classroom": "Classroom 527",
-   "WeekdayName": "Thursday",
-   "StartTime": "11:00",
-   "EndTime": "12:30",
-   "Week": "2027-02-01",
+   "WeekdayName": "Monday",
+   "StartTime": "09:30",
+   "EndTime": "11:00",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -708,10 +678,10 @@ window.SCHEDULE_DATA = {
    "StudentGroup": "MSc_Bus_Analytics_S1",
    "Unit": "T3",
    "Classroom": "Classroom 527",
-   "WeekdayName": "Tuesday",
-   "StartTime": "17:00",
-   "EndTime": "18:30",
-   "Week": "2027-02-01",
+   "WeekdayName": "Monday",
+   "StartTime": "11:00",
+   "EndTime": "12:30",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -726,7 +696,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Monday",
    "StartTime": "09:30",
    "EndTime": "11:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -741,7 +711,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Wednesday",
    "StartTime": "12:30",
    "EndTime": "14:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -756,7 +726,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "12:30",
    "EndTime": "14:00",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -771,7 +741,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Monday",
    "StartTime": "12:30",
    "EndTime": "14:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -786,7 +756,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Wednesday",
    "StartTime": "12:30",
    "EndTime": "14:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -801,7 +771,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "09:30",
    "EndTime": "11:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -816,7 +786,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Tuesday",
    "StartTime": "09:30",
    "EndTime": "11:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -831,7 +801,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Tuesday",
    "StartTime": "15:30",
    "EndTime": "18:30",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -846,7 +816,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Friday",
    "StartTime": "11:00",
    "EndTime": "12:30",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -861,7 +831,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Wednesday",
    "StartTime": "11:00",
    "EndTime": "12:30",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -876,7 +846,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Friday",
    "StartTime": "14:00",
    "EndTime": "15:30",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -891,7 +861,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Wednesday",
    "StartTime": "14:00",
    "EndTime": "15:30",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -906,7 +876,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Friday",
    "StartTime": "15:30",
    "EndTime": "17:00",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -921,7 +891,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Wednesday",
    "StartTime": "15:30",
    "EndTime": "17:00",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -933,25 +903,10 @@ window.SCHEDULE_DATA = {
    "StudentGroup": "MSc_Bus_Analytics_S1",
    "Unit": "S2",
    "Classroom": "Classroom 527",
-   "WeekdayName": "Thursday",
-   "StartTime": "09:30",
-   "EndTime": "11:00",
-   "Week": "2027-02-01,2027-04-12",
-   "Annotations": ""
-  },
-  {
-   "ModuleName": "Database Management",
-   "ModuleAcronym": "Database Mgmt",
-   "ModuleCode": "L35.1895",
-   "Typology": "T",
-   "SectionName": "T1",
-   "StudentGroup": "MSc_Bus_Analytics_S1",
-   "Unit": "S2",
-   "Classroom": "Classroom 527",
-   "WeekdayName": "Monday",
-   "StartTime": "09:30",
-   "EndTime": "11:00",
-   "Week": "2027-02-01,2027-04-12",
+   "WeekdayName": "Friday",
+   "StartTime": "11:00",
+   "EndTime": "12:30",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -964,14 +919,29 @@ window.SCHEDULE_DATA = {
    "Unit": "S2",
    "Classroom": "Classroom 527",
    "WeekdayName": "Tuesday",
-   "StartTime": "11:00",
-   "EndTime": "12:30",
-   "Week": "2027-02-01,2027-04-12",
+   "StartTime": "09:30",
+   "EndTime": "11:00",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
+   "Annotations": ""
+  },
+  {
+   "ModuleName": "Database Management",
+   "ModuleAcronym": "Database Mgmt",
+   "ModuleCode": "L35.1895",
+   "Typology": "T",
+   "SectionName": "T1",
+   "StudentGroup": "MSc_Bus_Analytics_S1",
+   "Unit": "S2",
+   "Classroom": "Classroom 527",
+   "WeekdayName": "Wednesday",
+   "StartTime": "09:30",
+   "EndTime": "11:00",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
    "ModuleName": "Debt Investments in Private Markets",
-   "ModuleAcronym": "DebtMkt",
+   "ModuleAcronym": "Debt Priv Mkts",
    "ModuleCode": "L35.2171",
    "Typology": "TP",
    "SectionName": "TP1",
@@ -981,12 +951,12 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "12:30",
    "EndTime": "14:00",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
    "ModuleName": "Debt Investments in Private Markets",
-   "ModuleAcronym": "DebtMkt",
+   "ModuleAcronym": "Debt Priv Mkts",
    "ModuleCode": "L35.2171",
    "Typology": "TP",
    "SectionName": "TP1",
@@ -996,7 +966,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Tuesday",
    "StartTime": "14:00",
    "EndTime": "15:30",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -1011,7 +981,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Tuesday",
    "StartTime": "09:30",
    "EndTime": "12:30",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -1026,7 +996,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Friday",
    "StartTime": "17:00",
    "EndTime": "18:30",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -1041,7 +1011,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Monday",
    "StartTime": "09:30",
    "EndTime": "11:00",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -1056,7 +1026,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Wednesday",
    "StartTime": "17:00",
    "EndTime": "20:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -1071,7 +1041,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Monday",
    "StartTime": "12:30",
    "EndTime": "14:00",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -1086,43 +1056,13 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Wednesday",
    "StartTime": "12:30",
    "EndTime": "14:00",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
    "ModuleName": "Economic Globalization",
    "ModuleAcronym": "Econ Globaliz",
    "ModuleCode": "L35.1422",
-   "Typology": "TP",
-   "SectionName": "TP1",
-   "StudentGroup": "MSc_Econ_1",
-   "Unit": "T3",
-   "Classroom": "Auditorium 520-B",
-   "WeekdayName": "Monday",
-   "StartTime": "11:00",
-   "EndTime": "12:30",
-   "Week": "2027-02-01",
-   "Annotations": ""
-  },
-  {
-   "ModuleName": "Economic Globalization",
-   "ModuleAcronym": "Econ Globaliz",
-   "ModuleCode": "L35.1422",
-   "Typology": "TP",
-   "SectionName": "TP1",
-   "StudentGroup": "MSc_Econ_1",
-   "Unit": "T3",
-   "Classroom": "Auditorium 520-B",
-   "WeekdayName": "Wednesday",
-   "StartTime": "12:30",
-   "EndTime": "14:00",
-   "Week": "2027-02-01",
-   "Annotations": ""
-  },
-  {
-   "ModuleName": "Economic Growth",
-   "ModuleAcronym": "Econ Growth",
-   "ModuleCode": "L35.1423",
    "Typology": "TP",
    "SectionName": "TP1",
    "StudentGroup": "MSc_Econ_1",
@@ -1131,7 +1071,22 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Friday",
    "StartTime": "11:00",
    "EndTime": "12:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
+   "Annotations": ""
+  },
+  {
+   "ModuleName": "Economic Globalization",
+   "ModuleAcronym": "Econ Globaliz",
+   "ModuleCode": "L35.1422",
+   "Typology": "TP",
+   "SectionName": "TP1",
+   "StudentGroup": "MSc_Econ_1",
+   "Unit": "T4",
+   "Classroom": "Auditorium 520-B",
+   "WeekdayName": "Wednesday",
+   "StartTime": "11:00",
+   "EndTime": "12:30",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -1141,12 +1096,27 @@ window.SCHEDULE_DATA = {
    "Typology": "TP",
    "SectionName": "TP1",
    "StudentGroup": "MSc_Econ_1",
-   "Unit": "T4",
+   "Unit": "T3",
    "Classroom": "Auditorium 520-B",
-   "WeekdayName": "Wednesday",
+   "WeekdayName": "Monday",
    "StartTime": "11:00",
    "EndTime": "12:30",
-   "Week": "2027-04-12",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
+   "Annotations": ""
+  },
+  {
+   "ModuleName": "Economic Growth",
+   "ModuleAcronym": "Econ Growth",
+   "ModuleCode": "L35.1423",
+   "Typology": "TP",
+   "SectionName": "TP1",
+   "StudentGroup": "MSc_Econ_1",
+   "Unit": "T3",
+   "Classroom": "Auditorium 520-B",
+   "WeekdayName": "Wednesday",
+   "StartTime": "12:30",
+   "EndTime": "14:00",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -1155,13 +1125,13 @@ window.SCHEDULE_DATA = {
    "ModuleCode": "L35.1220",
    "Typology": "TP",
    "SectionName": "TP1",
-   "StudentGroup": "MP_Man_IMkt_S1,MP_Man_ISC_S1_PA",
+   "StudentGroup": "MP_Man_IMkt_S1,MP_Man_ICF_S1,MP_Man_ISC_S3_PA,MP_Man_ICF_S2",
    "Unit": "T4",
    "Classroom": "Auditorium 521-A",
    "WeekdayName": "Thursday",
    "StartTime": "14:00",
    "EndTime": "15:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -1170,13 +1140,13 @@ window.SCHEDULE_DATA = {
    "ModuleCode": "L35.1220",
    "Typology": "TP",
    "SectionName": "TP1",
-   "StudentGroup": "MP_Man_IMkt_S1,MP_Man_ISC_S1_PA",
+   "StudentGroup": "MP_Man_IMkt_S1,MP_Man_ICF_S1,MP_Man_ISC_S3_PA,MP_Man_ICF_S2",
    "Unit": "T4",
    "Classroom": "Auditorium 521",
    "WeekdayName": "Tuesday",
    "StartTime": "14:00",
    "EndTime": "15:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -1185,13 +1155,13 @@ window.SCHEDULE_DATA = {
    "ModuleCode": "L35.1220",
    "Typology": "TP",
    "SectionName": "TP2",
-   "StudentGroup": "MP_Man_IEI_S1_PA,MP_Man_ISC_S2_PA,MP_Man_ICF_S1",
+   "StudentGroup": "MP_Man_IEI_S1_PA,MP_Man_ISC_S1_PA",
    "Unit": "T4",
    "Classroom": "Auditorium 521-B",
    "WeekdayName": "Thursday",
    "StartTime": "15:30",
    "EndTime": "17:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -1200,13 +1170,13 @@ window.SCHEDULE_DATA = {
    "ModuleCode": "L35.1220",
    "Typology": "TP",
    "SectionName": "TP2",
-   "StudentGroup": "MP_Man_IEI_S1_PA,MP_Man_ISC_S2_PA,MP_Man_ICF_S1",
+   "StudentGroup": "MP_Man_IEI_S1_PA,MP_Man_ISC_S1_PA",
    "Unit": "T4",
    "Classroom": "Classroom 514",
    "WeekdayName": "Tuesday",
    "StartTime": "15:30",
    "EndTime": "17:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -1221,7 +1191,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "11:00",
    "EndTime": "12:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -1236,7 +1206,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Tuesday",
    "StartTime": "11:00",
    "EndTime": "12:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -1251,7 +1221,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "14:00",
    "EndTime": "15:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -1266,13 +1236,13 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Tuesday",
    "StartTime": "14:00",
    "EndTime": "15:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
    "ModuleName": "Empirical Asset Pricing",
-   "ModuleAcronym": "EmpAP",
-   "ModuleCode": "TBD 2026_27_S2_3",
+   "ModuleAcronym": "Emp Asset Pr",
+   "ModuleCode": "L35.2135",
    "Typology": "PL",
    "SectionName": "PL1",
    "StudentGroup": "MP_Fin_1_PE",
@@ -1281,13 +1251,13 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "11:00",
    "EndTime": "12:30",
-   "Week": "2027-04-12",
-   "Annotations": "PL1 is paired with T1."
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
+   "Annotations": "PL1 is paired with TP1."
   },
   {
    "ModuleName": "Empirical Asset Pricing",
-   "ModuleAcronym": "EmpAP",
-   "ModuleCode": "TBD 2026_27_S2_3",
+   "ModuleAcronym": "Emp Asset Pr",
+   "ModuleCode": "L35.2135",
    "Typology": "PL",
    "SectionName": "PL2A",
    "StudentGroup": "MP_Fin_2_Intl_A",
@@ -1296,13 +1266,13 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "09:30",
    "EndTime": "11:00",
-   "Week": "2027-04-12",
-   "Annotations": "PL2A is paired with T2."
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
+   "Annotations": "PL2A is paired with TP2."
   },
   {
    "ModuleName": "Empirical Asset Pricing",
-   "ModuleAcronym": "EmpAP",
-   "ModuleCode": "TBD 2026_27_S2_3",
+   "ModuleAcronym": "Emp Asset Pr",
+   "ModuleCode": "L35.2135",
    "Typology": "PL",
    "SectionName": "PL2B",
    "StudentGroup": "MP_Fin_2_Intl_B",
@@ -1311,13 +1281,13 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "12:30",
    "EndTime": "14:00",
-   "Week": "2027-04-12",
-   "Annotations": "PL2B is paired with T2."
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
+   "Annotations": "PL2B is paired with TP2."
   },
   {
    "ModuleName": "Empirical Asset Pricing",
-   "ModuleAcronym": "EmpAP",
-   "ModuleCode": "TBD 2026_27_S2_3",
+   "ModuleAcronym": "Emp Asset Pr",
+   "ModuleCode": "L35.2135",
    "Typology": "PL",
    "SectionName": "PL3",
    "StudentGroup": "MP_Fin_3_FinMkts",
@@ -1326,13 +1296,13 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "15:30",
    "EndTime": "17:00",
-   "Week": "2027-04-12",
-   "Annotations": "PL3 is paired with T3."
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
+   "Annotations": "PL3 is paired with TP3."
   },
   {
    "ModuleName": "Empirical Asset Pricing",
-   "ModuleAcronym": "EmpAP",
-   "ModuleCode": "TBD 2026_27_S2_3",
+   "ModuleAcronym": "Emp Asset Pr",
+   "ModuleCode": "L35.2135",
    "Typology": "PL",
    "SectionName": "PL4",
    "StudentGroup": "MP_Fin_4",
@@ -1341,178 +1311,178 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Friday",
    "StartTime": "11:00",
    "EndTime": "12:30",
-   "Week": "2027-04-12",
-   "Annotations": "PL4 is paired with T4."
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
+   "Annotations": "PL4 is paired with TP4."
   },
   {
    "ModuleName": "Empirical Asset Pricing",
-   "ModuleAcronym": "EmpAP",
-   "ModuleCode": "TBD 2026_27_S2_3",
+   "ModuleAcronym": "Emp Asset Pr",
+   "ModuleCode": "L35.2135",
    "Typology": "PL",
    "SectionName": "PL5",
-   "StudentGroup": "MP_Fin_5_CorpFin",
+   "StudentGroup": "MP_Man_ICF_S1,MP_Man_ICF_S2,MP_Fin_5_CorpFin",
    "Unit": "T4",
    "Classroom": "Classroom 528",
    "WeekdayName": "Friday",
    "StartTime": "09:30",
    "EndTime": "11:00",
-   "Week": "2027-04-12",
-   "Annotations": "PL5 is paired with T5."
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
+   "Annotations": "PL5 is paired with TP5."
   },
   {
    "ModuleName": "Empirical Asset Pricing",
-   "ModuleAcronym": "EmpAP",
-   "ModuleCode": "TBD 2026_27_S2_3",
-   "Typology": "T",
-   "SectionName": "T1",
+   "ModuleAcronym": "Emp Asset Pr",
+   "ModuleCode": "L35.2135",
+   "Typology": "TP",
+   "SectionName": "TP1",
    "StudentGroup": "MP_Fin_1_PE",
    "Unit": "T4",
    "Classroom": "Classroom 528",
    "WeekdayName": "Monday",
    "StartTime": "11:00",
    "EndTime": "12:30",
-   "Week": "2027-04-12",
-   "Annotations": "T1 is paired with PL1."
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
+   "Annotations": "TP1 is paired with PL1."
   },
   {
    "ModuleName": "Empirical Asset Pricing",
-   "ModuleAcronym": "EmpAP",
-   "ModuleCode": "TBD 2026_27_S2_3",
-   "Typology": "T",
-   "SectionName": "T1",
+   "ModuleAcronym": "Emp Asset Pr",
+   "ModuleCode": "L35.2135",
+   "Typology": "TP",
+   "SectionName": "TP1",
    "StudentGroup": "MP_Fin_1_PE",
    "Unit": "T4",
    "Classroom": "Classroom 528",
    "WeekdayName": "Thursday",
    "StartTime": "09:30",
    "EndTime": "11:00",
-   "Week": "2027-04-12",
-   "Annotations": "T1 is paired with PL1."
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
+   "Annotations": "TP1 is paired with PL1."
   },
   {
    "ModuleName": "Empirical Asset Pricing",
-   "ModuleAcronym": "EmpAP",
-   "ModuleCode": "TBD 2026_27_S2_3",
-   "Typology": "T",
-   "SectionName": "T2",
+   "ModuleAcronym": "Emp Asset Pr",
+   "ModuleCode": "L35.2135",
+   "Typology": "TP",
+   "SectionName": "TP2",
    "StudentGroup": "MP_Fin_2_Intl_A,MP_Fin_2_Intl_B",
    "Unit": "T4",
    "Classroom": "Classroom 513",
    "WeekdayName": "Monday",
    "StartTime": "12:30",
    "EndTime": "14:00",
-   "Week": "2027-04-12",
-   "Annotations": "T2 is paired with PL2A or PL2B, as assigned."
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
+   "Annotations": "TP2 is paired with PL2A or PL2B, as assigned."
   },
   {
    "ModuleName": "Empirical Asset Pricing",
-   "ModuleAcronym": "EmpAP",
-   "ModuleCode": "TBD 2026_27_S2_3",
-   "Typology": "T",
-   "SectionName": "T2",
+   "ModuleAcronym": "Emp Asset Pr",
+   "ModuleCode": "L35.2135",
+   "Typology": "TP",
+   "SectionName": "TP2",
    "StudentGroup": "MP_Fin_2_Intl_A,MP_Fin_2_Intl_B",
    "Unit": "T4",
    "Classroom": "Classroom 513",
    "WeekdayName": "Thursday",
    "StartTime": "11:00",
    "EndTime": "12:30",
-   "Week": "2027-04-12",
-   "Annotations": "T2 is paired with PL2A or PL2B, as assigned."
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
+   "Annotations": "TP2 is paired with PL2A or PL2B, as assigned."
   },
   {
    "ModuleName": "Empirical Asset Pricing",
-   "ModuleAcronym": "EmpAP",
-   "ModuleCode": "TBD 2026_27_S2_3",
-   "Typology": "T",
-   "SectionName": "T3",
+   "ModuleAcronym": "Emp Asset Pr",
+   "ModuleCode": "L35.2135",
+   "Typology": "TP",
+   "SectionName": "TP3",
    "StudentGroup": "MP_Fin_3_FinMkts",
    "Unit": "T4",
    "Classroom": "Classroom 513",
    "WeekdayName": "Thursday",
    "StartTime": "12:30",
    "EndTime": "14:00",
-   "Week": "2027-04-12",
-   "Annotations": "T3 is paired with PL3."
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
+   "Annotations": "TP3 is paired with PL3."
   },
   {
    "ModuleName": "Empirical Asset Pricing",
-   "ModuleAcronym": "EmpAP",
-   "ModuleCode": "TBD 2026_27_S2_3",
-   "Typology": "T",
-   "SectionName": "T3",
+   "ModuleAcronym": "Emp Asset Pr",
+   "ModuleCode": "L35.2135",
+   "Typology": "TP",
+   "SectionName": "TP3",
    "StudentGroup": "MP_Fin_3_FinMkts",
    "Unit": "T4",
    "Classroom": "Classroom 513",
    "WeekdayName": "Tuesday",
    "StartTime": "14:00",
    "EndTime": "15:30",
-   "Week": "2027-04-12",
-   "Annotations": "T3 is paired with PL3."
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
+   "Annotations": "TP3 is paired with PL3."
   },
   {
    "ModuleName": "Empirical Asset Pricing",
-   "ModuleAcronym": "EmpAP",
-   "ModuleCode": "TBD 2026_27_S2_3",
-   "Typology": "T",
-   "SectionName": "T4",
+   "ModuleAcronym": "Emp Asset Pr",
+   "ModuleCode": "L35.2135",
+   "Typology": "TP",
+   "SectionName": "TP4",
    "StudentGroup": "MP_Fin_4",
    "Unit": "T4",
    "Classroom": "Classroom 513",
    "WeekdayName": "Thursday",
    "StartTime": "15:30",
    "EndTime": "17:00",
-   "Week": "2027-04-12",
-   "Annotations": "T4 is paired with PL4."
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
+   "Annotations": "TP4 is paired with PL4."
   },
   {
    "ModuleName": "Empirical Asset Pricing",
-   "ModuleAcronym": "EmpAP",
-   "ModuleCode": "TBD 2026_27_S2_3",
-   "Typology": "T",
-   "SectionName": "T4",
+   "ModuleAcronym": "Emp Asset Pr",
+   "ModuleCode": "L35.2135",
+   "Typology": "TP",
+   "SectionName": "TP4",
    "StudentGroup": "MP_Fin_4",
    "Unit": "T4",
    "Classroom": "Classroom 513",
    "WeekdayName": "Tuesday",
    "StartTime": "15:30",
    "EndTime": "17:00",
-   "Week": "2027-04-12",
-   "Annotations": "T4 is paired with PL4."
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
+   "Annotations": "TP4 is paired with PL4."
   },
   {
    "ModuleName": "Empirical Asset Pricing",
-   "ModuleAcronym": "EmpAP",
-   "ModuleCode": "TBD 2026_27_S2_3",
-   "Typology": "T",
-   "SectionName": "T5",
-   "StudentGroup": "MP_Fin_5_CorpFin",
+   "ModuleAcronym": "Emp Asset Pr",
+   "ModuleCode": "L35.2135",
+   "Typology": "TP",
+   "SectionName": "TP5",
+   "StudentGroup": "MP_Man_ICF_S1,MP_Man_ICF_S2,MP_Fin_5_CorpFin",
    "Unit": "T4",
    "Classroom": "Classroom 513",
    "WeekdayName": "Thursday",
    "StartTime": "17:00",
    "EndTime": "18:30",
-   "Week": "2027-04-12",
-   "Annotations": "T5 is paired with PL5."
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
+   "Annotations": "TP5 is paired with PL5."
   },
   {
    "ModuleName": "Empirical Asset Pricing",
-   "ModuleAcronym": "EmpAP",
-   "ModuleCode": "TBD 2026_27_S2_3",
-   "Typology": "T",
-   "SectionName": "T5",
-   "StudentGroup": "MP_Fin_5_CorpFin",
+   "ModuleAcronym": "Emp Asset Pr",
+   "ModuleCode": "L35.2135",
+   "Typology": "TP",
+   "SectionName": "TP5",
+   "StudentGroup": "MP_Man_ICF_S1,MP_Man_ICF_S2,MP_Fin_5_CorpFin",
    "Unit": "T4",
    "Classroom": "Classroom 513",
    "WeekdayName": "Tuesday",
    "StartTime": "17:00",
    "EndTime": "18:30",
-   "Week": "2027-04-12",
-   "Annotations": "T5 is paired with PL5."
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
+   "Annotations": "TP5 is paired with PL5."
   },
   {
    "ModuleName": "Empirical Corporate Finance",
-   "ModuleAcronym": "ECF",
-   "ModuleCode": "TBD 2026_27_S2_1",
+   "ModuleAcronym": "Emp Corp Fin",
+   "ModuleCode": "L35.2137",
    "Typology": "PL",
    "SectionName": "PL1",
    "StudentGroup": "MP_Fin_1_PE",
@@ -1521,13 +1491,13 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Friday",
    "StartTime": "08:00",
    "EndTime": "09:30",
-   "Week": "2027-02-01",
-   "Annotations": "PL1 is paired with T1."
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
+   "Annotations": "PL1 is paired with TP1."
   },
   {
    "ModuleName": "Empirical Corporate Finance",
-   "ModuleAcronym": "ECF",
-   "ModuleCode": "TBD 2026_27_S2_1",
+   "ModuleAcronym": "Emp Corp Fin",
+   "ModuleCode": "L35.2137",
    "Typology": "PL",
    "SectionName": "PL2A",
    "StudentGroup": "MP_Fin_2_Intl_A",
@@ -1536,13 +1506,13 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "15:30",
    "EndTime": "17:00",
-   "Week": "2027-02-01",
-   "Annotations": "PL2A is paired with T2."
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
+   "Annotations": "PL2A is paired with TP2."
   },
   {
    "ModuleName": "Empirical Corporate Finance",
-   "ModuleAcronym": "ECF",
-   "ModuleCode": "TBD 2026_27_S2_1",
+   "ModuleAcronym": "Emp Corp Fin",
+   "ModuleCode": "L35.2137",
    "Typology": "PL",
    "SectionName": "PL2B",
    "StudentGroup": "MP_Fin_2_Intl_B",
@@ -1551,28 +1521,28 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "14:00",
    "EndTime": "15:30",
-   "Week": "2027-02-01",
-   "Annotations": "PL2B is paired with T2."
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
+   "Annotations": "PL2B is paired with TP2."
   },
   {
    "ModuleName": "Empirical Corporate Finance",
-   "ModuleAcronym": "ECF",
-   "ModuleCode": "TBD 2026_27_S2_1",
+   "ModuleAcronym": "Emp Corp Fin",
+   "ModuleCode": "L35.2137",
    "Typology": "PL",
    "SectionName": "PL3",
-   "StudentGroup": "MP_Fin_3_FinMkts",
+   "StudentGroup": "MP_Man_ICF_S2,MP_Fin_3_FinMkts",
    "Unit": "T3",
    "Classroom": "Classroom 514",
    "WeekdayName": "Friday",
    "StartTime": "15:30",
    "EndTime": "17:00",
-   "Week": "2027-02-01",
-   "Annotations": "PL3 is paired with T3."
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
+   "Annotations": "PL3 is paired with TP3."
   },
   {
    "ModuleName": "Empirical Corporate Finance",
-   "ModuleAcronym": "ECF",
-   "ModuleCode": "TBD 2026_27_S2_1",
+   "ModuleAcronym": "Emp Corp Fin",
+   "ModuleCode": "L35.2137",
    "Typology": "PL",
    "SectionName": "PL4",
    "StudentGroup": "MP_Fin_4",
@@ -1581,173 +1551,173 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "11:00",
    "EndTime": "12:30",
-   "Week": "2027-02-01",
-   "Annotations": "PL4 is paired with T4."
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
+   "Annotations": "PL4 is paired with TP4."
   },
   {
    "ModuleName": "Empirical Corporate Finance",
-   "ModuleAcronym": "ECF",
-   "ModuleCode": "TBD 2026_27_S2_1",
+   "ModuleAcronym": "Emp Corp Fin",
+   "ModuleCode": "L35.2137",
    "Typology": "PL",
    "SectionName": "PL5",
-   "StudentGroup": "MP_Fin_5_CorpFin",
+   "StudentGroup": "MP_Man_ICF_S1,MP_Fin_5_CorpFin",
    "Unit": "T3",
    "Classroom": "Classroom 514",
    "WeekdayName": "Friday",
    "StartTime": "14:00",
    "EndTime": "15:30",
-   "Week": "2027-02-01",
-   "Annotations": "PL5 is paired with T5."
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
+   "Annotations": "PL5 is paired with TP5."
   },
   {
    "ModuleName": "Empirical Corporate Finance",
-   "ModuleAcronym": "ECF",
-   "ModuleCode": "TBD 2026_27_S2_1",
-   "Typology": "T",
-   "SectionName": "T1",
+   "ModuleAcronym": "Emp Corp Fin",
+   "ModuleCode": "L35.2137",
+   "Typology": "TP",
+   "SectionName": "TP1",
    "StudentGroup": "MP_Fin_1_PE",
    "Unit": "T3",
    "Classroom": "Classroom 528",
    "WeekdayName": "Thursday",
    "StartTime": "08:00",
    "EndTime": "09:30",
-   "Week": "2027-02-01",
-   "Annotations": "T1 is paired with PL1."
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
+   "Annotations": "TP1 is paired with PL1."
   },
   {
    "ModuleName": "Empirical Corporate Finance",
-   "ModuleAcronym": "ECF",
-   "ModuleCode": "TBD 2026_27_S2_1",
-   "Typology": "T",
-   "SectionName": "T1",
+   "ModuleAcronym": "Emp Corp Fin",
+   "ModuleCode": "L35.2137",
+   "Typology": "TP",
+   "SectionName": "TP1",
    "StudentGroup": "MP_Fin_1_PE",
    "Unit": "T3",
    "Classroom": "Classroom 528",
    "WeekdayName": "Tuesday",
    "StartTime": "08:00",
    "EndTime": "09:30",
-   "Week": "2027-02-01",
-   "Annotations": "T1 is paired with PL1."
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
+   "Annotations": "TP1 is paired with PL1."
   },
   {
    "ModuleName": "Empirical Corporate Finance",
-   "ModuleAcronym": "ECF",
-   "ModuleCode": "TBD 2026_27_S2_1",
-   "Typology": "T",
-   "SectionName": "T2",
+   "ModuleAcronym": "Emp Corp Fin",
+   "ModuleCode": "L35.2137",
+   "Typology": "TP",
+   "SectionName": "TP2",
    "StudentGroup": "MP_Fin_2_Intl_A,MP_Fin_2_Intl_B",
    "Unit": "T3",
    "Classroom": "Classroom 514",
    "WeekdayName": "Friday",
    "StartTime": "09:30",
    "EndTime": "11:00",
-   "Week": "2027-02-01",
-   "Annotations": "T2 is paired with PL2A or PL2B, as assigned."
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
+   "Annotations": "TP2 is paired with PL2A or PL2B, as assigned."
   },
   {
    "ModuleName": "Empirical Corporate Finance",
-   "ModuleAcronym": "ECF",
-   "ModuleCode": "TBD 2026_27_S2_1",
-   "Typology": "T",
-   "SectionName": "T2",
+   "ModuleAcronym": "Emp Corp Fin",
+   "ModuleCode": "L35.2137",
+   "Typology": "TP",
+   "SectionName": "TP2",
    "StudentGroup": "MP_Fin_2_Intl_A,MP_Fin_2_Intl_B",
    "Unit": "T3",
    "Classroom": "Classroom 514",
    "WeekdayName": "Wednesday",
    "StartTime": "08:00",
    "EndTime": "09:30",
-   "Week": "2027-02-01",
-   "Annotations": "T2 is paired with PL2A or PL2B, as assigned."
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
+   "Annotations": "TP2 is paired with PL2A or PL2B, as assigned."
   },
   {
    "ModuleName": "Empirical Corporate Finance",
-   "ModuleAcronym": "ECF",
-   "ModuleCode": "TBD 2026_27_S2_1",
-   "Typology": "T",
-   "SectionName": "T3",
-   "StudentGroup": "MP_Fin_3_FinMkts",
+   "ModuleAcronym": "Emp Corp Fin",
+   "ModuleCode": "L35.2137",
+   "Typology": "TP",
+   "SectionName": "TP3",
+   "StudentGroup": "MP_Man_ICF_S2,MP_Fin_3_FinMkts",
    "Unit": "T3",
    "Classroom": "Classroom 514",
    "WeekdayName": "Thursday",
    "StartTime": "08:00",
    "EndTime": "09:30",
-   "Week": "2027-02-01",
-   "Annotations": "T3 is paired with PL3."
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
+   "Annotations": "TP3 is paired with PL3."
   },
   {
    "ModuleName": "Empirical Corporate Finance",
-   "ModuleAcronym": "ECF",
-   "ModuleCode": "TBD 2026_27_S2_1",
-   "Typology": "T",
-   "SectionName": "T3",
-   "StudentGroup": "MP_Fin_3_FinMkts",
+   "ModuleAcronym": "Emp Corp Fin",
+   "ModuleCode": "L35.2137",
+   "Typology": "TP",
+   "SectionName": "TP3",
+   "StudentGroup": "MP_Man_ICF_S2,MP_Fin_3_FinMkts",
    "Unit": "T3",
    "Classroom": "Classroom 514",
    "WeekdayName": "Tuesday",
    "StartTime": "08:00",
    "EndTime": "09:30",
-   "Week": "2027-02-01",
-   "Annotations": "T3 is paired with PL3."
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
+   "Annotations": "TP3 is paired with PL3."
   },
   {
    "ModuleName": "Empirical Corporate Finance",
-   "ModuleAcronym": "ECF",
-   "ModuleCode": "TBD 2026_27_S2_1",
-   "Typology": "T",
-   "SectionName": "T4",
+   "ModuleAcronym": "Emp Corp Fin",
+   "ModuleCode": "L35.2137",
+   "Typology": "TP",
+   "SectionName": "TP4",
    "StudentGroup": "MP_Fin_4",
    "Unit": "T3",
    "Classroom": "Classroom 514",
    "WeekdayName": "Friday",
    "StartTime": "08:00",
    "EndTime": "09:30",
-   "Week": "2027-02-01",
-   "Annotations": "T4 is paired with PL4."
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
+   "Annotations": "TP4 is paired with PL4."
   },
   {
    "ModuleName": "Empirical Corporate Finance",
-   "ModuleAcronym": "ECF",
-   "ModuleCode": "TBD 2026_27_S2_1",
-   "Typology": "T",
-   "SectionName": "T4",
+   "ModuleAcronym": "Emp Corp Fin",
+   "ModuleCode": "L35.2137",
+   "Typology": "TP",
+   "SectionName": "TP4",
    "StudentGroup": "MP_Fin_4",
    "Unit": "T3",
    "Classroom": "Classroom 514",
    "WeekdayName": "Wednesday",
    "StartTime": "09:30",
    "EndTime": "11:00",
-   "Week": "2027-02-01",
-   "Annotations": "T4 is paired with PL4."
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
+   "Annotations": "TP4 is paired with PL4."
   },
   {
    "ModuleName": "Empirical Corporate Finance",
-   "ModuleAcronym": "ECF",
-   "ModuleCode": "TBD 2026_27_S2_1",
-   "Typology": "T",
-   "SectionName": "T5",
-   "StudentGroup": "MP_Fin_5_CorpFin",
+   "ModuleAcronym": "Emp Corp Fin",
+   "ModuleCode": "L35.2137",
+   "Typology": "TP",
+   "SectionName": "TP5",
+   "StudentGroup": "MP_Man_ICF_S1,MP_Fin_5_CorpFin",
    "Unit": "T3",
    "Classroom": "Classroom 514",
    "WeekdayName": "Thursday",
    "StartTime": "09:30",
    "EndTime": "11:00",
-   "Week": "2027-02-01",
-   "Annotations": "T5 is paired with PL5."
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
+   "Annotations": "TP5 is paired with PL5."
   },
   {
    "ModuleName": "Empirical Corporate Finance",
-   "ModuleAcronym": "ECF",
-   "ModuleCode": "TBD 2026_27_S2_1",
-   "Typology": "T",
-   "SectionName": "T5",
-   "StudentGroup": "MP_Fin_5_CorpFin",
+   "ModuleAcronym": "Emp Corp Fin",
+   "ModuleCode": "L35.2137",
+   "Typology": "TP",
+   "SectionName": "TP5",
+   "StudentGroup": "MP_Man_ICF_S1,MP_Fin_5_CorpFin",
    "Unit": "T3",
    "Classroom": "Classroom 514",
    "WeekdayName": "Tuesday",
    "StartTime": "09:30",
    "EndTime": "11:00",
-   "Week": "2027-02-01",
-   "Annotations": "T5 is paired with PL5."
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
+   "Annotations": "TP5 is paired with PL5."
   },
   {
    "ModuleName": "Entrepreneurial Finance",
@@ -1761,7 +1731,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Friday",
    "StartTime": "15:30",
    "EndTime": "17:00",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -1776,7 +1746,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Wednesday",
    "StartTime": "14:00",
    "EndTime": "15:30",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -1791,7 +1761,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Friday",
    "StartTime": "17:00",
    "EndTime": "18:30",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -1806,12 +1776,12 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Wednesday",
    "StartTime": "15:30",
    "EndTime": "17:00",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
    "ModuleName": "Entrepreneurship Through Acquisition",
-   "ModuleAcronym": "EthroughA",
+   "ModuleAcronym": "Entrep Thru Acq",
    "ModuleCode": "L35.2174",
    "Typology": "TP",
    "SectionName": "TP1",
@@ -1821,12 +1791,12 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "17:00",
    "EndTime": "18:30",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
    "ModuleName": "Entrepreneurship Through Acquisition",
-   "ModuleAcronym": "EthroughA",
+   "ModuleAcronym": "Entrep Thru Acq",
    "ModuleCode": "L35.2174",
    "Typology": "TP",
    "SectionName": "TP1",
@@ -1836,7 +1806,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Tuesday",
    "StartTime": "17:00",
    "EndTime": "18:30",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -1851,7 +1821,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "14:00",
    "EndTime": "15:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -1866,7 +1836,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Tuesday",
    "StartTime": "14:00",
    "EndTime": "15:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -1881,7 +1851,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Monday",
    "StartTime": "12:30",
    "EndTime": "14:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -1896,7 +1866,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Wednesday",
    "StartTime": "09:30",
    "EndTime": "11:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -1911,7 +1881,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Monday",
    "StartTime": "11:00",
    "EndTime": "12:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -1926,7 +1896,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Wednesday",
    "StartTime": "11:00",
    "EndTime": "12:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -1941,7 +1911,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "11:00",
    "EndTime": "12:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -1956,7 +1926,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Tuesday",
    "StartTime": "11:00",
    "EndTime": "12:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -1971,7 +1941,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "12:30",
    "EndTime": "14:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -1986,7 +1956,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Tuesday",
    "StartTime": "17:00",
    "EndTime": "18:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -2001,7 +1971,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "15:30",
    "EndTime": "17:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -2016,7 +1986,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Tuesday",
    "StartTime": "15:30",
    "EndTime": "17:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -2031,7 +2001,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Wednesday",
    "StartTime": "09:30",
    "EndTime": "11:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -2046,7 +2016,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Tuesday",
    "StartTime": "18:30",
    "EndTime": "20:00",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -2061,12 +2031,12 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Wednesday",
    "StartTime": "12:30",
    "EndTime": "14:00",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
    "ModuleName": "Financial Decision-Making in a Business Context",
-   "ModuleAcronym": "Fin Dec M Bus C",
+   "ModuleAcronym": "Fin Decision Mkg",
    "ModuleCode": "L35.1221",
    "Typology": "TP",
    "SectionName": "TP1",
@@ -2076,12 +2046,12 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "09:30",
    "EndTime": "11:00",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
    "ModuleName": "Financial Decision-Making in a Business Context",
-   "ModuleAcronym": "Fin Dec M Bus C",
+   "ModuleAcronym": "Fin Decision Mkg",
    "ModuleCode": "L35.1221",
    "Typology": "TP",
    "SectionName": "TP1",
@@ -2091,12 +2061,12 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Tuesday",
    "StartTime": "09:30",
    "EndTime": "11:00",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
    "ModuleName": "Financial Decision-Making in a Business Context",
-   "ModuleAcronym": "Fin Dec M Bus C",
+   "ModuleAcronym": "Fin Decision Mkg",
    "ModuleCode": "L35.1221",
    "Typology": "TP",
    "SectionName": "TP1",
@@ -2106,12 +2076,12 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Monday",
    "StartTime": "14:00",
    "EndTime": "15:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
    "ModuleName": "Financial Decision-Making in a Business Context",
-   "ModuleAcronym": "Fin Dec M Bus C",
+   "ModuleAcronym": "Fin Decision Mkg",
    "ModuleCode": "L35.1221",
    "Typology": "TP",
    "SectionName": "TP1",
@@ -2121,12 +2091,12 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Wednesday",
    "StartTime": "12:30",
    "EndTime": "14:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
    "ModuleName": "Financial Decision-Making in a Business Context",
-   "ModuleAcronym": "Fin Dec M Bus C",
+   "ModuleAcronym": "Fin Decision Mkg",
    "ModuleCode": "L35.1221",
    "Typology": "TP",
    "SectionName": "TP2",
@@ -2136,12 +2106,12 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "11:00",
    "EndTime": "12:30",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
    "ModuleName": "Financial Decision-Making in a Business Context",
-   "ModuleAcronym": "Fin Dec M Bus C",
+   "ModuleAcronym": "Fin Decision Mkg",
    "ModuleCode": "L35.1221",
    "Typology": "TP",
    "SectionName": "TP2",
@@ -2151,12 +2121,12 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Tuesday",
    "StartTime": "11:00",
    "EndTime": "12:30",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
    "ModuleName": "Financial Decision-Making in a Business Context",
-   "ModuleAcronym": "Fin Dec M Bus C",
+   "ModuleAcronym": "Fin Decision Mkg",
    "ModuleCode": "L35.1221",
    "Typology": "TP",
    "SectionName": "TP3",
@@ -2166,12 +2136,12 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "14:00",
    "EndTime": "15:30",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
    "ModuleName": "Financial Decision-Making in a Business Context",
-   "ModuleAcronym": "Fin Dec M Bus C",
+   "ModuleAcronym": "Fin Decision Mkg",
    "ModuleCode": "L35.1221",
    "Typology": "TP",
    "SectionName": "TP3",
@@ -2181,12 +2151,12 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Tuesday",
    "StartTime": "14:00",
    "EndTime": "15:30",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
    "ModuleName": "Financial Decision-Making in a Business Context",
-   "ModuleAcronym": "Fin Dec M Bus C",
+   "ModuleAcronym": "Fin Decision Mkg",
    "ModuleCode": "L35.1221",
    "Typology": "TP",
    "SectionName": "TP4",
@@ -2196,12 +2166,12 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Friday",
    "StartTime": "09:30",
    "EndTime": "11:00",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
    "ModuleName": "Financial Decision-Making in a Business Context",
-   "ModuleAcronym": "Fin Dec M Bus C",
+   "ModuleAcronym": "Fin Decision Mkg",
    "ModuleCode": "L35.1221",
    "Typology": "TP",
    "SectionName": "TP4",
@@ -2211,12 +2181,12 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Wednesday",
    "StartTime": "09:30",
    "EndTime": "11:00",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
    "ModuleName": "Financial Decision-Making in a Business Context",
-   "ModuleAcronym": "Fin Dec M Bus C",
+   "ModuleAcronym": "Fin Decision Mkg",
    "ModuleCode": "L35.1221",
    "Typology": "TP",
    "SectionName": "TP5",
@@ -2226,12 +2196,12 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Friday",
    "StartTime": "11:00",
    "EndTime": "12:30",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
    "ModuleName": "Financial Decision-Making in a Business Context",
-   "ModuleAcronym": "Fin Dec M Bus C",
+   "ModuleAcronym": "Fin Decision Mkg",
    "ModuleCode": "L35.1221",
    "Typology": "TP",
    "SectionName": "TP5",
@@ -2241,12 +2211,12 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Wednesday",
    "StartTime": "11:00",
    "EndTime": "12:30",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
    "ModuleName": "Financial Decision-Making in a Business Context",
-   "ModuleAcronym": "Fin Dec M Bus C",
+   "ModuleAcronym": "Fin Decision Mkg",
    "ModuleCode": "L35.1221",
    "Typology": "TP",
    "SectionName": "TP6",
@@ -2256,12 +2226,12 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Friday",
    "StartTime": "14:00",
    "EndTime": "15:30",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
    "ModuleName": "Financial Decision-Making in a Business Context",
-   "ModuleAcronym": "Fin Dec M Bus C",
+   "ModuleAcronym": "Fin Decision Mkg",
    "ModuleCode": "L35.1221",
    "Typology": "TP",
    "SectionName": "TP6",
@@ -2271,7 +2241,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Wednesday",
    "StartTime": "14:00",
    "EndTime": "15:30",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -2286,7 +2256,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "12:30",
    "EndTime": "14:00",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -2301,7 +2271,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Tuesday",
    "StartTime": "15:30",
    "EndTime": "17:00",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -2316,7 +2286,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Friday",
    "StartTime": "09:30",
    "EndTime": "11:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -2331,7 +2301,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Tuesday",
    "StartTime": "09:30",
    "EndTime": "11:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -2346,7 +2316,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Friday",
    "StartTime": "11:00",
    "EndTime": "12:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -2361,7 +2331,22 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Tuesday",
    "StartTime": "11:00",
    "EndTime": "12:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
+   "Annotations": ""
+  },
+  {
+   "ModuleName": "French Language Course | level A1",
+   "ModuleAcronym": "French A1",
+   "ModuleCode": "L35.1974",
+   "Typology": "TP",
+   "SectionName": "TP1",
+   "StudentGroup": "ELEC_MSC_MAN",
+   "Unit": "S2",
+   "Classroom": "Classroom 507",
+   "WeekdayName": "Friday",
+   "StartTime": "08:00",
+   "EndTime": "09:30",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -2373,45 +2358,30 @@ window.SCHEDULE_DATA = {
    "StudentGroup": "ELEC_MSC_MAN",
    "Unit": "S2",
    "Classroom": "Classroom 518",
-   "WeekdayName": "Friday",
-   "StartTime": "17:00",
-   "EndTime": "18:30",
-   "Week": "2027-02-01,2027-04-12",
-   "Annotations": ""
-  },
-  {
-   "ModuleName": "French Language Course | level A1",
-   "ModuleAcronym": "French A1",
-   "ModuleCode": "L35.1974",
-   "Typology": "TP",
-   "SectionName": "TP1",
-   "StudentGroup": "ELEC_MSC_MAN",
-   "Unit": "S2",
-   "Classroom": "Classroom 507",
-   "WeekdayName": "Friday",
-   "StartTime": "18:30",
-   "EndTime": "20:00",
-   "Week": "2027-02-01,2027-04-12",
-   "Annotations": ""
-  },
-  {
-   "ModuleName": "French Language Course | level A1",
-   "ModuleAcronym": "French A1",
-   "ModuleCode": "L35.1974",
-   "Typology": "TP",
-   "SectionName": "TP1",
-   "StudentGroup": "ELEC_MSC_MAN",
-   "Unit": "S2",
-   "Classroom": "Classroom 507",
-   "WeekdayName": "Thursday",
+   "WeekdayName": "Tuesday",
    "StartTime": "08:00",
    "EndTime": "09:30",
-   "Week": "2027-02-01,2027-04-12",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
+   "Annotations": ""
+  },
+  {
+   "ModuleName": "French Language Course | level A1",
+   "ModuleAcronym": "French A1",
+   "ModuleCode": "L35.1974",
+   "Typology": "TP",
+   "SectionName": "TP1",
+   "StudentGroup": "ELEC_MSC_MAN",
+   "Unit": "S2",
+   "Classroom": "Classroom 507",
+   "WeekdayName": "Wednesday",
+   "StartTime": "08:00",
+   "EndTime": "09:30",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
    "ModuleName": "Fund Selection and Wealth Management",
-   "ModuleAcronym": "FSWM",
+   "ModuleAcronym": "Fund Sel Wealth",
    "ModuleCode": "L35.2175",
    "Typology": "TP",
    "SectionName": "TP1",
@@ -2421,12 +2391,12 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Monday",
    "StartTime": "09:30",
    "EndTime": "11:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
    "ModuleName": "Fund Selection and Wealth Management",
-   "ModuleAcronym": "FSWM",
+   "ModuleAcronym": "Fund Sel Wealth",
    "ModuleCode": "L35.2175",
    "Typology": "TP",
    "SectionName": "TP1",
@@ -2436,7 +2406,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Wednesday",
    "StartTime": "12:30",
    "EndTime": "14:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -2448,10 +2418,10 @@ window.SCHEDULE_DATA = {
    "StudentGroup": "MSc_Bus_Analytics_S1",
    "Unit": "T3",
    "Classroom": "Classroom 527",
-   "WeekdayName": "Friday",
-   "StartTime": "11:00",
-   "EndTime": "12:30",
-   "Week": "2027-02-01",
+   "WeekdayName": "Thursday",
+   "StartTime": "14:00",
+   "EndTime": "15:30",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -2464,9 +2434,9 @@ window.SCHEDULE_DATA = {
    "Unit": "T3",
    "Classroom": "Classroom 527",
    "WeekdayName": "Tuesday",
-   "StartTime": "15:30",
-   "EndTime": "17:00",
-   "Week": "2027-02-01",
+   "StartTime": "14:00",
+   "EndTime": "15:30",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -2481,7 +2451,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "15:30",
    "EndTime": "17:00",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -2496,7 +2466,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Wednesday",
    "StartTime": "15:30",
    "EndTime": "17:00",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -2511,7 +2481,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "14:00",
    "EndTime": "15:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -2526,7 +2496,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Tuesday",
    "StartTime": "14:00",
    "EndTime": "15:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -2541,7 +2511,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Monday",
    "StartTime": "09:30",
    "EndTime": "11:00",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -2556,7 +2526,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "09:30",
    "EndTime": "11:00",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -2571,7 +2541,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "08:00",
    "EndTime": "09:30",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -2586,7 +2556,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Wednesday",
    "StartTime": "08:00",
    "EndTime": "09:30",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -2601,7 +2571,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Friday",
    "StartTime": "14:00",
    "EndTime": "17:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -2616,7 +2586,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Wednesday",
    "StartTime": "17:00",
    "EndTime": "20:00",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -2631,7 +2601,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "14:00",
    "EndTime": "15:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -2646,13 +2616,13 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Tuesday",
    "StartTime": "11:00",
    "EndTime": "12:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
    "ModuleName": "Infrastructure Investing in an International Context",
-   "ModuleAcronym": "Infrastr",
-   "ModuleCode": "TBD 2025_26_S2_7",
+   "ModuleAcronym": "Infra Investing",
+   "ModuleCode": "L35.2112",
    "Typology": "TP",
    "SectionName": "TP1",
    "StudentGroup": "ELEC_MSC_FIN",
@@ -2661,13 +2631,13 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "17:00",
    "EndTime": "18:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
    "ModuleName": "Infrastructure Investing in an International Context",
-   "ModuleAcronym": "Infrastr",
-   "ModuleCode": "TBD 2025_26_S2_7",
+   "ModuleAcronym": "Infra Investing",
+   "ModuleCode": "L35.2112",
    "Typology": "TP",
    "SectionName": "TP1",
    "StudentGroup": "ELEC_MSC_FIN",
@@ -2676,7 +2646,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Tuesday",
    "StartTime": "18:30",
    "EndTime": "20:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -2691,7 +2661,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "14:00",
    "EndTime": "15:30",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -2706,7 +2676,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Tuesday",
    "StartTime": "14:00",
    "EndTime": "15:30",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -2721,7 +2691,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "15:30",
    "EndTime": "17:00",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -2736,7 +2706,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Tuesday",
    "StartTime": "15:30",
    "EndTime": "17:00",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -2751,7 +2721,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Friday",
    "StartTime": "15:30",
    "EndTime": "17:00",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -2766,7 +2736,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Wednesday",
    "StartTime": "14:00",
    "EndTime": "15:30",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -2781,7 +2751,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Monday",
    "StartTime": "08:00",
    "EndTime": "09:30",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -2796,7 +2766,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "08:00",
    "EndTime": "09:30",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -2811,7 +2781,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "09:30",
    "EndTime": "11:00",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -2826,7 +2796,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Tuesday",
    "StartTime": "09:30",
    "EndTime": "11:00",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -2841,7 +2811,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Friday",
    "StartTime": "11:00",
    "EndTime": "12:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -2856,7 +2826,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Monday",
    "StartTime": "14:00",
    "EndTime": "15:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -2871,7 +2841,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Friday",
    "StartTime": "17:00",
    "EndTime": "20:00",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -2886,7 +2856,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Friday",
    "StartTime": "14:00",
    "EndTime": "15:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -2901,7 +2871,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Wednesday",
    "StartTime": "15:30",
    "EndTime": "17:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -2916,7 +2886,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "11:00",
    "EndTime": "12:30",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -2931,7 +2901,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Tuesday",
    "StartTime": "11:00",
    "EndTime": "12:30",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -2946,7 +2916,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Friday",
    "StartTime": "09:30",
    "EndTime": "11:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -2961,7 +2931,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "11:00",
    "EndTime": "12:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -2976,7 +2946,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Monday",
    "StartTime": "09:30",
    "EndTime": "11:00",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -2991,7 +2961,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Wednesday",
    "StartTime": "09:30",
    "EndTime": "11:00",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -3006,7 +2976,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Wednesday",
    "StartTime": "14:00",
    "EndTime": "17:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -3021,7 +2991,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Friday",
    "StartTime": "14:00",
    "EndTime": "15:30",
-   "Week": "2027-02-01,2027-04-12",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -3036,7 +3006,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Wednesday",
    "StartTime": "14:00",
    "EndTime": "15:30",
-   "Week": "2027-02-01,2027-04-12",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -3051,7 +3021,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Friday",
    "StartTime": "14:00",
    "EndTime": "15:30",
-   "Week": "2027-02-01,2027-04-12",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -3066,7 +3036,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Friday",
    "StartTime": "15:30",
    "EndTime": "17:00",
-   "Week": "2027-02-01,2027-04-12",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -3081,7 +3051,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "12:30",
    "EndTime": "14:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -3096,7 +3066,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Wednesday",
    "StartTime": "11:00",
    "EndTime": "12:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -3111,7 +3081,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "11:00",
    "EndTime": "12:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -3126,7 +3096,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Wednesday",
    "StartTime": "12:30",
    "EndTime": "14:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -3141,7 +3111,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Friday",
    "StartTime": "17:00",
    "EndTime": "18:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -3156,7 +3126,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Wednesday",
    "StartTime": "15:30",
    "EndTime": "17:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -3171,7 +3141,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Monday",
    "StartTime": "12:30",
    "EndTime": "14:00",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -3186,7 +3156,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Wednesday",
    "StartTime": "12:30",
    "EndTime": "14:00",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -3201,7 +3171,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "11:00",
    "EndTime": "12:30",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -3214,9 +3184,9 @@ window.SCHEDULE_DATA = {
    "Unit": "T3",
    "Classroom": "Classroom 514",
    "WeekdayName": "Tuesday",
-   "StartTime": "11:00",
-   "EndTime": "12:30",
-   "Week": "2027-02-01",
+   "StartTime": "09:30",
+   "EndTime": "11:00",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -3231,7 +3201,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "14:00",
    "EndTime": "15:30",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -3244,9 +3214,9 @@ window.SCHEDULE_DATA = {
    "Unit": "T3",
    "Classroom": "Classroom 514",
    "WeekdayName": "Tuesday",
-   "StartTime": "14:00",
-   "EndTime": "15:30",
-   "Week": "2027-02-01",
+   "StartTime": "11:00",
+   "EndTime": "12:30",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -3255,13 +3225,13 @@ window.SCHEDULE_DATA = {
    "ModuleCode": "L35.1387",
    "Typology": "TP",
    "SectionName": "TP1",
-   "StudentGroup": "MP_Man_SEI_S3_PA,MP_Man_SMkt_S3,MP_Man_IMkt_S2,MP_Man_IEI_S2_PA,MP_Man_ISC_S3_PA,MP_Man_ICF_S2",
+   "StudentGroup": "ELEC_MSC_MAN",
    "Unit": "T3",
    "Classroom": "Classroom 525",
    "WeekdayName": "Monday",
    "StartTime": "11:00",
    "EndTime": "12:30",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -3270,13 +3240,13 @@ window.SCHEDULE_DATA = {
    "ModuleCode": "L35.1387",
    "Typology": "TP",
    "SectionName": "TP1",
-   "StudentGroup": "MP_Man_SEI_S3_PA,MP_Man_SMkt_S3,MP_Man_IMkt_S2,MP_Man_IEI_S2_PA,MP_Man_ISC_S3_PA,MP_Man_ICF_S2",
+   "StudentGroup": "ELEC_MSC_MAN",
    "Unit": "T3",
    "Classroom": "Classroom 526",
    "WeekdayName": "Wednesday",
    "StartTime": "11:00",
    "EndTime": "12:30",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -3291,7 +3261,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Monday",
    "StartTime": "11:00",
    "EndTime": "12:30",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -3300,13 +3270,13 @@ window.SCHEDULE_DATA = {
    "ModuleCode": "L35.1489",
    "Typology": "TP",
    "SectionName": "TP2",
-   "StudentGroup": "ELEC_MSC_MAN,MSc_Bus_S2",
+   "StudentGroup": "ELEC_MSC_MAN",
    "Unit": "T3",
    "Classroom": "Classroom 514",
    "WeekdayName": "Tuesday",
-   "StartTime": "09:30",
-   "EndTime": "11:00",
-   "Week": "2027-02-01",
+   "StartTime": "11:00",
+   "EndTime": "12:30",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -3315,13 +3285,13 @@ window.SCHEDULE_DATA = {
    "ModuleCode": "L35.1489",
    "Typology": "TP",
    "SectionName": "TP3",
-   "StudentGroup": "ELEC_MSC_MAN",
+   "StudentGroup": "ELEC_MSC_MAN,MSc_Bus_S2",
    "Unit": "T3",
    "Classroom": "Classroom 514",
    "WeekdayName": "Tuesday",
-   "StartTime": "11:00",
-   "EndTime": "12:30",
-   "Week": "2027-02-01",
+   "StartTime": "14:00",
+   "EndTime": "15:30",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -3336,7 +3306,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Wednesday",
    "StartTime": "17:00",
    "EndTime": "20:00",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -3345,13 +3315,13 @@ window.SCHEDULE_DATA = {
    "ModuleCode": "L35.1575",
    "Typology": "TP",
    "SectionName": "TP1",
-   "StudentGroup": "MP_Man_IMkt_S1,MP_Man_IMkt_S2,MP_Man_ISC_S1_PA",
+   "StudentGroup": "MP_Man_IMkt_S1,MP_Man_IMkt_S2,MP_Man_ICF_S1",
    "Unit": "T4",
    "Classroom": "Auditorium 521-A",
    "WeekdayName": "Thursday",
    "StartTime": "15:30",
    "EndTime": "17:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -3360,13 +3330,13 @@ window.SCHEDULE_DATA = {
    "ModuleCode": "L35.1575",
    "Typology": "TP",
    "SectionName": "TP1",
-   "StudentGroup": "MP_Man_IMkt_S1,MP_Man_IMkt_S2,MP_Man_ISC_S1_PA",
+   "StudentGroup": "MP_Man_IMkt_S1,MP_Man_IMkt_S2,MP_Man_ICF_S1",
    "Unit": "T4",
    "Classroom": "Classroom 517",
    "WeekdayName": "Tuesday",
    "StartTime": "15:30",
    "EndTime": "17:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -3375,13 +3345,13 @@ window.SCHEDULE_DATA = {
    "ModuleCode": "L35.1575",
    "Typology": "TP",
    "SectionName": "TP2",
-   "StudentGroup": "MP_Man_IEI_S1_PA,MP_Man_ISC_S2_PA,MP_Man_ICF_S1",
+   "StudentGroup": "MP_Man_IEI_S1_PA,MP_Man_ISC_S1_PA,MP_Man_ISC_S2_PA",
    "Unit": "T4",
    "Classroom": "Auditorium 521-B",
    "WeekdayName": "Thursday",
    "StartTime": "17:00",
    "EndTime": "18:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -3390,13 +3360,13 @@ window.SCHEDULE_DATA = {
    "ModuleCode": "L35.1575",
    "Typology": "TP",
    "SectionName": "TP2",
-   "StudentGroup": "MP_Man_IEI_S1_PA,MP_Man_ISC_S2_PA,MP_Man_ICF_S1",
+   "StudentGroup": "MP_Man_IEI_S1_PA,MP_Man_ISC_S1_PA,MP_Man_ISC_S2_PA",
    "Unit": "T4",
    "Classroom": "Classroom 514",
    "WeekdayName": "Tuesday",
    "StartTime": "17:00",
    "EndTime": "18:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -3405,13 +3375,13 @@ window.SCHEDULE_DATA = {
    "ModuleCode": "L35.1575",
    "Typology": "TP",
    "SectionName": "TP3",
-   "StudentGroup": "MP_Man_IEI_S1_PA,MP_Man_IEI_S2_PA,MP_Man_ISC_S1_PA,MP_Man_ICF_S1,MP_Man_ISC_S3_PA,MP_Man_ICF_S2",
+   "StudentGroup": "MP_Man_IEI_S1_PA,MP_Man_IEI_S2_PA,MP_Man_ISC_S3_PA,MP_Man_ICF_S2",
    "Unit": "T4",
    "Classroom": "Classroom 517",
    "WeekdayName": "Monday",
    "StartTime": "11:00",
    "EndTime": "12:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -3420,13 +3390,13 @@ window.SCHEDULE_DATA = {
    "ModuleCode": "L35.1575",
    "Typology": "TP",
    "SectionName": "TP3",
-   "StudentGroup": "MP_Man_IEI_S1_PA,MP_Man_IEI_S2_PA,MP_Man_ISC_S1_PA,MP_Man_ICF_S1,MP_Man_ISC_S3_PA,MP_Man_ICF_S2",
+   "StudentGroup": "MP_Man_IEI_S1_PA,MP_Man_IEI_S2_PA,MP_Man_ISC_S3_PA,MP_Man_ICF_S2",
    "Unit": "T4",
    "Classroom": "Classroom 514",
    "WeekdayName": "Wednesday",
    "StartTime": "11:00",
    "EndTime": "12:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -3441,7 +3411,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "08:00",
    "EndTime": "09:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -3456,7 +3426,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Tuesday",
    "StartTime": "08:00",
    "EndTime": "09:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -3469,9 +3439,9 @@ window.SCHEDULE_DATA = {
    "Unit": "T3",
    "Classroom": "Classroom 517",
    "WeekdayName": "Thursday",
-   "StartTime": "14:00",
-   "EndTime": "15:30",
-   "Week": "2027-02-01",
+   "StartTime": "15:30",
+   "EndTime": "17:00",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -3484,9 +3454,9 @@ window.SCHEDULE_DATA = {
    "Unit": "T3",
    "Classroom": "Classroom 518",
    "WeekdayName": "Tuesday",
-   "StartTime": "14:00",
-   "EndTime": "15:30",
-   "Week": "2027-02-01",
+   "StartTime": "15:30",
+   "EndTime": "17:00",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -3501,7 +3471,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Friday",
    "StartTime": "14:00",
    "EndTime": "15:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -3516,7 +3486,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Wednesday",
    "StartTime": "09:30",
    "EndTime": "11:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -3531,7 +3501,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Friday",
    "StartTime": "15:30",
    "EndTime": "17:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -3546,7 +3516,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Wednesday",
    "StartTime": "11:00",
    "EndTime": "12:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -3561,7 +3531,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Friday",
    "StartTime": "14:00",
    "EndTime": "15:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -3576,7 +3546,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "15:30",
    "EndTime": "17:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -3591,7 +3561,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Wednesday",
    "StartTime": "15:30",
    "EndTime": "17:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -3606,7 +3576,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Tuesday",
    "StartTime": "14:00",
    "EndTime": "17:00",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -3615,13 +3585,13 @@ window.SCHEDULE_DATA = {
    "ModuleCode": "L35.1240",
    "Typology": "TP",
    "SectionName": "TP1",
-   "StudentGroup": "MP_Man_SEI_S2_PA,MP_Man_IEI_S1_PA,MP_Man_IEI_S2_PA,MP_Man_ISC_S1_PA,MP_Man_ICF_S1,MP_Man_ISC_S3_PA,MP_Man_ICF_S2",
+   "StudentGroup": "MP_Man_IEI_S2_PA,ELEC_MSC_MAN,MP_Man_ISC_S3_PA,MP_Man_ICF_S2",
    "Unit": "T4",
    "Classroom": "Classroom 514",
    "WeekdayName": "Monday",
    "StartTime": "09:30",
    "EndTime": "11:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -3630,13 +3600,13 @@ window.SCHEDULE_DATA = {
    "ModuleCode": "L35.1240",
    "Typology": "TP",
    "SectionName": "TP1",
-   "StudentGroup": "MP_Man_SEI_S2_PA,MP_Man_IEI_S1_PA,MP_Man_IEI_S2_PA,MP_Man_ISC_S1_PA,MP_Man_ICF_S1,MP_Man_ISC_S3_PA,MP_Man_ICF_S2",
+   "StudentGroup": "MP_Man_IEI_S2_PA,ELEC_MSC_MAN,MP_Man_ISC_S3_PA,MP_Man_ICF_S2",
    "Unit": "T4",
    "Classroom": "Auditorium 512-B",
    "WeekdayName": "Wednesday",
    "StartTime": "09:30",
    "EndTime": "11:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -3645,13 +3615,13 @@ window.SCHEDULE_DATA = {
    "ModuleCode": "L35.1240",
    "Typology": "TP",
    "SectionName": "TP2",
-   "StudentGroup": "MP_Man_SEI_S3_PA,MSc_Bus_S1",
+   "StudentGroup": "MSc_Bus_S1,ELEC_MSC_MAN",
    "Unit": "T4",
    "Classroom": "Classroom 516",
    "WeekdayName": "Monday",
    "StartTime": "11:00",
    "EndTime": "12:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -3660,13 +3630,13 @@ window.SCHEDULE_DATA = {
    "ModuleCode": "L35.1240",
    "Typology": "TP",
    "SectionName": "TP2",
-   "StudentGroup": "MP_Man_SEI_S3_PA,MSc_Bus_S1",
+   "StudentGroup": "MSc_Bus_S1,ELEC_MSC_MAN",
    "Unit": "T4",
    "Classroom": "Auditorium 512-B",
    "WeekdayName": "Wednesday",
    "StartTime": "11:00",
    "EndTime": "12:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -3675,13 +3645,13 @@ window.SCHEDULE_DATA = {
    "ModuleCode": "L35.1240",
    "Typology": "TP",
    "SectionName": "TP3",
-   "StudentGroup": "MP_Man_SMkt_S2,MP_Man_IMkt_S1,MP_Man_IMkt_S2,MSc_Bus_S2",
+   "StudentGroup": "MP_Man_IMkt_S2,ELEC_MSC_MAN,MSc_Bus_S2",
    "Unit": "T4",
    "Classroom": "Auditorium 512-B",
    "WeekdayName": "Thursday",
    "StartTime": "11:00",
    "EndTime": "12:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -3690,13 +3660,13 @@ window.SCHEDULE_DATA = {
    "ModuleCode": "L35.1240",
    "Typology": "TP",
    "SectionName": "TP3",
-   "StudentGroup": "MP_Man_SMkt_S2,MP_Man_IMkt_S1,MP_Man_IMkt_S2,MSc_Bus_S2",
+   "StudentGroup": "MP_Man_IMkt_S2,ELEC_MSC_MAN,MSc_Bus_S2",
    "Unit": "T4",
    "Classroom": "Classroom 513",
    "WeekdayName": "Tuesday",
    "StartTime": "11:00",
    "EndTime": "12:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -3705,13 +3675,13 @@ window.SCHEDULE_DATA = {
    "ModuleCode": "L35.1240",
    "Typology": "TP",
    "SectionName": "TP4",
-   "StudentGroup": "MP_Man_SEI_S3_PA,MP_Man_SMkt_S3,MSc_Bus_S1",
+   "StudentGroup": "ELEC_MSC_MAN",
    "Unit": "T4",
    "Classroom": "Classroom 514",
    "WeekdayName": "Thursday",
    "StartTime": "14:00",
    "EndTime": "15:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -3720,13 +3690,13 @@ window.SCHEDULE_DATA = {
    "ModuleCode": "L35.1240",
    "Typology": "TP",
    "SectionName": "TP4",
-   "StudentGroup": "MP_Man_SEI_S3_PA,MP_Man_SMkt_S3,MSc_Bus_S1",
+   "StudentGroup": "ELEC_MSC_MAN",
    "Unit": "T4",
    "Classroom": "Classroom 514",
    "WeekdayName": "Tuesday",
    "StartTime": "14:00",
    "EndTime": "15:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -3741,7 +3711,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "14:00",
    "EndTime": "15:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -3756,12 +3726,12 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Wednesday",
    "StartTime": "14:00",
    "EndTime": "15:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
    "ModuleName": "Portuguese Extensive Course | level A1",
-   "ModuleAcronym": "PT Extensive A1",
+   "ModuleAcronym": "Portuguese Ext A1",
    "ModuleCode": "L35.1346",
    "Typology": "TP",
    "SectionName": "TP1",
@@ -3769,14 +3739,14 @@ window.SCHEDULE_DATA = {
    "Unit": "S2",
    "Classroom": "Classroom 507",
    "WeekdayName": "Monday",
-   "StartTime": "12:30",
-   "EndTime": "14:00",
-   "Week": "2027-02-01,2027-04-12",
+   "StartTime": "08:00",
+   "EndTime": "09:30",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
    "ModuleName": "Portuguese Extensive Course | level A1",
-   "ModuleAcronym": "PT Extensive A1",
+   "ModuleAcronym": "Portuguese Ext A1",
    "ModuleCode": "L35.1346",
    "Typology": "TP",
    "SectionName": "TP1",
@@ -3784,29 +3754,29 @@ window.SCHEDULE_DATA = {
    "Unit": "S2",
    "Classroom": "Auditorium 522-A",
    "WeekdayName": "Thursday",
-   "StartTime": "18:30",
-   "EndTime": "20:00",
-   "Week": "2027-02-01,2027-04-12",
+   "StartTime": "08:00",
+   "EndTime": "09:30",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
    "ModuleName": "Portuguese Extensive Course | level A1",
-   "ModuleAcronym": "PT Extensive A1",
+   "ModuleAcronym": "Portuguese Ext A1",
    "ModuleCode": "L35.1346",
    "Typology": "TP",
    "SectionName": "TP1",
    "StudentGroup": "ELEC_MSC_MAN",
    "Unit": "S2",
    "Classroom": "Classroom 507",
-   "WeekdayName": "Tuesday",
-   "StartTime": "18:30",
-   "EndTime": "20:00",
-   "Week": "2027-02-01,2027-04-12",
+   "WeekdayName": "Wednesday",
+   "StartTime": "08:00",
+   "EndTime": "09:30",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
    "ModuleName": "Portuguese Extensive Course | level A2",
-   "ModuleAcronym": "PT Extensive A2",
+   "ModuleAcronym": "Portuguese Ext A2",
    "ModuleCode": "L35.1347",
    "Typology": "TP",
    "SectionName": "TP1",
@@ -3814,14 +3784,14 @@ window.SCHEDULE_DATA = {
    "Unit": "S2",
    "Classroom": "Classroom 528",
    "WeekdayName": "Monday",
-   "StartTime": "12:30",
-   "EndTime": "14:00",
-   "Week": "2027-02-01,2027-04-12",
+   "StartTime": "08:00",
+   "EndTime": "09:30",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
    "ModuleName": "Portuguese Extensive Course | level A2",
-   "ModuleAcronym": "PT Extensive A2",
+   "ModuleAcronym": "Portuguese Ext A2",
    "ModuleCode": "L35.1347",
    "Typology": "TP",
    "SectionName": "TP1",
@@ -3829,29 +3799,29 @@ window.SCHEDULE_DATA = {
    "Unit": "S2",
    "Classroom": "Classroom 527",
    "WeekdayName": "Thursday",
-   "StartTime": "18:30",
-   "EndTime": "20:00",
-   "Week": "2027-02-01,2027-04-12",
+   "StartTime": "08:00",
+   "EndTime": "09:30",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
    "ModuleName": "Portuguese Extensive Course | level A2",
-   "ModuleAcronym": "PT Extensive A2",
+   "ModuleAcronym": "Portuguese Ext A2",
    "ModuleCode": "L35.1347",
    "Typology": "TP",
    "SectionName": "TP1",
    "StudentGroup": "ELEC_MSC_MAN",
    "Unit": "S2",
    "Classroom": "Classroom 528",
-   "WeekdayName": "Tuesday",
-   "StartTime": "18:30",
-   "EndTime": "20:00",
-   "Week": "2027-02-01,2027-04-12",
+   "WeekdayName": "Wednesday",
+   "StartTime": "08:00",
+   "EndTime": "09:30",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
    "ModuleName": "Portuguese Intensive Course",
-   "ModuleAcronym": "PT Intensive",
+   "ModuleAcronym": "Portuguese Int",
    "ModuleCode": "L35.1730",
    "Typology": "TP",
    "SectionName": "TP1",
@@ -3861,23 +3831,23 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Monday",
    "StartTime": "18:30",
    "EndTime": "21:30",
-   "Week": "2027-02-01",
-   "Annotations": "[Classes held from February 2nd to February 26th.]"
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
+   "Annotations": "[Classes held from February 1st to February 26th.]"
   },
   {
    "ModuleName": "Portuguese Intensive Course",
-   "ModuleAcronym": "PT Intensive",
+   "ModuleAcronym": "Portuguese Int",
    "ModuleCode": "L35.1730",
    "Typology": "TP",
    "SectionName": "TP1",
    "StudentGroup": "ELEC_MSC_MAN",
    "Unit": "T3",
    "Classroom": "Classroom 525",
-   "WeekdayName": "Thursday",
+   "WeekdayName": "Wednesday",
    "StartTime": "18:30",
    "EndTime": "21:30",
-   "Week": "2027-02-01",
-   "Annotations": "[Classes held from February 2nd to February 26th.]"
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
+   "Annotations": "[Classes held from February 1st to February 26th.]"
   },
   {
    "ModuleName": "Predictive Analytics",
@@ -3888,25 +3858,10 @@ window.SCHEDULE_DATA = {
    "StudentGroup": "MSc_Bus_Analytics_S1",
    "Unit": "T3",
    "Classroom": "Classroom 527",
-   "WeekdayName": "Thursday",
+   "WeekdayName": "Friday",
    "StartTime": "12:30",
    "EndTime": "14:00",
-   "Week": "2027-02-01",
-   "Annotations": ""
-  },
-  {
-   "ModuleName": "Predictive Analytics",
-   "ModuleAcronym": "Pred Analyt",
-   "ModuleCode": "L35.1897",
-   "Typology": "T",
-   "SectionName": "T1",
-   "StudentGroup": "MSc_Bus_Analytics_S1",
-   "Unit": "T3",
-   "Classroom": "Classroom 527",
-   "WeekdayName": "Monday",
-   "StartTime": "11:00",
-   "EndTime": "12:30",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -3919,9 +3874,24 @@ window.SCHEDULE_DATA = {
    "Unit": "T3",
    "Classroom": "Classroom 527",
    "WeekdayName": "Tuesday",
-   "StartTime": "09:30",
-   "EndTime": "11:00",
-   "Week": "2027-02-01",
+   "StartTime": "11:00",
+   "EndTime": "12:30",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
+   "Annotations": ""
+  },
+  {
+   "ModuleName": "Predictive Analytics",
+   "ModuleAcronym": "Pred Analyt",
+   "ModuleCode": "L35.1897",
+   "Typology": "T",
+   "SectionName": "T1",
+   "StudentGroup": "MSc_Bus_Analytics_S1",
+   "Unit": "T3",
+   "Classroom": "Classroom 527",
+   "WeekdayName": "Wednesday",
+   "StartTime": "11:00",
+   "EndTime": "12:30",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -3936,7 +3906,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "08:00",
    "EndTime": "09:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -3951,12 +3921,12 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Tuesday",
    "StartTime": "18:30",
    "EndTime": "20:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
    "ModuleName": "Product and Service Innovation",
-   "ModuleAcronym": "Prd and SI",
+   "ModuleAcronym": "Prod Serv Innov",
    "ModuleCode": "L35.2177",
    "Typology": "TP",
    "SectionName": "TP1",
@@ -3966,7 +3936,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Friday",
    "StartTime": "11:00",
    "EndTime": "14:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -3981,7 +3951,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Friday",
    "StartTime": "17:00",
    "EndTime": "18:30",
-   "Week": "2027-02-01,2027-04-12",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -3996,7 +3966,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "17:00",
    "EndTime": "18:30",
-   "Week": "2027-02-01,2027-04-12",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -4011,7 +3981,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "18:30",
    "EndTime": "20:00",
-   "Week": "2027-02-01,2027-04-12",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -4026,7 +3996,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Wednesday",
    "StartTime": "15:30",
    "EndTime": "17:00",
-   "Week": "2027-02-01,2027-04-12",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -4041,7 +4011,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Monday",
    "StartTime": "08:00",
    "EndTime": "09:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -4056,7 +4026,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Wednesday",
    "StartTime": "08:00",
    "EndTime": "09:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -4071,7 +4041,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Friday",
    "StartTime": "11:00",
    "EndTime": "12:30",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -4086,7 +4056,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Wednesday",
    "StartTime": "12:30",
    "EndTime": "14:00",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -4101,7 +4071,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Friday",
    "StartTime": "14:00",
    "EndTime": "15:30",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -4116,7 +4086,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Wednesday",
    "StartTime": "14:00",
    "EndTime": "15:30",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -4131,7 +4101,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "14:00",
    "EndTime": "15:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -4146,7 +4116,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Tuesday",
    "StartTime": "09:30",
    "EndTime": "11:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -4158,25 +4128,10 @@ window.SCHEDULE_DATA = {
    "StudentGroup": "MSc_Bus_Analytics_S1",
    "Unit": "T3",
    "Classroom": "Classroom 527",
-   "WeekdayName": "Friday",
+   "WeekdayName": "Wednesday",
    "StartTime": "15:30",
    "EndTime": "17:00",
-   "Week": "2027-02-01",
-   "Annotations": ""
-  },
-  {
-   "ModuleName": "Reinforcement Learning and Business Applications",
-   "ModuleAcronym": "Reinf Learn Bus",
-   "ModuleCode": "L35.1992",
-   "Typology": "T",
-   "SectionName": "T1",
-   "StudentGroup": "MSc_Bus_Analytics_S1",
-   "Unit": "T3",
-   "Classroom": "Classroom 527",
-   "WeekdayName": "Friday",
-   "StartTime": "14:00",
-   "EndTime": "15:30",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -4191,7 +4146,22 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Monday",
    "StartTime": "14:00",
    "EndTime": "15:30",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
+   "Annotations": ""
+  },
+  {
+   "ModuleName": "Reinforcement Learning and Business Applications",
+   "ModuleAcronym": "Reinf Learn Bus",
+   "ModuleCode": "L35.1992",
+   "Typology": "T",
+   "SectionName": "T1",
+   "StudentGroup": "MSc_Bus_Analytics_S1",
+   "Unit": "T3",
+   "Classroom": "Classroom 527",
+   "WeekdayName": "Wednesday",
+   "StartTime": "14:00",
+   "EndTime": "15:30",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -4206,7 +4176,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "08:00",
    "EndTime": "09:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -4221,22 +4191,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Tuesday",
    "StartTime": "08:00",
    "EndTime": "09:30",
-   "Week": "2027-04-12",
-   "Annotations": ""
-  },
-  {
-   "ModuleName": "Retailing",
-   "ModuleAcronym": "Retailing",
-   "ModuleCode": "L35.1359",
-   "Typology": "TP",
-   "SectionName": "TP1",
-   "StudentGroup": "ELEC_MSC_MAN",
-   "Unit": "T3",
-   "Classroom": "Classroom 515",
-   "WeekdayName": "Monday",
-   "StartTime": "12:30",
-   "EndTime": "14:00",
-   "Week": "2027-02-01",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -4249,9 +4204,24 @@ window.SCHEDULE_DATA = {
    "Unit": "T3",
    "Classroom": "Classroom 518",
    "WeekdayName": "Thursday",
-   "StartTime": "11:00",
-   "EndTime": "12:30",
-   "Week": "2027-02-01",
+   "StartTime": "14:00",
+   "EndTime": "15:30",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
+   "Annotations": ""
+  },
+  {
+   "ModuleName": "Retailing",
+   "ModuleAcronym": "Retailing",
+   "ModuleCode": "L35.1359",
+   "Typology": "TP",
+   "SectionName": "TP1",
+   "StudentGroup": "ELEC_MSC_MAN",
+   "Unit": "T3",
+   "Classroom": "Classroom 515",
+   "WeekdayName": "Tuesday",
+   "StartTime": "14:00",
+   "EndTime": "15:30",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -4266,7 +4236,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Friday",
    "StartTime": "09:30",
    "EndTime": "11:00",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -4281,7 +4251,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Wednesday",
    "StartTime": "11:00",
    "EndTime": "12:30",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -4296,7 +4266,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Friday",
    "StartTime": "11:00",
    "EndTime": "12:30",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -4311,7 +4281,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Wednesday",
    "StartTime": "09:30",
    "EndTime": "11:00",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -4326,7 +4296,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "09:30",
    "EndTime": "11:00",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -4341,7 +4311,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Tuesday",
    "StartTime": "09:30",
    "EndTime": "11:00",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -4356,7 +4326,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Friday",
    "StartTime": "09:30",
    "EndTime": "11:00",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -4371,7 +4341,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Wednesday",
    "StartTime": "11:00",
    "EndTime": "12:30",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -4386,7 +4356,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "11:00",
    "EndTime": "12:30",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -4401,7 +4371,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Tuesday",
    "StartTime": "11:00",
    "EndTime": "12:30",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -4416,7 +4386,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Monday",
    "StartTime": "14:00",
    "EndTime": "15:30",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -4431,7 +4401,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "12:30",
    "EndTime": "14:00",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -4446,7 +4416,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Monday",
    "StartTime": "14:00",
    "EndTime": "15:30",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -4461,7 +4431,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "11:00",
    "EndTime": "12:30",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -4476,7 +4446,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Friday",
    "StartTime": "15:30",
    "EndTime": "17:00",
-   "Week": "2027-02-01,2027-04-12",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -4491,7 +4461,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Wednesday",
    "StartTime": "15:30",
    "EndTime": "17:00",
-   "Week": "2027-02-01,2027-04-12",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -4506,7 +4476,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Friday",
    "StartTime": "08:00",
    "EndTime": "09:30",
-   "Week": "2027-02-01,2027-04-12",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -4521,7 +4491,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "08:00",
    "EndTime": "09:30",
-   "Week": "2027-02-01,2027-04-12",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -4536,7 +4506,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Tuesday",
    "StartTime": "08:00",
    "EndTime": "09:30",
-   "Week": "2027-02-01,2027-04-12",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -4551,7 +4521,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Friday",
    "StartTime": "08:00",
    "EndTime": "09:30",
-   "Week": "2027-02-01,2027-04-12",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -4566,7 +4536,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "08:00",
    "EndTime": "09:30",
-   "Week": "2027-02-01,2027-04-12",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -4581,7 +4551,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Tuesday",
    "StartTime": "08:00",
    "EndTime": "09:30",
-   "Week": "2027-02-01,2027-04-12",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -4596,7 +4566,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Monday",
    "StartTime": "12:30",
    "EndTime": "14:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -4611,7 +4581,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Wednesday",
    "StartTime": "12:30",
    "EndTime": "14:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -4624,9 +4594,9 @@ window.SCHEDULE_DATA = {
    "Unit": "S2",
    "Classroom": "Classroom 507",
    "WeekdayName": "Tuesday",
-   "StartTime": "11:00",
-   "EndTime": "12:30",
-   "Week": "2027-02-01,2027-04-12",
+   "StartTime": "14:00",
+   "EndTime": "15:30",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -4638,10 +4608,10 @@ window.SCHEDULE_DATA = {
    "StudentGroup": "ELEC_MSC_MAN",
    "Unit": "S2",
    "Classroom": "Classroom 515",
-   "WeekdayName": "Thursday",
-   "StartTime": "14:00",
-   "EndTime": "15:30",
-   "Week": "2027-02-01,2027-04-12",
+   "WeekdayName": "Friday",
+   "StartTime": "11:00",
+   "EndTime": "12:30",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -4653,10 +4623,25 @@ window.SCHEDULE_DATA = {
    "StudentGroup": "ELEC_MSC_MAN",
    "Unit": "S2",
    "Classroom": "Classroom 507",
-   "WeekdayName": "Thursday",
-   "StartTime": "18:30",
-   "EndTime": "20:00",
-   "Week": "2027-02-01,2027-04-12",
+   "WeekdayName": "Wednesday",
+   "StartTime": "11:00",
+   "EndTime": "12:30",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
+   "Annotations": ""
+  },
+  {
+   "ModuleName": "Strategic Management Consulting Project",
+   "ModuleAcronym": "Strat Cons Proj",
+   "ModuleCode": "L35.1312",
+   "Typology": "TP",
+   "SectionName": "TP12",
+   "StudentGroup": "ELEC_MSC_MAN",
+   "Unit": "S2",
+   "Classroom": "Classroom 507",
+   "WeekdayName": "Friday",
+   "StartTime": "17:00",
+   "EndTime": "18:30",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -4668,25 +4653,10 @@ window.SCHEDULE_DATA = {
    "StudentGroup": "ELEC_MSC_MAN",
    "Unit": "S2",
    "Classroom": "Classroom 528",
-   "WeekdayName": "Friday",
-   "StartTime": "11:00",
-   "EndTime": "12:30",
-   "Week": "2027-02-01,2027-04-12",
-   "Annotations": ""
-  },
-  {
-   "ModuleName": "Strategic Management Consulting Project",
-   "ModuleAcronym": "Strat Cons Proj",
-   "ModuleCode": "L35.1312",
-   "Typology": "TP",
-   "SectionName": "TP14",
-   "StudentGroup": "ELEC_MSC_MAN",
-   "Unit": "S2",
-   "Classroom": "Classroom 507",
    "WeekdayName": "Thursday",
-   "StartTime": "12:30",
-   "EndTime": "14:00",
-   "Week": "2027-02-01,2027-04-12",
+   "StartTime": "15:30",
+   "EndTime": "17:00",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -4698,10 +4668,10 @@ window.SCHEDULE_DATA = {
    "StudentGroup": "ELEC_MSC_MAN",
    "Unit": "S2",
    "Classroom": "Classroom 507",
-   "WeekdayName": "Monday",
-   "StartTime": "09:30",
-   "EndTime": "11:00",
-   "Week": "2027-02-01,2027-04-12",
+   "WeekdayName": "Tuesday",
+   "StartTime": "15:30",
+   "EndTime": "17:00",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -4714,9 +4684,9 @@ window.SCHEDULE_DATA = {
    "Unit": "S2",
    "Classroom": "Classroom 507",
    "WeekdayName": "Monday",
-   "StartTime": "11:00",
-   "EndTime": "12:30",
-   "Week": "2027-02-01,2027-04-12",
+   "StartTime": "09:30",
+   "EndTime": "11:00",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -4724,14 +4694,14 @@ window.SCHEDULE_DATA = {
    "ModuleAcronym": "Strat Cons Proj",
    "ModuleCode": "L35.1312",
    "Typology": "TP",
-   "SectionName": "TP4A",
+   "SectionName": "TP4",
    "StudentGroup": "ELEC_MSC_MAN",
    "Unit": "S2",
    "Classroom": "Classroom 507",
-   "WeekdayName": "Tuesday",
-   "StartTime": "08:00",
-   "EndTime": "09:30",
-   "Week": "2027-02-01,2027-04-12",
+   "WeekdayName": "Friday",
+   "StartTime": "12:30",
+   "EndTime": "14:00",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -4739,44 +4709,14 @@ window.SCHEDULE_DATA = {
    "ModuleAcronym": "Strat Cons Proj",
    "ModuleCode": "L35.1312",
    "Typology": "TP",
-   "SectionName": "TP4B",
+   "SectionName": "TP5",
    "StudentGroup": "ELEC_MSC_MAN",
    "Unit": "S2",
    "Classroom": "Classroom 507",
    "WeekdayName": "Monday",
-   "StartTime": "08:00",
-   "EndTime": "09:30",
-   "Week": "2027-02-01,2027-04-12",
-   "Annotations": ""
-  },
-  {
-   "ModuleName": "Strategic Management Consulting Project",
-   "ModuleAcronym": "Strat Cons Proj",
-   "ModuleCode": "L35.1312",
-   "Typology": "TP",
-   "SectionName": "TP5A",
-   "StudentGroup": "ELEC_MSC_MAN",
-   "Unit": "S2",
-   "Classroom": "Classroom 507",
-   "WeekdayName": "Tuesday",
-   "StartTime": "17:00",
-   "EndTime": "18:30",
-   "Week": "2027-02-01,2027-04-12",
-   "Annotations": ""
-  },
-  {
-   "ModuleName": "Strategic Management Consulting Project",
-   "ModuleAcronym": "Strat Cons Proj",
-   "ModuleCode": "L35.1312",
-   "Typology": "TP",
-   "SectionName": "TP5B",
-   "StudentGroup": "ELEC_MSC_MAN",
-   "Unit": "S2",
-   "Classroom": "Classroom 528",
-   "WeekdayName": "Tuesday",
-   "StartTime": "17:00",
-   "EndTime": "18:30",
-   "Week": "2027-02-01,2027-04-12",
+   "StartTime": "11:00",
+   "EndTime": "12:30",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -4788,10 +4728,10 @@ window.SCHEDULE_DATA = {
    "StudentGroup": "ELEC_MSC_MAN",
    "Unit": "S2",
    "Classroom": "Classroom 507",
-   "WeekdayName": "Wednesday",
+   "WeekdayName": "Thursday",
    "StartTime": "09:30",
    "EndTime": "11:00",
-   "Week": "2027-02-01,2027-04-12",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -4804,9 +4744,9 @@ window.SCHEDULE_DATA = {
    "Unit": "S2",
    "Classroom": "Classroom 507",
    "WeekdayName": "Wednesday",
-   "StartTime": "11:00",
-   "EndTime": "12:30",
-   "Week": "2027-02-01,2027-04-12",
+   "StartTime": "08:00",
+   "EndTime": "09:30",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -4814,29 +4754,14 @@ window.SCHEDULE_DATA = {
    "ModuleAcronym": "Strat Cons Proj",
    "ModuleCode": "L35.1312",
    "Typology": "TP",
-   "SectionName": "TP8A",
+   "SectionName": "TP8",
    "StudentGroup": "ELEC_MSC_MAN",
    "Unit": "S2",
    "Classroom": "Classroom 527",
    "WeekdayName": "Wednesday",
-   "StartTime": "12:30",
-   "EndTime": "14:00",
-   "Week": "2027-02-01,2027-04-12",
-   "Annotations": ""
-  },
-  {
-   "ModuleName": "Strategic Management Consulting Project",
-   "ModuleAcronym": "Strat Cons Proj",
-   "ModuleCode": "L35.1312",
-   "Typology": "TP",
-   "SectionName": "TP8B",
-   "StudentGroup": "ELEC_MSC_MAN",
-   "Unit": "S2",
-   "Classroom": "Classroom 507",
-   "WeekdayName": "Wednesday",
-   "StartTime": "12:30",
-   "EndTime": "14:00",
-   "Week": "2027-02-01,2027-04-12",
+   "StartTime": "09:30",
+   "EndTime": "11:00",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -4848,10 +4773,10 @@ window.SCHEDULE_DATA = {
    "StudentGroup": "ELEC_MSC_MAN",
    "Unit": "S2",
    "Classroom": "Classroom 507",
-   "WeekdayName": "Thursday",
-   "StartTime": "12:30",
-   "EndTime": "14:00",
-   "Week": "2027-02-01,2027-04-12",
+   "WeekdayName": "Friday",
+   "StartTime": "09:30",
+   "EndTime": "11:00",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -4866,7 +4791,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Friday",
    "StartTime": "09:30",
    "EndTime": "11:00",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -4881,7 +4806,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Wednesday",
    "StartTime": "09:30",
    "EndTime": "11:00",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -4896,7 +4821,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Friday",
    "StartTime": "11:00",
    "EndTime": "12:30",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -4911,7 +4836,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Wednesday",
    "StartTime": "11:00",
    "EndTime": "12:30",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -4926,7 +4851,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Friday",
    "StartTime": "15:30",
    "EndTime": "17:00",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -4941,7 +4866,22 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Wednesday",
    "StartTime": "15:30",
    "EndTime": "17:00",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
+   "Annotations": ""
+  },
+  {
+   "ModuleName": "Strategic Marketing Consulting Project",
+   "ModuleAcronym": "Mktg Cons Proj",
+   "ModuleCode": "L35.1988",
+   "Typology": "TP",
+   "SectionName": "TP1",
+   "StudentGroup": "ELEC_MSC_MAN",
+   "Unit": "S2",
+   "Classroom": "Classroom 507",
+   "WeekdayName": "Monday",
+   "StartTime": "11:00",
+   "EndTime": "12:30",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -4953,25 +4893,25 @@ window.SCHEDULE_DATA = {
    "StudentGroup": "ELEC_MSC_MAN",
    "Unit": "S2",
    "Classroom": "Classroom 507",
-   "WeekdayName": "Tuesday",
-   "StartTime": "11:00",
-   "EndTime": "12:30",
-   "Week": "2027-02-01,2027-04-12",
-   "Annotations": ""
-  },
-  {
-   "ModuleName": "Strategic Marketing Consulting Project",
-   "ModuleAcronym": "Mktg Cons Proj",
-   "ModuleCode": "L35.1988",
-   "Typology": "TP",
-   "SectionName": "TP3",
-   "StudentGroup": "ELEC_MSC_MAN",
-   "Unit": "S2",
-   "Classroom": "Classroom 507",
-   "WeekdayName": "Thursday",
+   "WeekdayName": "Monday",
    "StartTime": "12:30",
    "EndTime": "14:00",
-   "Week": "2027-02-01,2027-04-12",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
+   "Annotations": ""
+  },
+  {
+   "ModuleName": "Strategic Marketing Consulting Project",
+   "ModuleAcronym": "Mktg Cons Proj",
+   "ModuleCode": "L35.1988",
+   "Typology": "TP",
+   "SectionName": "TP3",
+   "StudentGroup": "ELEC_MSC_MAN",
+   "Unit": "S2",
+   "Classroom": "Classroom 507",
+   "WeekdayName": "Wednesday",
+   "StartTime": "12:30",
+   "EndTime": "14:00",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -4983,10 +4923,10 @@ window.SCHEDULE_DATA = {
    "StudentGroup": "ELEC_MSC_MAN",
    "Unit": "S2",
    "Classroom": "Classroom 528",
-   "WeekdayName": "Friday",
-   "StartTime": "12:30",
-   "EndTime": "14:00",
-   "Week": "2027-02-01,2027-04-12",
+   "WeekdayName": "Wednesday",
+   "StartTime": "14:00",
+   "EndTime": "15:30",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -4998,25 +4938,10 @@ window.SCHEDULE_DATA = {
    "StudentGroup": "ELEC_MSC_MAN",
    "Unit": "S2",
    "Classroom": "Classroom 527",
-   "WeekdayName": "Wednesday",
+   "WeekdayName": "Friday",
    "StartTime": "12:30",
    "EndTime": "14:00",
-   "Week": "2027-02-01,2027-04-12",
-   "Annotations": ""
-  },
-  {
-   "ModuleName": "Strategic Marketing Consulting Project",
-   "ModuleAcronym": "Mktg Cons Proj",
-   "ModuleCode": "L35.1988",
-   "Typology": "TP",
-   "SectionName": "TP6",
-   "StudentGroup": "ELEC_MSC_MAN",
-   "Unit": "S2",
-   "Classroom": "Classroom 507",
-   "WeekdayName": "Thursday",
-   "StartTime": "18:30",
-   "EndTime": "20:00",
-   "Week": "2027-02-01,2027-04-12",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -5031,7 +4956,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Wednesday",
    "StartTime": "17:00",
    "EndTime": "20:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -5046,7 +4971,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "17:00",
    "EndTime": "18:30",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -5061,67 +4986,67 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Tuesday",
    "StartTime": "17:00",
    "EndTime": "18:30",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
    "ModuleName": "Talks by Executives",
-   "ModuleAcronym": "TlksbyExec",
+   "ModuleAcronym": "Talks by Exec",
    "ModuleCode": "L35.2078",
-   "Typology": "TP",
-   "SectionName": "TP1",
+   "Typology": "S",
+   "SectionName": "S1",
    "StudentGroup": "MP_Fin_1_PE,MP_Fin_2_Intl_A,MP_Fin_3_FinMkts,MP_Fin_4,MP_Fin_5_CorpFin,MP_Fin_2_Intl_B",
    "Unit": "S2",
    "Classroom": "Auditorium 511",
    "WeekdayName": "Friday",
    "StartTime": "12:30",
    "EndTime": "14:00",
-   "Week": "2027-02-01,2027-04-12",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
    "ModuleName": "Talks by Executives",
-   "ModuleAcronym": "TlksbyExec",
+   "ModuleAcronym": "Talks by Exec",
    "ModuleCode": "L35.2078",
-   "Typology": "TP",
-   "SectionName": "TP1",
+   "Typology": "S",
+   "SectionName": "S1",
    "StudentGroup": "MP_Fin_1_PE,MP_Fin_2_Intl_A,MP_Fin_3_FinMkts,MP_Fin_4,MP_Fin_5_CorpFin,MP_Fin_2_Intl_B",
    "Unit": "S2",
    "Classroom": "Auditorium 511",
    "WeekdayName": "Tuesday",
    "StartTime": "12:30",
    "EndTime": "14:00",
-   "Week": "2027-02-01,2027-04-12",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
    "ModuleName": "Talks by Executives",
-   "ModuleAcronym": "TlksbyExec",
+   "ModuleAcronym": "Talks by Exec",
    "ModuleCode": "L35.2078",
-   "Typology": "TP",
-   "SectionName": "TP1",
+   "Typology": "S",
+   "SectionName": "S1",
    "StudentGroup": "MP_Fin_1_PE,MP_Fin_2_Intl_A,MP_Fin_3_FinMkts,MP_Fin_4,MP_Fin_5_CorpFin,MP_Fin_2_Intl_B",
    "Unit": "S2",
    "Classroom": "Auditorium 511",
    "WeekdayName": "Wednesday",
    "StartTime": "17:00",
    "EndTime": "18:30",
-   "Week": "2027-02-01,2027-04-12",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
    "ModuleName": "Talks by Executives",
-   "ModuleAcronym": "TlksbyExec",
+   "ModuleAcronym": "Talks by Exec",
    "ModuleCode": "L35.2078",
-   "Typology": "TP",
-   "SectionName": "TP1",
+   "Typology": "S",
+   "SectionName": "S1",
    "StudentGroup": "MP_Fin_1_PE,MP_Fin_2_Intl_A,MP_Fin_3_FinMkts,MP_Fin_4,MP_Fin_5_CorpFin,MP_Fin_2_Intl_B",
    "Unit": "S2",
    "Classroom": "Auditorium 511",
    "WeekdayName": "Wednesday",
    "StartTime": "18:30",
    "EndTime": "20:00",
-   "Week": "2027-02-01,2027-04-12",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -5136,7 +5061,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Friday",
    "StartTime": "08:00",
    "EndTime": "09:30",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -5151,7 +5076,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Wednesday",
    "StartTime": "08:00",
    "EndTime": "09:30",
-   "Week": "2027-02-01",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
@@ -5166,7 +5091,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Wednesday",
    "StartTime": "14:00",
    "EndTime": "15:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -5181,7 +5106,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Wednesday",
    "StartTime": "15:30",
    "EndTime": "17:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -5196,7 +5121,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Friday",
    "StartTime": "09:30",
    "EndTime": "11:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -5211,7 +5136,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Tuesday",
    "StartTime": "09:30",
    "EndTime": "11:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -5224,9 +5149,9 @@ window.SCHEDULE_DATA = {
    "Unit": "T4",
    "Classroom": "Classroom 514",
    "WeekdayName": "Thursday",
-   "StartTime": "11:00",
-   "EndTime": "12:30",
-   "Week": "2027-04-12",
+   "StartTime": "18:30",
+   "EndTime": "20:00",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -5239,9 +5164,9 @@ window.SCHEDULE_DATA = {
    "Unit": "T4",
    "Classroom": "Classroom 514",
    "WeekdayName": "Tuesday",
-   "StartTime": "11:00",
-   "EndTime": "12:30",
-   "Week": "2027-04-12",
+   "StartTime": "17:00",
+   "EndTime": "18:30",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -5256,7 +5181,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "17:00",
    "EndTime": "18:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -5271,7 +5196,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Wednesday",
    "StartTime": "17:00",
    "EndTime": "18:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -5286,7 +5211,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Friday",
    "StartTime": "08:00",
    "EndTime": "09:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -5301,7 +5226,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Monday",
    "StartTime": "08:00",
    "EndTime": "09:30",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -5316,7 +5241,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Friday",
    "StartTime": "09:30",
    "EndTime": "11:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
   {
@@ -5331,7 +5256,7 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Monday",
    "StartTime": "09:30",
    "EndTime": "11:00",
-   "Week": "2027-04-12",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   }
  ]
