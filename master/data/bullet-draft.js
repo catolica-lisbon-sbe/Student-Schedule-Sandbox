@@ -2,7 +2,7 @@
  * A draft: students see it only after the admin loads it and clicks
  * "Publish to students". Replaced by every fetch; do not edit by hand. */
 window.BULLET_DRAFT = {
- "fetchedAt": "2026-12-17T10:47:13Z",
+ "fetchedAt": "2026-12-17T18:34:44Z",
  "semester": 2,
  "academicYear": "2026/2027",
  "source": "Bullet API · Semester 2 2026/27",
@@ -1058,6 +1058,36 @@ window.BULLET_DRAFT = {
    "Annotations": ""
   },
   {
+   "ModuleName": "Economic Globalization",
+   "ModuleAcronym": "Econ Globaliz",
+   "ModuleCode": "L35.1422",
+   "Typology": "TP",
+   "SectionName": "TP1",
+   "StudentGroup": "MSc_Econ_1",
+   "Unit": "T4",
+   "Classroom": "Auditorium 520-B",
+   "WeekdayName": "Friday",
+   "StartTime": "11:00",
+   "EndTime": "12:30",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
+   "Annotations": ""
+  },
+  {
+   "ModuleName": "Economic Globalization",
+   "ModuleAcronym": "Econ Globaliz",
+   "ModuleCode": "L35.1422",
+   "Typology": "TP",
+   "SectionName": "TP1",
+   "StudentGroup": "MSc_Econ_1",
+   "Unit": "T4",
+   "Classroom": "Auditorium 520-B",
+   "WeekdayName": "Wednesday",
+   "StartTime": "11:00",
+   "EndTime": "12:30",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
+   "Annotations": ""
+  },
+  {
    "ModuleName": "Economic Growth",
    "ModuleAcronym": "Econ Growth",
    "ModuleCode": "L35.1423",
@@ -1220,7 +1250,7 @@ window.BULLET_DRAFT = {
    "StartTime": "11:00",
    "EndTime": "12:30",
    "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
-   "Annotations": "PL1 is paired with T1."
+   "Annotations": "PL1 is paired with TP1."
   },
   {
    "ModuleName": "Empirical Asset Pricing",
@@ -1235,7 +1265,7 @@ window.BULLET_DRAFT = {
    "StartTime": "09:30",
    "EndTime": "11:00",
    "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
-   "Annotations": "PL2A is paired with T2."
+   "Annotations": "PL2A is paired with TP2."
   },
   {
    "ModuleName": "Empirical Asset Pricing",
@@ -1250,7 +1280,7 @@ window.BULLET_DRAFT = {
    "StartTime": "12:30",
    "EndTime": "14:00",
    "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
-   "Annotations": "PL2B is paired with T2."
+   "Annotations": "PL2B is paired with TP2."
   },
   {
    "ModuleName": "Empirical Asset Pricing",
@@ -1265,7 +1295,7 @@ window.BULLET_DRAFT = {
    "StartTime": "15:30",
    "EndTime": "17:00",
    "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
-   "Annotations": "PL3 is paired with T3."
+   "Annotations": "PL3 is paired with TP3."
   },
   {
    "ModuleName": "Empirical Asset Pricing",
@@ -1280,7 +1310,7 @@ window.BULLET_DRAFT = {
    "StartTime": "11:00",
    "EndTime": "12:30",
    "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
-   "Annotations": "PL4 is paired with T4."
+   "Annotations": "PL4 is paired with TP4."
   },
   {
    "ModuleName": "Empirical Asset Pricing",
@@ -1295,7 +1325,7 @@ window.BULLET_DRAFT = {
    "StartTime": "09:30",
    "EndTime": "11:00",
    "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
-   "Annotations": "PL5 is paired with T5."
+   "Annotations": "PL5 is paired with TP5."
   },
   {
    "ModuleName": "Empirical Asset Pricing",
@@ -1460,7 +1490,7 @@ window.BULLET_DRAFT = {
    "StartTime": "08:00",
    "EndTime": "09:30",
    "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
-   "Annotations": "PL1 is paired with T1."
+   "Annotations": "PL1 is paired with TP1."
   },
   {
    "ModuleName": "Empirical Corporate Finance",
@@ -1475,7 +1505,7 @@ window.BULLET_DRAFT = {
    "StartTime": "15:30",
    "EndTime": "17:00",
    "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
-   "Annotations": "PL2A is paired with T2."
+   "Annotations": "PL2A is paired with TP2."
   },
   {
    "ModuleName": "Empirical Corporate Finance",
@@ -1490,7 +1520,7 @@ window.BULLET_DRAFT = {
    "StartTime": "14:00",
    "EndTime": "15:30",
    "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
-   "Annotations": "PL2B is paired with T2."
+   "Annotations": "PL2B is paired with TP2."
   },
   {
    "ModuleName": "Empirical Corporate Finance",
@@ -1505,7 +1535,7 @@ window.BULLET_DRAFT = {
    "StartTime": "15:30",
    "EndTime": "17:00",
    "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
-   "Annotations": "PL3 is paired with T3."
+   "Annotations": "PL3 is paired with TP3."
   },
   {
    "ModuleName": "Empirical Corporate Finance",
@@ -1520,7 +1550,7 @@ window.BULLET_DRAFT = {
    "StartTime": "11:00",
    "EndTime": "12:30",
    "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
-   "Annotations": "PL4 is paired with T4."
+   "Annotations": "PL4 is paired with TP4."
   },
   {
    "ModuleName": "Empirical Corporate Finance",
@@ -1535,7 +1565,7 @@ window.BULLET_DRAFT = {
    "StartTime": "14:00",
    "EndTime": "15:30",
    "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
-   "Annotations": "PL5 is paired with T5."
+   "Annotations": "PL5 is paired with TP5."
   },
   {
    "ModuleName": "Empirical Corporate Finance",
@@ -3422,8 +3452,8 @@ window.BULLET_DRAFT = {
    "Unit": "T3",
    "Classroom": "Classroom 518",
    "WeekdayName": "Tuesday",
-   "StartTime": "14:00",
-   "EndTime": "15:30",
+   "StartTime": "15:30",
+   "EndTime": "17:00",
    "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
@@ -4170,8 +4200,8 @@ window.BULLET_DRAFT = {
    "SectionName": "TP1",
    "StudentGroup": "ELEC_MSC_MAN",
    "Unit": "T3",
-   "Classroom": "Classroom 515",
-   "WeekdayName": "Monday",
+   "Classroom": "Classroom 518",
+   "WeekdayName": "Thursday",
    "StartTime": "14:00",
    "EndTime": "15:30",
    "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
@@ -4185,8 +4215,8 @@ window.BULLET_DRAFT = {
    "SectionName": "TP1",
    "StudentGroup": "ELEC_MSC_MAN",
    "Unit": "T3",
-   "Classroom": "Classroom 518",
-   "WeekdayName": "Thursday",
+   "Classroom": "Classroom 515",
+   "WeekdayName": "Tuesday",
    "StartTime": "14:00",
    "EndTime": "15:30",
    "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
@@ -4842,13 +4872,28 @@ window.BULLET_DRAFT = {
    "ModuleAcronym": "Mktg Cons Proj",
    "ModuleCode": "L35.1988",
    "Typology": "TP",
+   "SectionName": "TP1",
+   "StudentGroup": "ELEC_MSC_MAN",
+   "Unit": "S2",
+   "Classroom": "Classroom 507",
+   "WeekdayName": "Monday",
+   "StartTime": "11:00",
+   "EndTime": "12:30",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
+   "Annotations": ""
+  },
+  {
+   "ModuleName": "Strategic Marketing Consulting Project",
+   "ModuleAcronym": "Mktg Cons Proj",
+   "ModuleCode": "L35.1988",
+   "Typology": "TP",
    "SectionName": "TP2",
    "StudentGroup": "ELEC_MSC_MAN",
    "Unit": "S2",
    "Classroom": "Classroom 507",
-   "WeekdayName": "Tuesday",
-   "StartTime": "11:00",
-   "EndTime": "12:30",
+   "WeekdayName": "Monday",
+   "StartTime": "12:30",
+   "EndTime": "14:00",
    "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
@@ -4861,7 +4906,7 @@ window.BULLET_DRAFT = {
    "StudentGroup": "ELEC_MSC_MAN",
    "Unit": "S2",
    "Classroom": "Classroom 507",
-   "WeekdayName": "Thursday",
+   "WeekdayName": "Wednesday",
    "StartTime": "12:30",
    "EndTime": "14:00",
    "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
@@ -4876,9 +4921,9 @@ window.BULLET_DRAFT = {
    "StudentGroup": "ELEC_MSC_MAN",
    "Unit": "S2",
    "Classroom": "Classroom 528",
-   "WeekdayName": "Friday",
-   "StartTime": "12:30",
-   "EndTime": "14:00",
+   "WeekdayName": "Wednesday",
+   "StartTime": "14:00",
+   "EndTime": "15:30",
    "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
@@ -4891,24 +4936,9 @@ window.BULLET_DRAFT = {
    "StudentGroup": "ELEC_MSC_MAN",
    "Unit": "S2",
    "Classroom": "Classroom 527",
-   "WeekdayName": "Wednesday",
+   "WeekdayName": "Friday",
    "StartTime": "12:30",
    "EndTime": "14:00",
-   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
-   "Annotations": ""
-  },
-  {
-   "ModuleName": "Strategic Marketing Consulting Project",
-   "ModuleAcronym": "Mktg Cons Proj",
-   "ModuleCode": "L35.1988",
-   "Typology": "TP",
-   "SectionName": "TP6",
-   "StudentGroup": "ELEC_MSC_MAN",
-   "Unit": "S2",
-   "Classroom": "Classroom 507",
-   "WeekdayName": "Thursday",
-   "StartTime": "18:30",
-   "EndTime": "20:00",
    "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
@@ -5117,8 +5147,8 @@ window.BULLET_DRAFT = {
    "Unit": "T4",
    "Classroom": "Classroom 514",
    "WeekdayName": "Thursday",
-   "StartTime": "11:00",
-   "EndTime": "12:30",
+   "StartTime": "18:30",
+   "EndTime": "20:00",
    "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
@@ -5132,8 +5162,8 @@ window.BULLET_DRAFT = {
    "Unit": "T4",
    "Classroom": "Classroom 514",
    "WeekdayName": "Tuesday",
-   "StartTime": "11:00",
-   "EndTime": "12:30",
+   "StartTime": "17:00",
+   "EndTime": "18:30",
    "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
@@ -5147,8 +5177,8 @@ window.BULLET_DRAFT = {
    "Unit": "T4",
    "Classroom": "Auditorium 520-B",
    "WeekdayName": "Thursday",
-   "StartTime": "18:30",
-   "EndTime": "20:00",
+   "StartTime": "17:00",
+   "EndTime": "18:30",
    "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
@@ -5161,7 +5191,7 @@ window.BULLET_DRAFT = {
    "StudentGroup": "MSc_Econ_1",
    "Unit": "T4",
    "Classroom": "Auditorium 520-B",
-   "WeekdayName": "Tuesday",
+   "WeekdayName": "Wednesday",
    "StartTime": "17:00",
    "EndTime": "18:30",
    "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
