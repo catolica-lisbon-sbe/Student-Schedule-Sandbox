@@ -2,7 +2,7 @@
  * To publish a new exam calendar, replace this file with the one downloaded
  * from the admin page (admin.html). Do not edit by hand. */
 window.EXAM_DATA = {
- "generatedAt": "2026-12-17T18:47:59.235Z",
+ "generatedAt": "2026-12-18T18:02:30.948Z",
  "source": "Exams Integrated Planner v2_1 S2_2026_27.xlsm",
  "periods": [
   {
@@ -89,6 +89,12 @@ window.EXAM_DATA = {
    "period": "MSC_MID",
    "season": "Midterms",
    "date": "2027-03-20",
+   "course": "Retailing"
+  },
+  {
+   "period": "MSC_MID",
+   "season": "Midterms",
+   "date": "2027-03-20",
    "course": "Social Doctrine of the Church"
   },
   {
@@ -131,13 +137,13 @@ window.EXAM_DATA = {
    "period": "MSC_MID",
    "season": "Midterms",
    "date": "2027-04-01",
-   "course": "Fundamentals of Business and Economics"
+   "course": "Development Economics"
   },
   {
    "period": "MSC_MID",
    "season": "Midterms",
    "date": "2027-04-01",
-   "course": "Game Theory"
+   "course": "Fundamentals of Business and Economics"
   },
   {
    "period": "MSC_MID",
@@ -197,12 +203,6 @@ window.EXAM_DATA = {
    "period": "MSC_MID",
    "season": "Midterms",
    "date": "2027-04-03",
-   "course": "Retailing"
-  },
-  {
-   "period": "MSC_MID",
-   "season": "Midterms",
-   "date": "2027-04-03",
    "course": "Service Operations"
   },
   {
@@ -215,7 +215,7 @@ window.EXAM_DATA = {
    "period": "MSC_MID",
    "season": "Midterms",
    "date": "2027-04-05",
-   "course": "Development Economics"
+   "course": "Game Theory"
   },
   {
    "period": "MSC_MID",
@@ -305,12 +305,6 @@ window.EXAM_DATA = {
    "period": "MSC_MID",
    "season": "Midterms",
    "date": "2027-04-08",
-   "course": "Intrapreneurship"
-  },
-  {
-   "period": "MSC_MID",
-   "season": "Midterms",
-   "date": "2027-04-08",
    "course": "Language Courses"
   },
   {
@@ -329,7 +323,19 @@ window.EXAM_DATA = {
    "period": "MSC_END",
    "season": "Endterms",
    "date": "2027-05-26",
+   "course": "Advanced Fixed Income"
+  },
+  {
+   "period": "MSC_END",
+   "season": "Endterms",
+   "date": "2027-05-26",
    "course": "Big Data Technologies"
+  },
+  {
+   "period": "MSC_END",
+   "season": "Endterms",
+   "date": "2027-05-26",
+   "course": "Business Ethics & Social Responsibility"
   },
   {
    "period": "MSC_END",
@@ -341,13 +347,13 @@ window.EXAM_DATA = {
    "period": "MSC_END",
    "season": "Endterms",
    "date": "2027-05-26",
-   "course": "Language Courses"
+   "course": "Managing in an International Context"
   },
   {
    "period": "MSC_END",
    "season": "Endterms",
    "date": "2027-05-26",
-   "course": "Luxury Strategy"
+   "course": "Private Equity"
   },
   {
    "period": "MSC_END",
@@ -389,19 +395,13 @@ window.EXAM_DATA = {
    "period": "MSC_END",
    "season": "Endterms",
    "date": "2027-05-27",
-   "course": "The Business of Fashion"
-  },
-  {
-   "period": "MSC_END",
-   "season": "Endterms",
-   "date": "2027-05-27",
    "course": "Time Series and Macroeconometrics"
   },
   {
    "period": "MSC_END",
    "season": "Endterms",
    "date": "2027-05-28",
-   "course": "AI Interpretability and Fairness"
+   "course": "Advanced Topics in Predictive Analytics"
   },
   {
    "period": "MSC_END",
@@ -425,19 +425,19 @@ window.EXAM_DATA = {
    "period": "MSC_END",
    "season": "Endterms",
    "date": "2027-05-29",
+   "course": "Information and Uncertainty"
+  },
+  {
+   "period": "MSC_END",
+   "season": "Endterms",
+   "date": "2027-05-29",
    "course": "International Negotiation"
   },
   {
    "period": "MSC_END",
    "season": "Endterms",
    "date": "2027-05-29",
-   "course": "Product and Service Innovation"
-  },
-  {
-   "period": "MSC_END",
-   "season": "Endterms",
-   "date": "2027-05-29",
-   "course": "Responsible Business"
+   "course": "The Business of Fashion"
   },
   {
    "period": "MSC_END",
@@ -462,6 +462,12 @@ window.EXAM_DATA = {
    "season": "Endterms",
    "date": "2027-05-31",
    "course": "Marketing Analytics"
+  },
+  {
+   "period": "MSC_END",
+   "season": "Endterms",
+   "date": "2027-05-31",
+   "course": "Responsible Business"
   },
   {
    "period": "MSC_END",
@@ -503,7 +509,13 @@ window.EXAM_DATA = {
    "period": "MSC_END",
    "season": "Endterms",
    "date": "2027-06-02",
-   "course": "Consumer Behaviour"
+   "course": "Language Courses"
+  },
+  {
+   "period": "MSC_END",
+   "season": "Endterms",
+   "date": "2027-06-02",
+   "course": "Luxury Strategy"
   },
   {
    "period": "MSC_END",
@@ -527,7 +539,7 @@ window.EXAM_DATA = {
    "period": "MSC_END",
    "season": "Endterms",
    "date": "2027-06-03",
-   "course": "Advanced Fixed Income"
+   "course": "AI Interpretability and Fairness"
   },
   {
    "period": "MSC_END",
@@ -539,25 +551,25 @@ window.EXAM_DATA = {
    "period": "MSC_END",
    "season": "Endterms",
    "date": "2027-06-03",
-   "course": "Business Ethics & Social Responsibility"
+   "course": "Financial Modeling"
   },
   {
    "period": "MSC_END",
    "season": "Endterms",
    "date": "2027-06-03",
-   "course": "Managing in an International Context"
+   "course": "Investing in Global Financial Markets"
   },
   {
    "period": "MSC_END",
    "season": "Endterms",
    "date": "2027-06-03",
-   "course": "Private Equity"
+   "course": "Operations Management"
   },
   {
    "period": "MSC_END",
    "season": "Endterms",
-   "date": "2027-06-04",
-   "course": "Advanced Topics in Predictive Analytics"
+   "date": "2027-06-03",
+   "course": "Programming in Finance"
   },
   {
    "period": "MSC_END",
@@ -570,6 +582,12 @@ window.EXAM_DATA = {
    "season": "Endterms",
    "date": "2027-06-04",
    "course": "Cases in Corporate Finance"
+  },
+  {
+   "period": "MSC_END",
+   "season": "Endterms",
+   "date": "2027-06-04",
+   "course": "Consumer Behaviour"
   },
   {
    "period": "MSC_END",
@@ -599,37 +617,13 @@ window.EXAM_DATA = {
    "period": "MSC_END",
    "season": "Endterms",
    "date": "2027-06-04",
+   "course": "Product and Service Innovation"
+  },
+  {
+   "period": "MSC_END",
+   "season": "Endterms",
+   "date": "2027-06-04",
    "course": "The Family Business Advantage"
-  },
-  {
-   "period": "MSC_END",
-   "season": "Endterms",
-   "date": "2027-06-05",
-   "course": "Financial Modeling"
-  },
-  {
-   "period": "MSC_END",
-   "season": "Endterms",
-   "date": "2027-06-05",
-   "course": "Information and Uncertainty"
-  },
-  {
-   "period": "MSC_END",
-   "season": "Endterms",
-   "date": "2027-06-05",
-   "course": "Investing in Global Financial Markets"
-  },
-  {
-   "period": "MSC_END",
-   "season": "Endterms",
-   "date": "2027-06-05",
-   "course": "Operations Management"
-  },
-  {
-   "period": "MSC_END",
-   "season": "Endterms",
-   "date": "2027-06-05",
-   "course": "Programming in Finance"
   }
  ]
 };
