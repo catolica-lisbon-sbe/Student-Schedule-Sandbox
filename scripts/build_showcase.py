@@ -333,7 +333,7 @@ DEMO_CSS = """/* Schedule Sandbox · demo version only. */
 .sc-mail { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin: -4px 0; color: inherit; border-radius: 4px; }
 .sc-mail:hover { color: var(--text); }
 .sc-mail:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
-/* No Fenix sentence in the demo header, so the description line shows at every width. */
+/* No enrollment sentence in the demo header, so the description line shows at every width. */
 .th-desc .sub-intro { display: inline !important; }
 """
 
@@ -398,7 +398,34 @@ def build():
             'generatedAt': now, 'source': 'Demo version (made-up exam calendar)',
             'periods': periods, 'exams': exams(periods, by_period, courses)})
         (OUT / site / 'index.html').write_text(page(site), encoding='utf-8')
+    scrub()
     print('Built', OUT)
+
+# The public code names no real systems either, not even in comments (owner, 19 Dec 2026).
+SCRUB = {
+    'js/parser.js': [('a "Bullet extraction" export', 'a timetable export'),
+                     ('(Bullet group "Exchange Ug"', '(student group "Exchange Ug"'),
+                     ('// Bullet reuses section names', '// The timetabling system reuses section names')],
+    'css/styles.css': [("loading the timetable fetched from Bullet's API (scripts/fetch_bullet.py)",
+                        "loading the timetable fetched from the timetabling system's API"),
+                       ('.bullet-draft', '.timetable-draft'),   # admin only, not on the demo
+                       ('under the Bullet load button', 'under the timetable load button')],
+}
+
+
+def scrub():
+    for name, pairs in SCRUB.items():
+        f = OUT / name
+        text = f.read_text(encoding='utf-8')
+        for old, new in pairs:
+            assert old in text, f'{name}: {old}'
+            text = text.replace(old, new)
+        f.write_text(text, encoding='utf-8')
+    for f in OUT.rglob('*'):
+        if f.suffix in ('.js', '.css', '.html', '.md') and '.git' not in f.parts:
+            found = re.search(r'bullet|f[eé]nix|salesforce|onedrive', f.read_text(encoding='utf-8'), re.I)
+            assert not found, f'{f.relative_to(OUT)} still says {found.group(0)}: add it to SCRUB'
+
 
 if __name__ == '__main__':
     build()
