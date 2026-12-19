@@ -2,7 +2,7 @@
  * A draft: students see it only after the admin loads it and clicks
  * "Publish to students". Replaced by every fetch; do not edit by hand. */
 window.BULLET_DRAFT = {
- "fetchedAt": "2026-12-18T10:20:30Z",
+ "fetchedAt": "2026-12-19T09:52:48Z",
  "semester": 2,
  "academicYear": "2026/2027",
  "source": "Bullet API · Semester 2 2026/27",
@@ -1502,8 +1502,8 @@ window.BULLET_DRAFT = {
    "Unit": "T3",
    "Classroom": "Classroom 514",
    "WeekdayName": "Thursday",
-   "StartTime": "15:30",
-   "EndTime": "17:00",
+   "StartTime": "14:00",
+   "EndTime": "15:30",
    "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": "PL2A is paired with TP2."
   },
@@ -1517,8 +1517,8 @@ window.BULLET_DRAFT = {
    "Unit": "T3",
    "Classroom": "Classroom 514",
    "WeekdayName": "Thursday",
-   "StartTime": "14:00",
-   "EndTime": "15:30",
+   "StartTime": "15:30",
+   "EndTime": "17:00",
    "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": "PL2B is paired with TP2."
   },
@@ -2657,8 +2657,8 @@ window.BULLET_DRAFT = {
    "Unit": "T3",
    "Classroom": "Classroom 517",
    "WeekdayName": "Thursday",
-   "StartTime": "14:00",
-   "EndTime": "15:30",
+   "StartTime": "15:30",
+   "EndTime": "17:00",
    "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
@@ -2687,8 +2687,8 @@ window.BULLET_DRAFT = {
    "Unit": "T3",
    "Classroom": "Auditorium 512-B",
    "WeekdayName": "Thursday",
-   "StartTime": "15:30",
-   "EndTime": "17:00",
+   "StartTime": "14:00",
+   "EndTime": "15:30",
    "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
