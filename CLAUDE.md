@@ -153,12 +153,15 @@ Undergraduate Programs. The root `index.html` and `admin.html` only redirect to 
 - **Generated, never edited by hand:** `python scripts/build_showcase.py` rebuilds `Showcase/` (its own git repo,
   git-ignored here) from the current root `css/`, `js/`, `assets/`, fonts and the two student pages; then commit and push
   inside `Showcase/`. Rebuild after design changes so the demo matches the real tool.
-- Made-up data in the script: real course names, invented sections/times/rooms/exam dates; each site opens on an example
-  draft (MSc Business Analytics / IUP Business Administration, step 2) with two class overlaps and same-day exams.
-- Owner's choices: student pages only (no admin), a "Demo version" tag in the title row (white, after Beta), footer note
-  "Demo version: …" with "Restore the example draft"; no Fenix sentence in the header and the Automation Studio
-  footer of the other Studio tools (">_ AUTOMATION STUDIO   © Católica-Lisbon SBE 2026   ✉"), owner 19 Dec 2026. Saved data uses its own keys (`scheduleSandboxDemo.*`, `js/demo.js`
-  in the showcase), so it never mixes with real drafts on the same github.io address.
+- Made-up data in the script: real course names, invented sections/times/rooms/exam dates, chosen so a visitor finds
+  overlapping classes and same-day exams (e.g. MSc Business Analytics with FinTech or Strategy in the Age of AI TP1;
+  IUP Business Administration with Sports Economics TP1 or Building an AI-Native Company).
+- Owner's choices: student pages only (no admin); a "Demo version" tag in the title row (white, after Beta); **starts
+  empty** like the real Sandbox (the example draft was dropped); footer note "Demo version: …"; no Fenix sentence in the
+  header; the Automation Studio footer of the other Studio tools (">_ AUTOMATION STUDIO   © Católica-Lisbon SBE 2026   ✉");
+  opens **light**, or in the theme given by the link (`?theme=dark|light`, which the portfolio's demo links add), before any
+  saved choice. Saved data uses its own keys (`scheduleSandboxDemo2.*`, `js/demo.js` in the showcase), never mixed with
+  real drafts on the same github.io address. No names of real systems on public pages (the portfolio and the demos).
 
 ## Files
 - `master/index.html`, `undergraduate/index.html` + `js/student.js` – student screen.
