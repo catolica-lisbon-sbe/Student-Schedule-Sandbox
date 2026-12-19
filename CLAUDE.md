@@ -156,7 +156,8 @@ Undergraduate Programs. The root `index.html` and `admin.html` only redirect to 
 - Made-up data in the script: real course names, invented sections/times/rooms/exam dates; each site opens on an example
   draft (MSc Business Analytics / IUP Business Administration, step 2) with two class overlaps and same-day exams.
 - Owner's choices: student pages only (no admin), a "Demo version" tag in the title row (white, after Beta), footer note
-  "Demo version: …" with "Restore the example draft". Saved data uses its own keys (`scheduleSandboxDemo.*`, `js/demo.js`
+  "Demo version: …" with "Restore the example draft"; no Fenix sentence in the header and the Automation Studio
+  footer of the other Studio tools (">_ AUTOMATION STUDIO   © Católica-Lisbon SBE 2026   ✉"), owner 19 Dec 2026. Saved data uses its own keys (`scheduleSandboxDemo.*`, `js/demo.js`
   in the showcase), so it never mixes with real drafts on the same github.io address.
 
 ## Files

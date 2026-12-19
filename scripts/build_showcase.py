@@ -312,6 +312,17 @@ DEMO_NOTE = ('<strong>Demo version:</strong> a made-up timetable and exam calend
              'are found. Your choices are saved only in this browser. '
              '<button type="button" id="demo-restore" class="demo-restore">Restore the example draft</button>')
 
+STUDIO_CREDIT = (
+    '<p class="studio-credit"><span class="sc-studio">'
+    '<svg class="prompt-mark" viewBox="0 0 162 162" aria-hidden="true"><rect class="pm-ground" width="162" height="162"/>'
+    '<path transform="translate(33.3,42.2) scale(0.3616)" d="M26.8 0L0 26.8L80.6 107.3L0 187.9L26.8 214.6L134.1 107.3Z"/>'
+    '<rect x="89" y="106" width="39.8" height="13.7"/></svg>Automation Studio</span> '
+    '<b class="sc-copy">&copy; Católica-Lisbon SBE 2026</b> '
+    '<a class="sc-mail" href="mailto:automation.studio.clsbe@ucp.pt" title="automation.studio.clsbe@ucp.pt" '
+    'aria-label="Email automation.studio.clsbe@ucp.pt"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" '
+    'stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+    '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a></p>')
+
 def page(site):
     html = (ROOT / site / 'index.html').read_text(encoding='utf-8')
     html = html.replace('<title>Schedule Sandbox · ', '<title>Schedule Sandbox · Demo version · ')
@@ -319,6 +330,14 @@ def page(site):
     html = re.sub(r'(<script src="\.\./js/site\.js[^"]*"></script>)',
                   r'\1\n<script src="data/demo-seed.js"></script>\n<script src="../js/demo.js"></script>', html, count=1)
     html = html.replace('</head>', '<link rel="stylesheet" href="../css/demo.css">\n</head>', 1)
+    # No Fenix enrollment sentence in the demo header (owner, 19 Dec 2026).
+    html, n = re.subn(r'\s*<strong>This tool is for planning only: you still need to enroll on Fenix\.</strong>', '', html)
+    assert n == 1, 'Fenix sentence not found'
+    html = html.replace('avoid overlaps. </span>', 'avoid overlaps.</span>')
+    # Automation Studio footer as in the other Studio tools (design system StudioCredit, owner 19 Dec 2026):
+    # ">_ AUTOMATION STUDIO   © Católica-Lisbon SBE 2026   ✉".
+    html, n = re.subn(r'<p class="studio-credit">.*?</p>', STUDIO_CREDIT, html, flags=re.S)
+    assert n == 1, 'credit line not found'
     # "Demo version" tag in the title row, after the Beta tag.
     html, n = re.subn(r'(<span class="th-tag th-beta"[^>]*>Beta</span>)',
                       r'\1\n      <span class="th-tag th-demo" title="Made-up timetable and exams, for demonstration">Demo version</span>', html)
@@ -354,6 +373,12 @@ DEMO_CSS = """/* Schedule Sandbox · demo version only. */
 }
 .demo-restore:focus-visible { outline: 2px solid var(--blue-ink); outline-offset: 2px; }
 @media print { .demo-restore { display: none; } }
+/* Automation Studio footer: the mail icon as in the other Studio tools (a 24px target, the address in its title). */
+.sc-mail { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin: -4px 0; color: inherit; border-radius: 4px; }
+.sc-mail:hover { color: var(--text); }
+.sc-mail:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+/* No Fenix sentence in the demo header, so the description line shows at every width. */
+.th-desc .sub-intro { display: inline !important; }
 """
 
 INDEX = """<!doctype html>
@@ -381,15 +406,16 @@ so the code and look stay the same as the real tool. GitHub Pages publishes `mai
 def build():
     OUT.mkdir(exist_ok=True)
     for sub in ('css', 'js', 'assets', 'vendor', 'master', 'undergraduate'):
-        if (OUT / sub).exists():
-            shutil.rmtree(OUT / sub)
-    shutil.copytree(ROOT / 'css', OUT / 'css')
-    shutil.copytree(ROOT / 'assets', OUT / 'assets')
-    (OUT / 'js').mkdir()
+        if (OUT / sub).exists():   # empty it (OneDrive may lock the folder itself, so it stays)
+            for f in sorted((OUT / sub).rglob('*'), reverse=True):
+                f.unlink() if f.is_file() else None
+    shutil.copytree(ROOT / 'css', OUT / 'css', dirs_exist_ok=True)
+    shutil.copytree(ROOT / 'assets', OUT / 'assets', dirs_exist_ok=True)
+    (OUT / 'js').mkdir(exist_ok=True)
     for f in ('site.js', 'theme.js', 'parser.js', 'exams.js', 'student.js'):
         shutil.copy2(ROOT / 'js' / f, OUT / 'js' / f)
-    (OUT / 'vendor').mkdir()
-    shutil.copytree(ROOT / 'vendor' / 'fonts', OUT / 'vendor' / 'fonts')
+    (OUT / 'vendor').mkdir(exist_ok=True)
+    shutil.copytree(ROOT / 'vendor' / 'fonts', OUT / 'vendor' / 'fonts', dirs_exist_ok=True)
     (OUT / 'js' / 'demo.js').write_text(DEMO_JS, encoding='utf-8')
     (OUT / 'css' / 'demo.css').write_text(DEMO_CSS, encoding='utf-8')
     (OUT / 'index.html').write_text(INDEX, encoding='utf-8')
