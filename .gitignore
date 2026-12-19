@@ -4,3 +4,6 @@ Bullet extraction*
 *.raw.csv
 # Exam planners (working files with student numbers) are never published.
 *.xlsm
+
+# Public demo (its own repo, schedule-sandbox-showcase), built by scripts/build_showcase.py
+Showcase/

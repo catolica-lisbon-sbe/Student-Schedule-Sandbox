@@ -1,0 +1,414 @@
+"""Build the public showcase (demo version) of Schedule Sandbox.
+
+Writes the folder `Showcase/` (its own git repo, catolica-lisbon-sbe/schedule-sandbox-showcase,
+git-ignored here): the Master and Undergraduate student pages with the current code and styles,
+but a MADE-UP timetable and exam calendar (real course names, invented sections, times, rooms and
+exam dates), chosen so that a visitor sees overlapping classes and same-day exams straight away.
+
+Run:  python scripts/build_showcase.py      (Python standard library only)
+Then commit and push inside Showcase/.  Never edit Showcase/ by hand: change this script.
+"""
+import datetime as dt
+import json
+import pathlib
+import re
+import shutil
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+OUT = ROOT / 'Showcase'
+SEED_VERSION = dt.date.today().isoformat() + '-1'
+
+# ---------- Weeks (Semester 2 2026/27) ----------
+
+def mondays(start, n):
+    d = dt.date.fromisoformat(start)
+    return [(d + dt.timedelta(weeks=i)).isoformat() for i in range(n)]
+
+T3 = mondays('2027-02-01', 8)
+T4 = mondays('2027-04-12', 7)
+WEEKS = {'T3': T3, 'T4': T4, 'S2': T3 + T4}
+REFERENCE_WEEKS = {'T3': T3[0], 'T4': T4[0]}
+DAYS = {'Mon': 'Monday', 'Tue': 'Tuesday', 'Wed': 'Wednesday', 'Thu': 'Thursday', 'Fri': 'Friday'}
+
+# ---------- Courses ----------
+# course(name, acronym, unit, sections); a section = (name, typology, groups, [(day, start, end, room)]).
+
+def course(name, acr, unit, sections):
+    return {'name': name, 'acr': acr, 'unit': unit, 'sections': sections}
+
+def sec(name, groups, *slots, typ=None):
+    typ = typ or re.match(r'[A-Z]+', name).group(0)
+    return (name, typ, groups, list(slots))
+
+BA = 'MSc_Bus_Analytics_S1'
+FIN1, FIN2 = 'MP_Fin_1_PE', 'MP_Fin_2_Intl_A'
+MAN, FIN = 'ELEC_MSC_MAN', 'ELEC_MSC_FIN'
+
+MASTER = [
+    # MSc Business Analytics (mandatory)
+    course('Predictive Analytics', 'Pred Analyt', 'T3', [
+        sec('TP1', BA, ('Mon', '09:30', '11:00', 'Classroom 527'), ('Wed', '09:30', '11:00', 'Classroom 527')),
+        sec('TP2', BA, ('Tue', '14:00', '15:30', 'Classroom 412'), ('Thu', '14:00', '15:30', 'Classroom 412'))]),
+    course('Causality and Randomized Experiments', 'Causality & RCTs', 'T3', [
+        sec('TP1', BA, ('Mon', '11:00', '12:30', 'Classroom 527'), ('Thu', '11:00', '12:30', 'Classroom 527')),
+        sec('TP2', BA, ('Tue', '09:30', '11:00', 'Classroom 315'), ('Fri', '09:30', '11:00', 'Classroom 315'))]),
+    course('Reinforcement Learning and Business Applications', 'Reinf Learn Bus', 'T3', [
+        sec('TP1', BA, ('Wed', '14:00', '17:00', 'Lab 1.04'))]),
+    course('Database Management', 'Database Mgmt', 'S2', [
+        sec('T1', BA, ('Fri', '11:00', '12:30', 'Auditorium Cardinal Cerejeira')),
+        sec('PL1-A', BA, ('Tue', '17:00', '18:30', 'Lab 1.04')),
+        sec('PL1-B', BA, ('Thu', '17:00', '18:30', 'Lab 1.04'))]),
+    course('AI Interpretability and Fairness', 'AI Interp Fair', 'T4', [
+        sec('TP1', BA, ('Mon', '12:30', '15:30', 'Classroom 527'))]),
+    course('Big Data Technologies', 'Big Data Tech', 'T4', [
+        sec('TP1', BA, ('Tue', '09:30', '11:00', 'Lab 1.04'), ('Thu', '09:30', '11:00', 'Lab 1.04')),
+        sec('TP2', BA, ('Wed', '14:00', '15:30', 'Lab 1.05'), ('Fri', '14:00', '15:30', 'Lab 1.05'))]),
+    course('Advanced Topics in Predictive Analytics', 'Adv Pred Analyt', 'T4', [
+        sec('TP1', BA, ('Wed', '09:30', '11:00', 'Classroom 527'), ('Fri', '09:30', '11:00', 'Classroom 527'))]),
+    # Masters in Finance (mandatory)
+    course('Risk Management', 'Risk Mgmt', 'T3', [
+        sec('TP1', FIN1, ('Mon', '14:00', '15:30', 'Classroom 517'), ('Wed', '14:00', '15:30', 'Classroom 517')),
+        sec('TP2', FIN2, ('Tue', '11:00', '12:30', 'Classroom 517'), ('Thu', '11:00', '12:30', 'Classroom 517'))]),
+    course('Empirical Corporate Finance', 'Emp Corp Fin', 'T3', [
+        sec('TP1', FIN1, ('Tue', '09:30', '11:00', 'Classroom 518'), ('Fri', '09:30', '11:00', 'Classroom 518')),
+        sec('TP2', FIN2, ('Mon', '09:30', '11:00', 'Classroom 518'), ('Wed', '09:30', '11:00', 'Classroom 518'))]),
+    course('Empirical Asset Pricing', 'Emp Asset Pr', 'T4', [
+        sec('TP1', FIN1, ('Mon', '09:30', '11:00', 'Classroom 517'), ('Wed', '09:30', '11:00', 'Classroom 517')),
+        sec('TP2', FIN2, ('Tue', '14:00', '15:30', 'Classroom 517'), ('Thu', '14:00', '15:30', 'Classroom 517'))]),
+    course('Ethics for Finance', 'Ethics Fin', 'T4', [
+        sec('TP1', FIN1 + ',' + FIN2, ('Fri', '11:00', '12:30', 'Auditorium Alfredo de Sousa'))]),
+    course('Talks by Executives', 'Talks by Exec', 'S2', [
+        sec('S1', FIN1 + ',' + FIN2, ('Thu', '18:30', '20:00', 'Auditorium Alfredo de Sousa'))]),
+    # Electives
+    course('FinTech', 'FinTech', 'T3', [
+        sec('TP1', FIN, ('Mon', '09:30', '11:00', 'Classroom 412'), ('Thu', '14:00', '15:30', 'Classroom 412'))]),
+    course('Leadership Development', 'Lead Dev', 'T3', [
+        sec('TP1', MAN, ('Tue', '14:00', '15:30', 'Classroom 315'), ('Thu', '15:30', '17:00', 'Classroom 315'))]),
+    course('Digital Transformation', 'Dig Transf', 'T3', [
+        sec('TP1', MAN, ('Tue', '11:00', '12:30', 'Classroom 413'), ('Fri', '14:00', '15:30', 'Classroom 413'))]),
+    course('Python for Finance', 'Python Fin', 'T3', [
+        sec('TP1', FIN, ('Mon', '14:00', '15:30', 'Lab 1.05')),
+        sec('TP2', FIN, ('Fri', '09:30', '11:00', 'Lab 1.05'))]),
+    course('The Business of Energy', 'Bus Energy', 'T3', [
+        sec('TP1', MAN, ('Wed', '11:00', '12:30', 'Classroom 314'))]),
+    course('Strategy in the Age of AI', 'Strat Age AI', 'T4', [
+        sec('TP1', MAN, ('Mon', '14:00', '15:30', 'Classroom 413'), ('Wed', '14:00', '15:30', 'Classroom 413')),
+        sec('TP2', MAN, ('Tue', '14:00', '15:30', 'Classroom 413'), ('Thu', '14:00', '15:30', 'Classroom 413'))]),
+    course('Machine Learning in Finance', 'ML in Finance', 'T4', [
+        sec('TP1', FIN, ('Wed', '11:00', '12:30', 'Lab 1.05'), ('Fri', '14:00', '15:30', 'Lab 1.05'))]),
+    course('Mergers and Acquisitions', 'M&A', 'T4', [
+        sec('TP1', FIN, ('Tue', '11:00', '12:30', 'Classroom 518'), ('Thu', '11:00', '12:30', 'Classroom 518')),
+        sec('TP2', FIN, ('Mon', '17:00', '18:30', 'Classroom 518'), ('Wed', '17:00', '18:30', 'Classroom 518'))]),
+    course('Private Equity', 'Private Equity', 'T4', [
+        sec('TP1', FIN, ('Mon', '15:30', '17:00', 'Classroom 412'), ('Wed', '15:30', '17:00', 'Classroom 412'))]),
+    course('Luxury Strategy', 'Lux Strat', 'T4', [
+        sec('TP1', MAN, ('Tue', '15:30', '17:00', 'Classroom 314'), ('Thu', '15:30', '17:00', 'Classroom 314')),
+        sec('TP2', MAN, ('Fri', '15:30', '18:30', 'Classroom 314'))]),
+    course('The Business of Fashion', 'Bus Fashion', 'T4', [
+        sec('TP1', MAN, ('Tue', '18:30', '20:00', 'Classroom 315'))]),
+    course('Climate Finance', 'Clim Fin', 'T4', [
+        sec('TP1', FIN, ('Thu', '17:00', '18:30', 'Classroom 412'))]),
+    course('Impact Investing', 'Impact Invest', 'T4', [
+        sec('TP1', MAN, ('Fri', '11:00', '12:30', 'Classroom 413'))]),
+    course('Spanish Language Course | Level A1', 'Spanish A1', 'S2', [
+        sec('TP1', MAN, ('Wed', '18:30', '20:00', 'Classroom 210'))]),
+]
+
+# Exams: Midterms at the end of Trimester 3, Endterms at the end of Trimester 4.
+MASTER_PERIODS = [
+    {'id': 'MSC_MID', 'season': 'Midterms', 'ranges': [{'start': '2027-03-29', 'end': '2027-04-02'}]},
+    {'id': 'MSC_END', 'season': 'Endterms', 'ranges': [{'start': '2027-05-31', 'end': '2027-06-04'}]},
+]
+MASTER_EXAMS = {
+    'MSC_MID': {
+        '2027-03-29': ['Risk Management', 'Digital Transformation'],
+        '2027-03-30': ['Predictive Analytics', 'FinTech'],                       # same day
+        '2027-03-31': ['Causality and Randomized Experiments', 'Empirical Corporate Finance'],
+        '2027-04-01': ['Reinforcement Learning and Business Applications', 'Python for Finance'],
+        '2027-04-02': ['The Business of Energy', 'Leadership Development'],
+    },
+    'MSC_END': {
+        '2027-05-31': ['Mergers and Acquisitions', 'Climate Finance', 'Strategy in the Age of AI'],
+        '2027-06-01': ['AI Interpretability and Fairness', 'Private Equity'],
+        '2027-06-02': ['Big Data Technologies', 'Machine Learning in Finance', 'Empirical Asset Pricing'],  # same day
+        '2027-06-03': ['Advanced Topics in Predictive Analytics', 'Luxury Strategy', 'Spanish Language Course | Level A1'],
+        '2027-06-04': ['Database Management', 'Ethics for Finance', 'Impact Investing',
+                       'The Business of Fashion'],
+    },
+}
+# The example draft: MSc Business Analytics, mandatory courses locked, four electives (two overlaps).
+MASTER_SEED = {
+    'program': 'MSc_Bus_Analytics',
+    'fixed': [('Predictive Analytics', 'TP1'), ('Causality and Randomized Experiments', 'TP1'),
+              ('Reinforcement Learning and Business Applications', 'TP1'), ('Database Management', 'PL1-A'),
+              ('AI Interpretability and Fairness', 'TP1'), ('Big Data Technologies', 'TP1'),
+              ('Advanced Topics in Predictive Analytics', 'TP1')],
+    'electives': [('FinTech', 'TP1'), ('Leadership Development', 'TP1'),
+                  ('Strategy in the Age of AI', 'TP1'), ('Machine Learning in Finance', 'TP1')],
+}
+
+def ug(year, prog, *sections):
+    return ','.join(f'Y{year}_{prog}_SECTION_{s}' for s in sections)
+
+UGE, EXC = 'ELEC_UG', 'Exchange Ug'
+BA1, BA2, BA12 = ug(2, 'IUP_BA', 1), ug(2, 'IUP_BA', 2), ug(2, 'IUP_BA', 1, 2)
+EF = ug(2, 'IUP_EF', 1)
+
+UNDERGRADUATE = [
+    # IUP Business Administration, 2nd year (mandatory)
+    course('Applied Data Analytics', 'Appl Data Analyt', 'S2', [
+        sec('T1', BA12, ('Mon', '09:30', '11:00', 'Auditorium Cardinal Cerejeira')),
+        sec('PL1', BA1, ('Wed', '09:30', '11:00', 'Lab 1.04')),
+        sec('PL2', BA2, ('Wed', '11:00', '12:30', 'Lab 1.04'))]),
+    course('Entrepreneurship and Innovation', 'Entrep Innov', 'S2', [
+        sec('TP1', BA1 + ',' + EXC, ('Tue', '09:30', '11:00', 'Classroom 210'), ('Thu', '09:30', '11:00', 'Classroom 210')),
+        sec('TP2', BA2 + ',' + EXC, ('Tue', '14:00', '15:30', 'Classroom 210'), ('Thu', '14:00', '15:30', 'Classroom 210'))]),
+    course('Operations Management', 'Ops Mgmt', 'S2', [
+        sec('TP1', BA1, ('Mon', '11:00', '12:30', 'Classroom 211'), ('Fri', '09:30', '11:00', 'Classroom 211')),
+        sec('TP2', BA2, ('Mon', '14:00', '15:30', 'Classroom 211'), ('Fri', '11:00', '12:30', 'Classroom 211'))]),
+    course('International Management', 'Intl Mgmt', 'S2', [
+        sec('TP1', BA1, ('Wed', '14:00', '15:30', 'Classroom 212')),
+        sec('TP2', BA2, ('Thu', '11:00', '12:30', 'Classroom 212'))]),
+    course('Cross Cultural Management', 'Cross-Cult Mgmt', 'T3', [
+        sec('TP1', BA1 + ',' + EXC, ('Tue', '11:00', '12:30', 'Classroom 213'), ('Thu', '11:00', '12:30', 'Classroom 213')),
+        sec('TP2', BA2 + ',' + EXC, ('Mon', '15:30', '17:00', 'Classroom 213'), ('Wed', '15:30', '17:00', 'Classroom 213'))]),
+    course('Ethics and Social Responsibility', 'Ethics Soc Resp', 'T4', [
+        sec('TP1', BA12 + ',' + EF, ('Tue', '11:00', '12:30', 'Auditorium Alfredo de Sousa'))]),
+    # IUP Business Administration, 1st year (so the Year filter shows)
+    course('Mathematics II', 'Mathematics II', 'S2', [
+        sec('TP1', ug(1, 'IUP_BA', 1), ('Mon', '08:00', '09:30', 'Classroom 110'), ('Thu', '08:00', '09:30', 'Classroom 110')),
+        sec('TP2', ug(1, 'IUP_BA', 2), ('Tue', '08:00', '09:30', 'Classroom 110'), ('Fri', '08:00', '09:30', 'Classroom 110'))]),
+    course('Statistics for Business and Economics', 'Stats Bus Econ', 'S2', [
+        sec('TP1', ug(1, 'IUP_BA', 1), ('Wed', '08:00', '09:30', 'Classroom 111'), ('Fri', '12:30', '14:00', 'Classroom 111')),
+        sec('TP2', ug(1, 'IUP_BA', 2), ('Mon', '12:30', '14:00', 'Classroom 111'), ('Thu', '12:30', '14:00', 'Classroom 111'))]),
+    # IUP Economics & Finance, 2nd year
+    course('Finance II', 'Finance II', 'S2', [
+        sec('TP1', EF, ('Mon', '11:00', '12:30', 'Classroom 214'), ('Wed', '11:00', '12:30', 'Classroom 214'))]),
+    course('International Corporate Finance', 'Intl Corp Fin', 'S2', [
+        sec('TP1', EF, ('Tue', '14:00', '15:30', 'Classroom 214'))]),
+    course('Econometrics', 'Econometrics', 'S2', [
+        sec('TP1', EF + ',' + EXC, ('Thu', '09:30', '11:00', 'Lab 1.05'), ('Fri', '09:30', '11:00', 'Lab 1.05'))]),
+    # Electives (some also open to exchange students)
+    course('Introduction to Python Programming', 'Intro Python', 'S2', [
+        sec('TP1', UGE + ',' + EXC, ('Fri', '14:00', '15:30', 'Lab 1.04'))]),
+    course('Sports Economics', 'Sports Econ', 'S2', [
+        sec('TP1', UGE + ',' + EXC, ('Thu', '09:30', '11:00', 'Classroom 310')),
+        sec('TP2', UGE + ',' + EXC, ('Thu', '15:30', '17:00', 'Classroom 310'))]),
+    course('Social Entrepreneurship', 'Soc Entrep', 'S2', [
+        sec('TP1', UGE, ('Wed', '17:00', '18:30', 'Classroom 311')),
+        sec('TP2', UGE, ('Thu', '17:00', '18:30', 'Classroom 311'))]),
+    course('Capital Markets and Institutions', 'Cap Mkts Inst', 'S2', [
+        sec('TP1', UGE + ',' + EXC, ('Tue', '15:30', '17:00', 'Classroom 312'))]),
+    course('Negotiation', 'Negotiation', 'T3', [
+        sec('TP1', UGE + ',' + EXC, ('Wed', '11:00', '12:30', 'Classroom 313'))]),
+    course('Energy Transition Challenges', 'Energy Transit', 'T3', [
+        sec('TP1', UGE, ('Mon', '14:00', '15:30', 'Classroom 314'))]),
+    course('Fashion and Sustainability', 'Fashion Sust', 'T3', [
+        sec('TP1', UGE, ('Fri', '11:00', '12:30', 'Classroom 315'))]),
+    course('Building an AI-Native Company: From Idea to Live Product', 'Build AI Comp', 'T4', [
+        sec('TP1', UGE + ',' + EXC, ('Tue', '11:00', '12:30', 'Lab 1.05'), ('Thu', '14:00', '15:30', 'Lab 1.05'))]),
+    course('Luxury Branding and Sustainability', 'Lux Brand Sust', 'T4', [
+        sec('TP1', UGE, ('Wed', '11:00', '12:30', 'Classroom 313'))]),
+    course('Behavioral Decision-Making', 'Behavior Dec Mak', 'T4', [
+        sec('TP1', UGE + ',' + EXC, ('Mon', '14:00', '15:30', 'Classroom 312'))]),
+    course('The Macroeconomics of Artificial Intelligence', 'Macro of AI', 'T4', [
+        sec('TP1', UGE, ('Thu', '15:30', '17:00', 'Classroom 311'))]),
+    course('Consumer Psychology', 'Cons Psychology', 'T4', [
+        sec('TP1', UGE, ('Fri', '11:00', '12:30', 'Classroom 310'))]),
+]
+
+UG_PERIODS = [
+    {'id': 'UG_MID', 'season': 'Midterms', 'ranges': [{'start': '2027-03-15', 'end': '2027-03-19'}]},
+    {'id': 'UG_END', 'season': 'Endterms', 'ranges': [{'start': '2027-03-29', 'end': '2027-04-02'},
+                                                      {'start': '2027-05-31', 'end': '2027-06-04'}]},
+    {'id': 'UG_FINAL', 'season': 'Final Exams', 'ranges': [{'start': '2027-06-07', 'end': '2027-06-18'}]},
+]
+UG_EXAMS = {
+    'UG_MID': {
+        '2027-03-15': ['Sports Economics', 'Mathematics II'],
+        '2027-03-16': ['Applied Data Analytics', 'Introduction to Python Programming'],   # same day
+        '2027-03-17': ['Entrepreneurship and Innovation', 'Finance II'],
+        '2027-03-18': ['Operations Management', 'Statistics for Business and Economics'],
+        '2027-03-19': ['International Management', 'Econometrics'],
+    },
+    'UG_END': {
+        '2027-03-30': ['Cross Cultural Management'],
+        '2027-03-31': ['Energy Transition Challenges', 'Negotiation'],
+        '2027-04-01': ['Fashion and Sustainability'],
+        '2027-06-01': ['Ethics and Social Responsibility', 'Building an AI-Native Company: From Idea to Live Product'],  # same day
+        '2027-06-02': ['Luxury Branding and Sustainability', 'Consumer Psychology'],
+        '2027-06-03': ['Behavioral Decision-Making'],
+        '2027-06-04': ['The Macroeconomics of Artificial Intelligence'],
+    },
+    'UG_FINAL': {
+        '2027-06-08': ['Applied Data Analytics', 'Mathematics II'],
+        '2027-06-09': ['Entrepreneurship and Innovation', 'International Corporate Finance'],
+        '2027-06-10': ['Operations Management', 'Sports Economics'],                       # same day
+        '2027-06-11': ['International Management', 'Statistics for Business and Economics'],
+        '2027-06-14': ['Introduction to Python Programming', 'Finance II'],
+        '2027-06-15': ['Social Entrepreneurship', 'Econometrics'],
+        '2027-06-16': ['Capital Markets and Institutions'],
+    },
+}
+UG_SEED = {
+    'program': 'IUP_BA',
+    'fixed': [('Applied Data Analytics', 'PL1'), ('Entrepreneurship and Innovation', 'TP1'),
+              ('Operations Management', 'TP1'), ('International Management', 'TP1'),
+              ('Cross Cultural Management', 'TP1'), ('Ethics and Social Responsibility', 'TP1')],
+    'electives': [('Introduction to Python Programming', 'TP1'), ('Sports Economics', 'TP1'),
+                  ('Negotiation', 'TP1'), ('Building an AI-Native Company: From Idea to Live Product', 'TP1')],
+}
+
+# ---------- Writing ----------
+
+def codes(courses, prefix):
+    return {c['name']: f'{prefix}.{i + 101}' for i, c in enumerate(courses)}
+
+def rows(courses, code_of):
+    out = []
+    for c in courses:
+        for name, typ, groups, slots in c['sections']:
+            for day, start, end, room in slots:
+                out.append({
+                    'ModuleName': c['name'], 'ModuleAcronym': c['acr'], 'ModuleCode': code_of[c['name']],
+                    'Typology': typ, 'SectionName': name, 'StudentGroup': groups, 'Unit': c['unit'],
+                    'Classroom': room, 'WeekdayName': DAYS[day], 'StartTime': start, 'EndTime': end,
+                    'Week': ','.join(WEEKS[c['unit']]), 'Annotations': '',
+                })
+    return out
+
+def exams(periods, by_period, courses):
+    names = {c['name'] for c in courses}
+    season = {p['id']: p['season'] for p in periods}
+    out = []
+    for pid, days in by_period.items():
+        for date, cs in days.items():
+            for name in cs:
+                assert name in names, name
+                out.append({'period': pid, 'season': season[pid], 'date': date, 'course': name})
+    return out
+
+def seed(spec, code_of):
+    # Same shape as the student page's saved data (localStorage), step 2 with the program courses locked.
+    sel = lambda pairs, start: [[code_of[n], {'option': o, 'color': start + i}] for i, (n, o) in enumerate(pairs)]
+    return {
+        'version': SEED_VERSION,
+        'state': {
+            'drafts': [{'id': 'd1', 'name': 'Draft 1', 'selections': sel(spec['electives'], len(spec['fixed']))}],
+            'draftId': 'd1', 'programme': '', 'unit': '', 'year': 0,
+            'fixed': sel(spec['fixed'], 0), 'myProgram': spec['program'], 'step': 2,
+        },
+    }
+
+HEADER = '/* Schedule Sandbox · DEMO VERSION. Made-up timetable: real course names, invented sections,\n' \
+         ' * times, rooms and exam dates. Generated by scripts/build_showcase.py, do not edit by hand. */\n'
+
+def write_js(path, var, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(HEADER + f'window.{var} = ' + json.dumps(value, ensure_ascii=False, indent=1) + ';\n', encoding='utf-8')
+
+DEMO_NOTE = ('<strong>Demo version:</strong> a made-up timetable and exam calendar. The course names are real, but '
+             'sections, times, rooms and exam dates are invented to show how overlapping classes and same-day exams '
+             'are found. Your choices are saved only in this browser. '
+             '<button type="button" id="demo-restore" class="demo-restore">Restore the example draft</button>')
+
+def page(site):
+    html = (ROOT / site / 'index.html').read_text(encoding='utf-8')
+    html = html.replace('<title>Schedule Sandbox · ', '<title>Schedule Sandbox · Demo version · ')
+    # Demo files: the example draft and the demo switch, right after site.js (before the page reads its saved data).
+    html = re.sub(r'(<script src="\.\./js/site\.js[^"]*"></script>)',
+                  r'\1\n<script src="data/demo-seed.js"></script>\n<script src="../js/demo.js"></script>', html, count=1)
+    html = html.replace('</head>', '<link rel="stylesheet" href="../css/demo.css">\n</head>', 1)
+    # "Demo version" tag in the title row, after the Beta tag.
+    html, n = re.subn(r'(<span class="th-tag th-beta"[^>]*>Beta</span>)',
+                      r'\1\n      <span class="th-tag th-demo" title="Made-up timetable and exams, for demonstration">Demo version</span>', html)
+    assert n == 1, 'Beta tag not found'
+    html, n = re.subn(r'<div class="beta-note" role="note">.*?</div>',
+                      f'<div class="beta-note" role="note">\n    {DEMO_NOTE}\n  </div>', html, flags=re.S)
+    assert n == 1, 'footer note not found'
+    return html
+
+DEMO_JS = r"""/* Schedule Sandbox · demo version: its own saved data (never mixed with the real Sandbox on the same
+ * address), and the example draft, put in place on the first visit and by "Restore the example draft". */
+(function () {
+  'use strict';
+  var site = window.Site, seed = window.DEMO_SEED;
+  site.keyPrefix = site.keyPrefix.replace(/^scheduleSandbox/, 'scheduleSandboxDemo');
+  site.demo = true;
+  var key = site.key('student.v1'), seen = site.key('demoSeed');
+  function put() {
+    try { localStorage.setItem(key, JSON.stringify(seed.state)); localStorage.setItem(seen, seed.version); } catch (e) { /* ignore */ }
+  }
+  try { if (seed && localStorage.getItem(seen) !== seed.version) put(); } catch (e) { /* ignore */ }
+  document.addEventListener('click', function (ev) {
+    if (ev.target && ev.target.id === 'demo-restore') { put(); location.reload(); }
+  });
+})();
+"""
+
+DEMO_CSS = """/* Schedule Sandbox · demo version only. */
+.th-demo { background: var(--on-header); border-color: var(--on-header); color: var(--header, #0061FF); }
+.demo-restore {
+  margin-left: 4px; padding: 0; border: 0; background: none; font: inherit; color: var(--blue-ink);
+  text-decoration: underline; text-underline-offset: 2px; cursor: pointer;
+}
+.demo-restore:focus-visible { outline: 2px solid var(--blue-ink); outline-offset: 2px; }
+@media print { .demo-restore { display: none; } }
+"""
+
+INDEX = """<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Schedule Sandbox · Demo version</title>
+<meta http-equiv="refresh" content="0; url=master/"></head>
+<body><p><a href="master/">Master Programs demo</a> · <a href="undergraduate/">Undergraduate Programs demo</a></p></body></html>
+"""
+
+README = """# Schedule Sandbox · showcase (demo version)
+
+Public demo of **Schedule Sandbox**, the Automation Studio tool that lets Católica-Lisbon SBE students
+build a weekly timetable, choose sections and see overlapping classes and same-day exams before enrolling.
+Linked from the Automation Studio portfolio.
+
+- Master Programs demo: `master/` · Undergraduate Programs demo: `undergraduate/` (`index.html` forwards to `master/`).
+- **Made-up data**: real course names, but invented sections, times, rooms and exam dates, chosen so that
+  overlaps show straight away. Each page opens with an example draft; "Restore the example draft" in the
+  footer brings it back. Choices are saved only in the visitor's browser, apart from the real Sandbox.
+- No admin page, no upload, no publishing, no personal data.
+
+**Generated, do not edit.** Built from the Student-Schedule-Sandbox project by `scripts/build_showcase.py`,
+so the code and look stay the same as the real tool. GitHub Pages publishes `main`.
+"""
+
+def build():
+    OUT.mkdir(exist_ok=True)
+    for sub in ('css', 'js', 'assets', 'vendor', 'master', 'undergraduate'):
+        if (OUT / sub).exists():
+            shutil.rmtree(OUT / sub)
+    shutil.copytree(ROOT / 'css', OUT / 'css')
+    shutil.copytree(ROOT / 'assets', OUT / 'assets')
+    (OUT / 'js').mkdir()
+    for f in ('site.js', 'theme.js', 'parser.js', 'exams.js', 'student.js'):
+        shutil.copy2(ROOT / 'js' / f, OUT / 'js' / f)
+    (OUT / 'vendor').mkdir()
+    shutil.copytree(ROOT / 'vendor' / 'fonts', OUT / 'vendor' / 'fonts')
+    (OUT / 'js' / 'demo.js').write_text(DEMO_JS, encoding='utf-8')
+    (OUT / 'css' / 'demo.css').write_text(DEMO_CSS, encoding='utf-8')
+    (OUT / 'index.html').write_text(INDEX, encoding='utf-8')
+    (OUT / 'README.md').write_text(README, encoding='utf-8')
+    now = dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')
+    for site, courses, prefix, periods, by_period, spec in (
+            ('master', MASTER, 'DM', MASTER_PERIODS, MASTER_EXAMS, MASTER_SEED),
+            ('undergraduate', UNDERGRADUATE, 'DU', UG_PERIODS, UG_EXAMS, UG_SEED)):
+        code_of = codes(courses, prefix)
+        d = OUT / site / 'data'
+        write_js(d / 'timetable-data.js', 'SCHEDULE_DATA', {
+            'generatedAt': now, 'source': 'Demo version (made-up timetable)',
+            'referenceWeeks': REFERENCE_WEEKS, 'rows': rows(courses, code_of)})
+        write_js(d / 'exam-data.js', 'EXAM_DATA', {
+            'generatedAt': now, 'source': 'Demo version (made-up exam calendar)',
+            'periods': periods, 'exams': exams(periods, by_period, courses)})
+        write_js(d / 'demo-seed.js', 'DEMO_SEED', seed(spec, code_of))
+        (OUT / site / 'index.html').write_text(page(site), encoding='utf-8')
+    print('Built', OUT)
+
+if __name__ == '__main__':
+    build()

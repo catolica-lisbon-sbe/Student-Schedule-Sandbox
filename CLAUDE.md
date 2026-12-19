@@ -147,6 +147,18 @@ Undergraduate Programs. The root `index.html` and `admin.html` only redirect to 
   disclaimer. While printing, the page title (which the browser prints at the top of each page) is "Católica Lisbon School of Business and Economics" (owner). The course list has a "Your courses" heading ("Your courses and sections" on the new versions). New versions (owner, Dec 2026): mono "WEEKLY TIMETABLE" title over a thin blue line with the draft stamp at the right (no "My timetable" line, the draft name is only in the stamp); "Your courses" = one line per course with a 3px bar in its type colour, the section in a small mono box and day/time/room muted below. Printout in line with the Sandbox DS (owner, 9 Dec 2026, CSS block at the end of `styles.css`): exam list headings like the other section titles (mono over a thin blue line) and naming their trimester ("Exams · Trimester 1", `.print-term`, print only, since the grids are on page 1), 8px corners and `#DADADA` lines, an overlap box as readable as on screen (11px), and the disclaimer followed by the credit line (now only "© Católica-Lisbon SBE 2026") at the end of page 2. Checked with headless Chrome print-to-PDF: two pages on both sites. The phone rules also apply when printing, so the print CSS forces the timetable to show
   (it was hidden in Chrome, which printed only the header). Checked with Chrome "print to PDF".
 
+## Showcase (demo version, owner 19 Dec 2026)
+- Public demo for the Automation Studio portfolio: repo `catolica-lisbon-sbe/schedule-sandbox-showcase`, live at
+  https://catolica-lisbon-sbe.github.io/schedule-sandbox-showcase/master/ and `/undergraduate/` (`index.html` forwards to master).
+- **Generated, never edited by hand:** `python scripts/build_showcase.py` rebuilds `Showcase/` (its own git repo,
+  git-ignored here) from the current root `css/`, `js/`, `assets/`, fonts and the two student pages; then commit and push
+  inside `Showcase/`. Rebuild after design changes so the demo matches the real tool.
+- Made-up data in the script: real course names, invented sections/times/rooms/exam dates; each site opens on an example
+  draft (MSc Business Analytics / IUP Business Administration, step 2) with two class overlaps and same-day exams.
+- Owner's choices: student pages only (no admin), a "Demo version" tag in the title row (white, after Beta), footer note
+  "Demo version: …" with "Restore the example draft". Saved data uses its own keys (`scheduleSandboxDemo.*`, `js/demo.js`
+  in the showcase), so it never mixes with real drafts on the same github.io address.
+
 ## Files
 - `master/index.html`, `undergraduate/index.html` + `js/student.js` – student screen.
 - `master/admin.html`, `undergraduate/admin.html` + `js/admin.js` – (not linked from the student pages, owner's choice; `noindex`) upload, summary/warnings, preview, **Publish to students**, data file download, Excel template.
