@@ -339,6 +339,7 @@ DEMO_CSS = """/* Schedule Sandbox · demo version only. */
 
 INDEX = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>Schedule Sandbox · Demo version</title>
+<script>location.replace('master/' + location.search + location.hash);</script>
 <meta http-equiv="refresh" content="0; url=master/"></head>
 <body><p><a href="master/">Master Programs demo</a> · <a href="undergraduate/">Undergraduate Programs demo</a></p></body></html>
 """
