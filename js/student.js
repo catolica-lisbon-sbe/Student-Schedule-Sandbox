@@ -1566,15 +1566,17 @@
     // back to step 1, so the timetable really is empty (they are shared by every draft).
     const withFixed = site.twoSteps && state.fixed.size > 0;
     const hasCourses = state.selections.size > 0 || withFixed;
-    if (!hasCourses && !reset) return;
+    // Clear all also clears the program choice and goes back to step 1 (owner, 21 Dec 2026).
+    const hadProgram = site.twoSteps && !!state.myProgram;
+    if (!hasCourses && !hadProgram && !reset) return;
     hideUndo();
     const draft = currentDraft();
     const before = { draft, selections: new Map(draft.selections), fixed: withFixed ? new Map(state.fixed) : null,
-      step: state.step, myProgram: state.myProgram };
+      step: state.step, myProgram: state.myProgram, year: state.year };
     draft.selections.clear();
     if (withFixed) { state.fixed.clear(); state.step = 1; }
+    if (site.twoSteps) { state.myProgram = ''; state.step = 1; state.year = 0; state.editFixed = ''; }
     if (reset) {
-      state.myProgram = ''; state.step = 1;
       state.search = ''; $('search').value = '';
       state.unit = ''; state.year = 0; state.programme = '';
       state.suggest = { on: false, i: 0 };
@@ -1585,7 +1587,7 @@
     state.preview = null;
     update();
     if (reset) window.scrollTo({ top: 0 });
-    if (!hasCourses) return;                 // nothing was removed: no Undo needed
+    if (!hasCourses && !hadProgram) return;  // nothing was removed: no Undo needed
     undo = Object.assign(before, { reset, timer: setTimeout(hideUndo, 7000) });
     const toast = document.createElement('div');
     toast.id = 'undo-toast';
@@ -1602,7 +1604,7 @@
           u.fixed.forEach((sel, code) => { if (!state.fixed.has(code)) state.fixed.set(code, sel); });
           state.step = u.step;
         }
-        if (u.reset && !state.myProgram) { state.myProgram = u.myProgram; state.step = u.step; }
+        if (!state.myProgram && u.myProgram) { state.myProgram = u.myProgram; state.step = u.step; state.year = u.year || 0; }
         update();
       }
     });
