@@ -168,6 +168,9 @@
   function isExchange() { return state.myProgram === 'EXCHANGE'; }
 
   function persist() {
+    // No timetable published (cleared on the admin page): keep the student's saved drafts untouched, so
+    // they come back when a timetable with those courses is published (owner, 22 Dec 2026).
+    if (!data.courses.length) return;
     save(STORE_KEY, {
       drafts: state.drafts.map(d => ({ id: d.id, name: d.name, selections: [...d.selections] })),
       draftId: state.draftId,
@@ -517,6 +520,11 @@
   // The course list holds every course; added ones stay in their place with a black
   // "Added ✓" button that removes them (owner's choice), and are also tiles in Your courses.
   function renderList(list) {
+    if (!data.courses.length) {
+      $('sidebar').classList.add('no-data');
+      $('course-list').innerHTML = `<p class="pc-intro no-data-note">There is no timetable available at the moment. Please check again later. Your saved drafts are kept in this browser.</p>`;
+      return;
+    }
     if (site.twoSteps) renderSteps();
     if (state.step === 1) $('suggest-bar').innerHTML = '';
     if (site.twoSteps && state.step === 1) { renderStep1(list); return; }
@@ -986,7 +994,9 @@
         html += '</div>';
       });
 
-      if (!list.length && !ghost) {
+      if (!data.courses.length) {
+        html += `<div class="tt-empty">There is no timetable available<br>at the moment.</div>`;
+      } else if (!list.length && !ghost) {
         html += state.selections.size
           ? `<div class="tt-empty">Pick a section for your courses<br>to see them here.</div>`
           : `<div class="tt-empty">Your timetable is empty.<br>${site.twoSteps ? 'Tick courses in the list or drag them here.' : 'Add courses with “+ Add” or drag them here.'}</div>`;

@@ -97,7 +97,9 @@
     const data = await loadDataFile(k.file, k.name);
     const el = $(k.el);
     if (!el) return data;
-    el.innerHTML = data
+    el.innerHTML = data && data.cleared
+      ? `<b>Live for students now:</b> nothing, cleared ${esc(when(data.generatedAt))}`
+      : data
       ? `<b>Live for students now:</b> “${esc(data.source || 'unknown file')}”` +
         (data.generatedAt ? ` · published ${esc(when(data.generatedAt))}` : '') + ` · ${esc(k.count(data))}`
       : '<b>Live for students now:</b> nothing published yet.';
@@ -560,6 +562,50 @@
       button.disabled = false;
     }
   }
+
+  /* ---------- Clear what students see (this site only) ---------- */
+  // Publishes an empty data file, the same way as Publish. The other site, the Bullet drafts and the
+  // students' saved drafts are not touched.
+  const CLEAR = {
+    timetable: { what: 'timetable', path: 'timetable-data.js',
+      js: at => 'window.SCHEDULE_DATA = ' + JSON.stringify({ generatedAt: at, source: '', cleared: true, rows: [] }, null, 1) + ';\n' },
+    exam: { what: 'exam calendar', path: 'exam-data.js',
+      js: at => 'window.EXAM_DATA = ' + JSON.stringify({ generatedAt: at, source: '', cleared: true, periods: [], exams: [] }, null, 1) + ';\n' },
+  };
+
+  async function doClear(kinds) {
+    const siteName = site.id === 'master' ? 'Master' : 'Undergraduate';
+    if (!publishSettings().token) {
+      setStatus('clear-status', 'bad', 'Publishing is not set up in this browser yet. Add your GitHub token under <a href="#publishing">Publishing settings</a> (once), then try again.');
+      return;
+    }
+    const names = kinds.map(k => CLEAR[k].what).join(' and the ');
+    if (!confirm(`Clear the ${names} on the live ${siteName} site?\n\n${siteName} students will no longer see ${kinds.length > 1 ? 'them' : 'it'}, within 1–2 minutes, until you publish again.`)) return;
+    const buttons = ['clear-timetable', 'clear-exams', 'clear-both'].map($);
+    buttons.forEach(b => { b.disabled = true; });
+    setStatus('clear-status', 'busy', 'Clearing…');
+    const done = [];
+    try {
+      for (const kind of kinds) {
+        const c = CLEAR[kind];
+        const previous = (window[LIVE[kind].name] || {}).generatedAt;
+        await publishFile(`${site.id}/data/${c.path}`,
+          `/* No ${c.what} published: cleared on the admin page (admin.html). */\n` + c.js(new Date().toISOString()),
+          `Clear the published ${c.what} of ${siteName} (admin page)`);
+        done.push(c.what);
+        waitForLive(kind, previous);    // refreshes the "Live for students now" line
+      }
+      setStatus('clear-status', 'ok', `✓ Cleared the ${names} on the ${siteName} site. Students will see the change within 1–2 minutes (they may need to refresh the page).`);
+    } catch (e) {
+      setStatus('clear-status', 'bad', (done.length ? `The ${done.join(' and the ')} was cleared, but the rest was not. ` : '✕ Not cleared. ') + esc(e.message));
+    } finally {
+      buttons.forEach(b => { b.disabled = false; });
+    }
+  }
+
+  $('clear-timetable').addEventListener('click', () => doClear(['timetable']));
+  $('clear-exams').addEventListener('click', () => doClear(['exam']));
+  $('clear-both').addEventListener('click', () => doClear(['timetable', 'exam']));
 
   $('publish-data').addEventListener('click', () => doPublish('timetable'));
   $('exam-publish').addEventListener('click', () => doPublish('exam'));

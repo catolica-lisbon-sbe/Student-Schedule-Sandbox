@@ -304,6 +304,10 @@ header) and a centered beta disclaimer in the footer (replaces the old "Always c
   only sent to api.github.com and never shown again. Errors are explained in plain words (401 expired,
   403 no permission, 404 wrong repo/branch). "Download data file" stays as the manual fallback.
 - Never ask the owner to paste the token in chat; never put a token in the repo.
+- **Clear published data** (owner, 22 Dec 2026): a panel on each admin page with Clear timetable / Clear exam calendar / Clear both
+  (`doClear` in `js/admin.js`), for that site only (owner keeps the two sites separate). It publishes an empty file
+  (`cleared: true`, no rows) with the same token, after a confirmation. With no courses the student page shows "There is no timetable
+  available at the moment…" and `persist()` saves nothing, so students' drafts survive and come back with the next timetable.
 - Each publish panel starts with **"Live for students now:"** (source, publish time, rows/exams), read from the
   published data file with `?t=` so it is never the browser's saved copy; after a publish it re-checks every
   20 s (up to 5 min) and then says "now live for students".

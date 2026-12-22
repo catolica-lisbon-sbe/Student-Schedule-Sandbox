@@ -1490,3 +1490,7 @@ a { color: var(--blue-ink); }
 @media screen and (max-width: 860px) {
   .suggest-bar { position: sticky; top: 55px; z-index: 4; background: var(--surface); }
 }
+
+/* No timetable published: only a sentence in the course panel (owner, 22 Dec 2026). */
+.sidebar.no-data :is(.filters, .step1-fields, .step-tip, .stepper, .suggest-bar) { display: none !important; }
+.no-data-note { margin: 4px 2px; }

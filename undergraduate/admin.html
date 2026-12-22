@@ -8,9 +8,9 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <meta name="color-scheme" content="light dark">
-<link rel="stylesheet" href="../css/styles.css?v=20261222b">
-<script src="../js/site.js?v=20261222b"></script>
-<script src="../js/theme.js?v=20261222b"></script>
+<link rel="stylesheet" href="../css/styles.css?v=20261222c">
+<script src="../js/site.js?v=20261222c"></script>
+<script src="../js/theme.js?v=20261222c"></script>
 </head>
 <body>
 <header class="app-header">
@@ -136,6 +136,21 @@
     </div>
   </section>
 
+  <section class="panel" id="clear-published">
+    <div class="bar">Clear published data</div>
+    <div class="panel-body">
+    <h2>Clear what Undergraduate students see</h2>
+    <p class="lead">Removes the timetable (from Bullet), the exam calendar (from the exam planner) or both from the live Undergraduate site only. Students see “There is no timetable available at the moment” until you publish again. Their saved drafts stay in their browsers, and come back for the courses and sections that are in the next timetable.</p>
+    <p class="lead">To bring the data back, load it above and publish again: the timetable first, then the exams.</p>
+    <div class="actions">
+      <button class="btn" id="clear-timetable">Clear timetable</button>
+      <button class="btn" id="clear-exams">Clear exam calendar</button>
+      <button class="btn" id="clear-both">Clear both</button>
+    </div>
+    <p class="publish-status" id="clear-status" role="status"></p>
+    </div>
+  </section>
+
   <section class="panel" id="publishing">
     <div class="bar">Publishing settings</div>
     <div class="panel-body">
@@ -202,8 +217,8 @@
 
 <script src="../vendor/xlsx.full.min.js"></script>
 <script src="data/timetable-data.js"></script>
-<script src="../js/parser.js?v=20261222b"></script>
-<script src="../js/exams.js?v=20261222b"></script>
-<script src="../js/admin.js?v=20261222b"></script>
+<script src="../js/parser.js?v=20261222c"></script>
+<script src="../js/exams.js?v=20261222c"></script>
+<script src="../js/admin.js?v=20261222c"></script>
 </body>
 </html>
