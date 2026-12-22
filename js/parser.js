@@ -281,7 +281,10 @@
       const missing = REQUIRED.filter(k => !text(r[k]));
       if (missing.length) {
         if (Object.values(r).every(v => !text(v))) return; // blank line
-        add('warning', `Row ${line}: skipped – missing ${missing.join(', ')}.`);
+        // Say which class it is, so it can be found in Bullet (a row number means nothing there).
+        const what = [text(r.ModuleName) || text(r.ModuleCode), text(r.SectionName)].filter(Boolean).join(', ');
+        const when = [text(r.Unit), text(r.WeekdayName), [text(r.StartTime), text(r.EndTime)].filter(Boolean).join('–')].filter(Boolean).join(' ');
+        add('warning', `Row ${line}${what ? ` (${what}${when ? ` · ${when}` : ''})` : ''}: skipped – missing ${missing.join(', ')}.`, text(r.ModuleCode));
         skipped++;
         return;
       }

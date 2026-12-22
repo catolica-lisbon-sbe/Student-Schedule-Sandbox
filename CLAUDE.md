@@ -215,7 +215,7 @@ EndTime, Week, Annotations. Other columns are ignored. Headers match case-insens
   AND they share a **reference week** (see Trimesters). Clashes in other weeks are not shown (owner's choice).
 - Admin warnings: unpaired PL, auto-paired by number, unpaired lecture, times outside 08:00–21:30
   (kept, clipped in the grid), non-weekday rows (skipped), invalid times, missing values, duplicates,
-  same code with different names. Errors (missing columns, no usable rows) block applying.
+  same code with different names. The missing-value warning names the course, section and time, so it can be found in Bullet (owner, 22 Dec 2026). Errors (missing columns, no usable rows) block applying.
 - Program filter: StudentGroup with the class/group suffix removed
   (`MP_Man_SEI_S1_PA` → `MP_Man_SEI`, `MSc_Econ_1` → `MSc_Econ`; every Masters in Finance track, e.g. `MP_Fin_1_PE`,
   `MP_Fin_2_Intl_A`, `MP_Fin_3_FinMkts` (Semester 2 2026/27) → `MP_Fin`, owner 9 Dec 2026; `ELEC_MSC_FIN` = "Electives in Finance",
