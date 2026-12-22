@@ -65,7 +65,7 @@ MASTER = [
         sec('TP2', BA, ('Wed', '14:00', '15:30', 'Lab 1.05'), ('Fri', '14:00', '15:30', 'Lab 1.05'))]),
     course('Advanced Topics in Predictive Analytics', 'Adv Pred Analyt', 'T4', [
         sec('TP1', BA, ('Wed', '09:30', '11:00', 'Classroom 527'), ('Fri', '09:30', '11:00', 'Classroom 527'))]),
-    # Masters in Finance (mandatory)
+    # MSc Finance (FIN1) and Intl MSc Finance (FIN2), mandatory
     course('Risk Management', 'Risk Mgmt', 'T3', [
         sec('TP1', FIN1, ('Mon', '14:00', '15:30', 'Classroom 517'), ('Wed', '14:00', '15:30', 'Classroom 517')),
         sec('TP2', FIN2, ('Tue', '11:00', '12:30', 'Classroom 517'), ('Thu', '11:00', '12:30', 'Classroom 517'))]),
