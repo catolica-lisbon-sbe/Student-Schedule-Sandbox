@@ -147,10 +147,11 @@
   // Finance tracks (owner, 22 Dec 2026): MP_Fin_2_Intl_A/_B -> MP_Fin_Intl = "Intl MSc Finance"; the others
   // (MP_Fin_1_PE, MP_Fin_3_FinMkts, MP_Fin_4, MP_Fin_5_CorpFin) -> MP_Fin_MSc = "MSc Finance". Semester 1
   // 2026/27 groups (MP_Fin_S1_PA) don't say which program they are: they stay MP_Fin = "Masters in Finance".
-  // Exchange students (Bullet group "Exchange Ug", Dec 2026; a Master one later) → EXCHANGE = "Exchange".
+  // Exchange students (Bullet group "Exchange Ug", Dec 2026; on Master "Exchange Msc", also
+  // accepted as "Exchange_MSc" or "MSc Exchange", owner 22 Dec 2026) → EXCHANGE = "Exchange".
   function programmeOf(group) {
     if (/^MP_Fin_\d+(_|$)/i.test(group)) return /_Intl(_|$)/i.test(group) ? 'MP_Fin_Intl' : 'MP_Fin_MSc';
-    if (/^exchange\b/i.test(group)) return 'EXCHANGE';
+    if (/^((msc|mp|ug)[ _-]+)?exchange(?![a-z])/i.test(group)) return 'EXCHANGE';
     return group.replace(/^Y\d+_/i, '').replace(/_SECTION(_REOFFER)?(_\d+)?$/i, '')
       .replace(/_S\d+(_P[A-Z0-9]+)?$/i, '').replace(/_\d+$/, '');
   }
