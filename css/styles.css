@@ -1481,3 +1481,12 @@ a { color: var(--blue-ink); }
 .step1.exchange { --mand: var(--elec); --mand-ink: var(--elec-ink); --mand-tint: var(--elec-tint); --mand-on: var(--elec-on); }
 /* Exchange: no arrows under the sentence, so it gets the space they had above Period. */
 .sidebar.exchange .step1-fields .step-tip { margin-bottom: 10px; }
+
+/* The Suggest button and its box stay in place above the course list; only the list scrolls (owner, 22 Dec 2026). */
+.suggest-bar { flex: none; padding: 6px 12px 8px; }
+.suggest-bar:empty { display: none; }
+.suggest-bar .suggest { margin: 0; }
+/* Phones: the page itself scrolls, so the button sticks under the Course list / Timetable tabs. */
+@media screen and (max-width: 860px) {
+  .suggest-bar { position: sticky; top: 55px; z-index: 4; background: var(--surface); }
+}

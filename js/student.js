@@ -518,6 +518,7 @@
   // "Added ✓" button that removes them (owner's choice), and are also tiles in Your courses.
   function renderList(list) {
     if (site.twoSteps) renderSteps();
+    if (state.step === 1) $('suggest-bar').innerHTML = '';
     if (site.twoSteps && state.step === 1) { renderStep1(list); return; }
     const q = fold(state.search.trim());
     const matches = c =>
@@ -539,7 +540,9 @@
     // program and an elective in another.
     const electives = shown.filter(isElective);
     const others = shown.filter(c => !isElective(c));
-    $('course-list').innerHTML = suggestHtml(list) + (shown.length ? '' : none) +
+    // The Suggest button (or its box) stays in place above the list; only the courses scroll (owner, 22 Dec 2026).
+    $('suggest-bar').innerHTML = suggestHtml(list);
+    $('course-list').innerHTML = (shown.length ? '' : none) +
       (electives.length ? `<div class="list-divider elec">Electives</div>` + electives.map(c => cardHtml(c, list)).join('') : '') +
       (others.length ? `<div class="list-divider elec">Other courses</div>` + others.map(c => cardHtml(c, list)).join('') : '');
   }
@@ -1263,6 +1266,22 @@
   if ($('programme')) $('programme').addEventListener('change', e => { state.programme = e.target.value; update(); });
   $('unit').addEventListener('change', e => { state.unit = e.target.value; update(); });
 
+  // Suggest an elective: open, add the one shown, show another, close.
+  $('suggest-bar').addEventListener('click', e => {
+    const act = e.target.closest('[data-act]');
+    if (!act) return;
+    const a = act.dataset.act;
+    const cur = currentSuggestion(drawn.list);
+    state.preview = null;
+    if (a === 'suggest') state.suggest = { on: true, i: 0 };
+    else if (a === 'suggest-close') state.suggest = { on: false, i: 0 };
+    else if (a === 'suggest-next') state.suggest.i++;
+    else if (a === 'suggest-add' && cur && cur.pick) { addCourse(cur.pick.course.code, cur.pick.option.id); return; }
+    update();
+    const next = document.querySelector(a === 'suggest-close' ? '.suggest-open' : '.suggest [data-act="suggest-next"], .suggest-close');
+    if (next) next.focus({ preventScroll: true });
+  });
+
   // Course list: "+ Add", Cancel, and picking a section for a course being added.
   $('course-list').addEventListener('click', e => {
     const act = e.target.closest('button[data-act]');
@@ -1280,20 +1299,6 @@
       update();
       const cur = document.querySelector(`.pc-row[data-code="${CSS.escape(code)}"] .sec.on`);
       if (cur) { cur.focus({ preventScroll: true }); cur.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
-      return;
-    }
-    // Suggest an elective: open, add the one shown, show another, close.
-    if (act && /^suggest/.test(act.dataset.act)) {
-      const a = act.dataset.act;
-      const cur = currentSuggestion(drawn.list);
-      state.preview = null;
-      if (a === 'suggest') state.suggest = { on: true, i: 0 };
-      else if (a === 'suggest-close') state.suggest = { on: false, i: 0 };
-      else if (a === 'suggest-next') state.suggest.i++;
-      else if (a === 'suggest-add' && cur && cur.pick) { addCourse(cur.pick.course.code, cur.pick.option.id); return; }
-      update();
-      const next = document.querySelector(a === 'suggest-close' ? '.suggest-open' : '.suggest [data-act="suggest-next"], .suggest-close');
-      if (next) next.focus({ preventScroll: true });
       return;
     }
     // Step 2: the section button of an added elective, or its name, opens its section list (owner).
