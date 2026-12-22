@@ -2,8 +2,8 @@
  * To publish a new timetable, replace this file with the one downloaded
  * from the admin page (admin.html). Do not edit by hand. */
 window.SCHEDULE_DATA = {
- "generatedAt": "2026-12-22T12:08:41.335Z",
- "source": "Bullet API · Semester 2 2026/27 (fetched 22 Dec 2026, 12:07)",
+ "generatedAt": "2026-12-22T12:33:54.568Z",
+ "source": "Bullet API · Semester 2 2026/27 (fetched 22 Dec 2026, 12:32)",
  "referenceWeeks": {
   "T3": "2027-02-01",
   "T4": "2027-04-12"
@@ -1335,7 +1335,7 @@ window.SCHEDULE_DATA = {
    "ModuleCode": "L35.2135",
    "Typology": "PL",
    "SectionName": "PL5",
-   "StudentGroup": "MP_Man_ICF_S1,MP_Man_ICF_S2,MP_Fin_5_CorpFin",
+   "StudentGroup": "MP_Fin_5_CorpFin",
    "Unit": "T4",
    "Classroom": "Classroom 528",
    "WeekdayName": "Friday",
@@ -1470,7 +1470,7 @@ window.SCHEDULE_DATA = {
    "ModuleCode": "L35.2135",
    "Typology": "TP",
    "SectionName": "TP5",
-   "StudentGroup": "MP_Man_ICF_S1,MP_Man_ICF_S2,MP_Fin_5_CorpFin",
+   "StudentGroup": "MP_Fin_5_CorpFin",
    "Unit": "T4",
    "Classroom": "Classroom 513",
    "WeekdayName": "Thursday",
@@ -1485,7 +1485,7 @@ window.SCHEDULE_DATA = {
    "ModuleCode": "L35.2135",
    "Typology": "TP",
    "SectionName": "TP5",
-   "StudentGroup": "MP_Man_ICF_S1,MP_Man_ICF_S2,MP_Fin_5_CorpFin",
+   "StudentGroup": "MP_Fin_5_CorpFin",
    "Unit": "T4",
    "Classroom": "Classroom 513",
    "WeekdayName": "Tuesday",
