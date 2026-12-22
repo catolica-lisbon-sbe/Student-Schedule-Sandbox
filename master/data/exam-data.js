@@ -2,7 +2,7 @@
  * To publish a new exam calendar, replace this file with the one downloaded
  * from the admin page (admin.html). Do not edit by hand. */
 window.EXAM_DATA = {
- "generatedAt": "2026-12-18T18:02:30.948Z",
+ "generatedAt": "2026-12-22T10:41:55.825Z",
  "source": "Exams Integrated Planner v2_1 S2_2026_27.xlsm",
  "periods": [
   {
@@ -137,12 +137,6 @@ window.EXAM_DATA = {
    "period": "MSC_MID",
    "season": "Midterms",
    "date": "2027-04-01",
-   "course": "Development Economics"
-  },
-  {
-   "period": "MSC_MID",
-   "season": "Midterms",
-   "date": "2027-04-01",
    "course": "Fundamentals of Business and Economics"
   },
   {
@@ -174,12 +168,6 @@ window.EXAM_DATA = {
    "season": "Midterms",
    "date": "2027-04-03",
    "course": "Alternative Investments"
-  },
-  {
-   "period": "MSC_MID",
-   "season": "Midterms",
-   "date": "2027-04-03",
-   "course": "Competitive Intelligence"
   },
   {
    "period": "MSC_MID",
@@ -245,7 +233,7 @@ window.EXAM_DATA = {
    "period": "MSC_MID",
    "season": "Midterms",
    "date": "2027-04-06",
-   "course": "Digital Marketing"
+   "course": "Competitive Intelligence"
   },
   {
    "period": "MSC_MID",
@@ -270,12 +258,6 @@ window.EXAM_DATA = {
    "season": "Midterms",
    "date": "2027-04-06",
    "course": "Leadership Development"
-  },
-  {
-   "period": "MSC_MID",
-   "season": "Midterms",
-   "date": "2027-04-07",
-   "course": "Applied Economics"
   },
   {
    "period": "MSC_MID",
@@ -335,13 +317,13 @@ window.EXAM_DATA = {
    "period": "MSC_END",
    "season": "Endterms",
    "date": "2027-05-26",
-   "course": "Business Ethics & Social Responsibility"
+   "course": "Business Cycles and Stabilization Policy"
   },
   {
    "period": "MSC_END",
    "season": "Endterms",
    "date": "2027-05-26",
-   "course": "Labor Economics"
+   "course": "Business Ethics & Social Responsibility"
   },
   {
    "period": "MSC_END",
@@ -354,48 +336,6 @@ window.EXAM_DATA = {
    "season": "Endterms",
    "date": "2027-05-26",
    "course": "Private Equity"
-  },
-  {
-   "period": "MSC_END",
-   "season": "Endterms",
-   "date": "2027-05-27",
-   "course": "Digital Product Management"
-  },
-  {
-   "period": "MSC_END",
-   "season": "Endterms",
-   "date": "2027-05-27",
-   "course": "eContent"
-  },
-  {
-   "period": "MSC_END",
-   "season": "Endterms",
-   "date": "2027-05-27",
-   "course": "Equity Reports"
-  },
-  {
-   "period": "MSC_END",
-   "season": "Endterms",
-   "date": "2027-05-27",
-   "course": "Portfolio Management and Sustainability"
-  },
-  {
-   "period": "MSC_END",
-   "season": "Endterms",
-   "date": "2027-05-27",
-   "course": "Real Estate Finance"
-  },
-  {
-   "period": "MSC_END",
-   "season": "Endterms",
-   "date": "2027-05-27",
-   "course": "Strategy in the Age of AI"
-  },
-  {
-   "period": "MSC_END",
-   "season": "Endterms",
-   "date": "2027-05-27",
-   "course": "Time Series and Macroeconometrics"
   },
   {
    "period": "MSC_END",
@@ -413,7 +353,25 @@ window.EXAM_DATA = {
    "period": "MSC_END",
    "season": "Endterms",
    "date": "2027-05-28",
-   "course": "The Macroeconomics of Artificial Intelligence"
+   "course": "Equity Reports"
+  },
+  {
+   "period": "MSC_END",
+   "season": "Endterms",
+   "date": "2027-05-28",
+   "course": "Labor Economics"
+  },
+  {
+   "period": "MSC_END",
+   "season": "Endterms",
+   "date": "2027-05-28",
+   "course": "Portfolio Management and Sustainability"
+  },
+  {
+   "period": "MSC_END",
+   "season": "Endterms",
+   "date": "2027-05-28",
+   "course": "Real Estate Finance"
   },
   {
    "period": "MSC_END",
@@ -437,6 +395,12 @@ window.EXAM_DATA = {
    "period": "MSC_END",
    "season": "Endterms",
    "date": "2027-05-29",
+   "course": "Strategy in the Age of AI"
+  },
+  {
+   "period": "MSC_END",
+   "season": "Endterms",
+   "date": "2027-05-29",
    "course": "The Business of Fashion"
   },
   {
@@ -444,6 +408,12 @@ window.EXAM_DATA = {
    "season": "Endterms",
    "date": "2027-05-31",
    "course": "Business Research Methods (B)"
+  },
+  {
+   "period": "MSC_END",
+   "season": "Endterms",
+   "date": "2027-05-31",
+   "course": "Digital Product Management"
   },
   {
    "period": "MSC_END",
@@ -491,6 +461,12 @@ window.EXAM_DATA = {
    "period": "MSC_END",
    "season": "Endterms",
    "date": "2027-06-01",
+   "course": "Economic Globalization"
+  },
+  {
+   "period": "MSC_END",
+   "season": "Endterms",
+   "date": "2027-06-01",
    "course": "Financial Decision Making in a Business Context"
   },
   {
@@ -503,13 +479,19 @@ window.EXAM_DATA = {
    "period": "MSC_END",
    "season": "Endterms",
    "date": "2027-06-02",
-   "course": "Banking and Finance"
+   "course": "Behavioral Finance"
   },
   {
    "period": "MSC_END",
    "season": "Endterms",
    "date": "2027-06-02",
-   "course": "Language Courses"
+   "course": "Cases in Corporate Finance"
+  },
+  {
+   "period": "MSC_END",
+   "season": "Endterms",
+   "date": "2027-06-02",
+   "course": "Infrastructure Investing in an International Context"
   },
   {
    "period": "MSC_END",
@@ -521,13 +503,7 @@ window.EXAM_DATA = {
    "period": "MSC_END",
    "season": "Endterms",
    "date": "2027-06-02",
-   "course": "Mergers and Acquisitions"
-  },
-  {
-   "period": "MSC_END",
-   "season": "Endterms",
-   "date": "2027-06-02",
-   "course": "Microeconometrics"
+   "course": "Machine Learning in Finance"
   },
   {
    "period": "MSC_END",
@@ -538,14 +514,14 @@ window.EXAM_DATA = {
   {
    "period": "MSC_END",
    "season": "Endterms",
-   "date": "2027-06-03",
-   "course": "AI Interpretability and Fairness"
+   "date": "2027-06-02",
+   "course": "Time Series and Macroeconometrics"
   },
   {
    "period": "MSC_END",
    "season": "Endterms",
    "date": "2027-06-03",
-   "course": "Business Cycles and Stabilization Policy"
+   "course": "AI Interpretability and Fairness"
   },
   {
    "period": "MSC_END",
@@ -574,14 +550,14 @@ window.EXAM_DATA = {
   {
    "period": "MSC_END",
    "season": "Endterms",
-   "date": "2027-06-04",
-   "course": "Behavioral Finance"
+   "date": "2027-06-03",
+   "course": "The Macroeconomics of Artificial Intelligence"
   },
   {
    "period": "MSC_END",
    "season": "Endterms",
    "date": "2027-06-04",
-   "course": "Cases in Corporate Finance"
+   "course": "Banking and Finance"
   },
   {
    "period": "MSC_END",
@@ -599,19 +575,19 @@ window.EXAM_DATA = {
    "period": "MSC_END",
    "season": "Endterms",
    "date": "2027-06-04",
-   "course": "Economic Globalization"
+   "course": "Language Courses"
   },
   {
    "period": "MSC_END",
    "season": "Endterms",
    "date": "2027-06-04",
-   "course": "Infrastructure Investing in an International Context"
+   "course": "Mergers and Acquisitions"
   },
   {
    "period": "MSC_END",
    "season": "Endterms",
    "date": "2027-06-04",
-   "course": "Machine Learning in Finance"
+   "course": "Microeconometrics"
   },
   {
    "period": "MSC_END",
