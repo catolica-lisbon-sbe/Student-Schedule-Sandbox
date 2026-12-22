@@ -2,8 +2,8 @@
  * To publish a new timetable, replace this file with the one downloaded
  * from the admin page (admin.html). Do not edit by hand. */
 window.SCHEDULE_DATA = {
- "generatedAt": "2026-12-22T10:41:36.293Z",
- "source": "Bullet API · Semester 2 2026/27 (fetched 21 Dec 2026, 11:31)",
+ "generatedAt": "2026-12-22T12:08:41.335Z",
+ "source": "Bullet API · Semester 2 2026/27 (fetched 22 Dec 2026, 12:07)",
  "referenceWeeks": {
   "T3": "2027-02-01",
   "T4": "2027-04-12"
@@ -543,10 +543,25 @@ window.SCHEDULE_DATA = {
    "StudentGroup": "MSc_Bus_S1",
    "Unit": "S2",
    "Classroom": "Classroom 527",
-   "WeekdayName": "Monday",
-   "StartTime": "14:00",
-   "EndTime": "15:30",
-   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
+   "WeekdayName": "Tuesday",
+   "StartTime": "09:30",
+   "EndTime": "11:00",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
+   "Annotations": ""
+  },
+  {
+   "ModuleName": "Business Research Methods (B)",
+   "ModuleAcronym": "Bus Res Meth (B)",
+   "ModuleCode": "L35.1622",
+   "Typology": "PL",
+   "SectionName": "PL1",
+   "StudentGroup": "MSc_Bus_S1",
+   "Unit": "S2",
+   "Classroom": "Classroom 527",
+   "WeekdayName": "Wednesday",
+   "StartTime": "08:00",
+   "EndTime": "09:30",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08",
    "Annotations": ""
   },
   {
@@ -559,8 +574,8 @@ window.SCHEDULE_DATA = {
    "Unit": "S2",
    "Classroom": "Classroom 528",
    "WeekdayName": "Monday",
-   "StartTime": "11:00",
-   "EndTime": "12:30",
+   "StartTime": "08:00",
+   "EndTime": "09:30",
    "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
