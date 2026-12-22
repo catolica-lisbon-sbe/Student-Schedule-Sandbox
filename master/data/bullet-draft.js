@@ -2,7 +2,7 @@
  * A draft: students see it only after the admin loads it and clicks
  * "Publish to students". Replaced by every fetch; do not edit by hand. */
 window.BULLET_DRAFT = {
- "fetchedAt": "2026-12-21T11:31:26Z",
+ "fetchedAt": "2026-12-22T11:00:14Z",
  "semester": 2,
  "academicYear": "2026/2027",
  "source": "Bullet API · Semester 2 2026/27",
@@ -541,10 +541,25 @@ window.BULLET_DRAFT = {
    "StudentGroup": "MSc_Bus_S1",
    "Unit": "S2",
    "Classroom": "Classroom 527",
-   "WeekdayName": "Monday",
-   "StartTime": "14:00",
-   "EndTime": "15:30",
-   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
+   "WeekdayName": "Tuesday",
+   "StartTime": "09:30",
+   "EndTime": "11:00",
+   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
+   "Annotations": ""
+  },
+  {
+   "ModuleName": "Business Research Methods (B)",
+   "ModuleAcronym": "Bus Res Meth (B)",
+   "ModuleCode": "L35.1622",
+   "Typology": "PL",
+   "SectionName": "PL1",
+   "StudentGroup": "MSc_Bus_S1",
+   "Unit": "S2",
+   "Classroom": "Classroom 527",
+   "WeekdayName": "Wednesday",
+   "StartTime": "08:00",
+   "EndTime": "09:30",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08",
    "Annotations": ""
   },
   {
@@ -557,8 +572,8 @@ window.BULLET_DRAFT = {
    "Unit": "S2",
    "Classroom": "Classroom 528",
    "WeekdayName": "Monday",
-   "StartTime": "11:00",
-   "EndTime": "12:30",
+   "StartTime": "08:00",
+   "EndTime": "09:30",
    "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
   },
