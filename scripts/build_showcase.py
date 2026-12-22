@@ -114,6 +114,15 @@ MASTER = [
         sec('TP1', MAN, ('Wed', '18:30', '20:00', 'Classroom 210'))]),
 ]
 
+# Electives also open to exchange students ("Exchange" in the program list, owner 22 Dec 2026).
+MASTER_EXCHANGE = {'FinTech', 'Leadership Development', 'Digital Transformation', 'The Business of Energy',
+                   'Strategy in the Age of AI', 'Luxury Strategy', 'The Business of Fashion', 'Climate Finance',
+                   'Impact Investing', 'Spanish Language Course | Level A1'}
+assert MASTER_EXCHANGE <= {c['name'] for c in MASTER}
+for c in MASTER:
+    if c['name'] in MASTER_EXCHANGE:
+        c['sections'] = [(n, typ, groups + ',Exchange Msc', slots) for n, typ, groups, slots in c['sections']]
+
 # Exams: Midterms at the end of Trimester 3, Endterms at the end of Trimester 4.
 MASTER_PERIODS = [
     {'id': 'MSC_MID', 'season': 'Midterms', 'ranges': [{'start': '2027-03-29', 'end': '2027-04-02'}]},
