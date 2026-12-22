@@ -2,8 +2,8 @@
  * To publish a new timetable, replace this file with the one downloaded
  * from the admin page (admin.html). Do not edit by hand. */
 window.SCHEDULE_DATA = {
- "generatedAt": "2026-12-18T18:02:21.563Z",
- "source": "Bullet API · Semester 2 2026/27 (fetched 18 Dec 2026, 10:20)",
+ "generatedAt": "2026-12-22T10:41:36.293Z",
+ "source": "Bullet API · Semester 2 2026/27 (fetched 21 Dec 2026, 11:31)",
  "referenceWeeks": {
   "T3": "2027-02-01",
   "T4": "2027-04-12"
@@ -1504,8 +1504,8 @@ window.SCHEDULE_DATA = {
    "Unit": "T3",
    "Classroom": "Classroom 514",
    "WeekdayName": "Thursday",
-   "StartTime": "15:30",
-   "EndTime": "17:00",
+   "StartTime": "14:00",
+   "EndTime": "15:30",
    "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": "PL2A is paired with TP2."
   },
@@ -1519,8 +1519,8 @@ window.SCHEDULE_DATA = {
    "Unit": "T3",
    "Classroom": "Classroom 514",
    "WeekdayName": "Thursday",
-   "StartTime": "14:00",
-   "EndTime": "15:30",
+   "StartTime": "15:30",
+   "EndTime": "17:00",
    "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": "PL2B is paired with TP2."
   },
@@ -2659,8 +2659,8 @@ window.SCHEDULE_DATA = {
    "Unit": "T3",
    "Classroom": "Classroom 517",
    "WeekdayName": "Thursday",
-   "StartTime": "14:00",
-   "EndTime": "15:30",
+   "StartTime": "15:30",
+   "EndTime": "17:00",
    "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
@@ -2689,8 +2689,8 @@ window.SCHEDULE_DATA = {
    "Unit": "T3",
    "Classroom": "Auditorium 512-B",
    "WeekdayName": "Thursday",
-   "StartTime": "15:30",
-   "EndTime": "17:00",
+   "StartTime": "14:00",
+   "EndTime": "15:30",
    "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
