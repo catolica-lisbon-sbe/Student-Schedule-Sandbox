@@ -2,8 +2,8 @@
  * To publish a new timetable, replace this file with the one downloaded
  * from the admin page (admin.html). Do not edit by hand. */
 window.SCHEDULE_DATA = {
- "generatedAt": "2026-12-22T12:37:54.793Z",
- "source": "Bullet API · Semester 2 2026/27 (fetched 22 Dec 2026, 12:32)",
+ "generatedAt": "2026-12-22T14:02:55.688Z",
+ "source": "Bullet API · Semester 2 2026/27 (fetched 22 Dec 2026, 12:49)",
  "referenceWeeks": {
   "T3": "2027-02-01",
   "T4": "2027-04-12"
@@ -3240,7 +3240,7 @@ window.SCHEDULE_DATA = {
    "ModuleCode": "L35.1387",
    "Typology": "TP",
    "SectionName": "TP1",
-   "StudentGroup": "ELEC_MSC_MAN",
+   "StudentGroup": "MP_Man_SEI_S1_PA,MP_Man_SEI_S2_PA,MP_Man_SEI_S3_PA,MP_Man_SMkt_S1,MP_Man_SMkt_S2,MP_Man_SMkt_S3,MP_Man_IMkt_S1,MP_Man_IMkt_S2,MP_Man_IEI_S1_PA,MP_Man_IEI_S2_PA,MP_Man_ISC_S1_PA,MP_Man_ISC_S2_PA,MP_Man_ICF_S1,ELEC_MSC_MAN,MP_Man_ISC_S3_PA,MP_Man_ICF_S2",
    "Unit": "T3",
    "Classroom": "Classroom 525",
    "WeekdayName": "Monday",
@@ -3255,7 +3255,7 @@ window.SCHEDULE_DATA = {
    "ModuleCode": "L35.1387",
    "Typology": "TP",
    "SectionName": "TP1",
-   "StudentGroup": "ELEC_MSC_MAN",
+   "StudentGroup": "MP_Man_SEI_S1_PA,MP_Man_SEI_S2_PA,MP_Man_SEI_S3_PA,MP_Man_SMkt_S1,MP_Man_SMkt_S2,MP_Man_SMkt_S3,MP_Man_IMkt_S1,MP_Man_IMkt_S2,MP_Man_IEI_S1_PA,MP_Man_IEI_S2_PA,MP_Man_ISC_S1_PA,MP_Man_ISC_S2_PA,MP_Man_ICF_S1,ELEC_MSC_MAN,MP_Man_ISC_S3_PA,MP_Man_ICF_S2",
    "Unit": "T3",
    "Classroom": "Classroom 526",
    "WeekdayName": "Wednesday",
@@ -3270,7 +3270,7 @@ window.SCHEDULE_DATA = {
    "ModuleCode": "L35.1489",
    "Typology": "TP",
    "SectionName": "TP1",
-   "StudentGroup": "MSc_Bus_S1,ELEC_MSC_MAN",
+   "StudentGroup": "MP_Man_SEI_S1_PA,MP_Man_SEI_S2_PA,MP_Man_SEI_S3_PA,MP_Man_SMkt_S1,MP_Man_SMkt_S2,MP_Man_SMkt_S3,MP_Man_IMkt_S1,MP_Man_IMkt_S2,MP_Man_IEI_S1_PA,MP_Man_IEI_S2_PA,MP_Man_ISC_S1_PA,MP_Man_ISC_S2_PA,MP_Man_ICF_S1,MSc_Bus_S1,ELEC_MSC_MAN,MSc_Bus_S2,MP_Man_ISC_S3_PA,MP_Man_ICF_S2",
    "Unit": "T3",
    "Classroom": "Classroom 513",
    "WeekdayName": "Monday",
@@ -3285,7 +3285,7 @@ window.SCHEDULE_DATA = {
    "ModuleCode": "L35.1489",
    "Typology": "TP",
    "SectionName": "TP2",
-   "StudentGroup": "ELEC_MSC_MAN",
+   "StudentGroup": "MP_Man_SEI_S1_PA,MP_Man_SEI_S2_PA,MP_Man_SEI_S3_PA,MP_Man_SMkt_S1,MP_Man_SMkt_S2,MP_Man_SMkt_S3,MP_Man_IMkt_S1,MP_Man_IMkt_S2,MP_Man_IEI_S1_PA,MP_Man_IEI_S2_PA,MP_Man_ISC_S1_PA,MP_Man_ISC_S2_PA,MP_Man_ICF_S1,ELEC_MSC_MAN,MP_Man_ISC_S3_PA,MP_Man_ICF_S2",
    "Unit": "T3",
    "Classroom": "Classroom 514",
    "WeekdayName": "Tuesday",
@@ -3300,7 +3300,7 @@ window.SCHEDULE_DATA = {
    "ModuleCode": "L35.1489",
    "Typology": "TP",
    "SectionName": "TP3",
-   "StudentGroup": "ELEC_MSC_MAN,MSc_Bus_S2",
+   "StudentGroup": "MP_Man_SEI_S1_PA,MP_Man_SEI_S2_PA,MP_Man_SEI_S3_PA,MP_Man_SMkt_S1,MP_Man_SMkt_S2,MP_Man_SMkt_S3,MP_Man_IMkt_S1,MP_Man_IMkt_S2,MP_Man_IEI_S1_PA,MP_Man_IEI_S2_PA,MP_Man_ISC_S1_PA,MP_Man_ISC_S2_PA,MP_Man_ICF_S1,MSc_Bus_S1,ELEC_MSC_MAN,MSc_Bus_S2,MP_Man_ISC_S3_PA,MP_Man_ICF_S2",
    "Unit": "T3",
    "Classroom": "Classroom 514",
    "WeekdayName": "Tuesday",
