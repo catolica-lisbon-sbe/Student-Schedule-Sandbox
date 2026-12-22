@@ -2,7 +2,7 @@
  * A draft: students see it only after the admin loads it and clicks
  * "Publish to students". Replaced by every fetch; do not edit by hand. */
 window.BULLET_DRAFT = {
- "fetchedAt": "2026-12-22T12:07:49Z",
+ "fetchedAt": "2026-12-22T12:32:26Z",
  "semester": 2,
  "academicYear": "2026/2027",
  "source": "Bullet API · Semester 2 2026/27",
@@ -1333,7 +1333,7 @@ window.BULLET_DRAFT = {
    "ModuleCode": "L35.2135",
    "Typology": "PL",
    "SectionName": "PL5",
-   "StudentGroup": "MP_Man_ICF_S1,MP_Man_ICF_S2,MP_Fin_5_CorpFin",
+   "StudentGroup": "MP_Fin_5_CorpFin",
    "Unit": "T4",
    "Classroom": "Classroom 528",
    "WeekdayName": "Friday",
@@ -1468,7 +1468,7 @@ window.BULLET_DRAFT = {
    "ModuleCode": "L35.2135",
    "Typology": "TP",
    "SectionName": "TP5",
-   "StudentGroup": "MP_Man_ICF_S1,MP_Man_ICF_S2,MP_Fin_5_CorpFin",
+   "StudentGroup": "MP_Fin_5_CorpFin",
    "Unit": "T4",
    "Classroom": "Classroom 513",
    "WeekdayName": "Thursday",
@@ -1483,7 +1483,7 @@ window.BULLET_DRAFT = {
    "ModuleCode": "L35.2135",
    "Typology": "TP",
    "SectionName": "TP5",
-   "StudentGroup": "MP_Man_ICF_S1,MP_Man_ICF_S2,MP_Fin_5_CorpFin",
+   "StudentGroup": "MP_Fin_5_CorpFin",
    "Unit": "T4",
    "Classroom": "Classroom 513",
    "WeekdayName": "Tuesday",
