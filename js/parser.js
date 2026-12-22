@@ -144,11 +144,12 @@
 
   // MP_Man_SEI_S1_PA -> MP_Man_SEI, MP_Fin_S3_PB -> MP_Fin, MSc_Econ_1 -> MSc_Econ
   // Undergraduate: Y1_LIC_GEST_SECTION_2 -> LIC_GEST, Y2_IUP_BA_SECTION_REOFFER_1 -> IUP_BA, Y1_PPE -> PPE
-  // Masters in Finance tracks (Semester 2 2026/27: MP_Fin_1_PE, MP_Fin_2_Intl_A, MP_Fin_3_FinMkts…) all count
-  // as Masters in Finance (owner, 9 Dec 2026).
+  // Finance tracks (owner, 22 Dec 2026): MP_Fin_2_Intl_A/_B -> MP_Fin_Intl = "Intl MSc Finance"; the others
+  // (MP_Fin_1_PE, MP_Fin_3_FinMkts, MP_Fin_4, MP_Fin_5_CorpFin) -> MP_Fin_MSc = "MSc Finance". Semester 1
+  // 2026/27 groups (MP_Fin_S1_PA) don't say which program they are: they stay MP_Fin = "Masters in Finance".
   // Exchange students (Bullet group "Exchange Ug", Dec 2026; a Master one later) → EXCHANGE = "Exchange".
   function programmeOf(group) {
-    if (/^MP_Fin_/i.test(group)) return 'MP_Fin';
+    if (/^MP_Fin_\d+(_|$)/i.test(group)) return /_Intl(_|$)/i.test(group) ? 'MP_Fin_Intl' : 'MP_Fin_MSc';
     if (/^exchange\b/i.test(group)) return 'EXCHANGE';
     return group.replace(/^Y\d+_/i, '').replace(/_SECTION(_REOFFER)?(_\d+)?$/i, '')
       .replace(/_S\d+(_P[A-Z0-9]+)?$/i, '').replace(/_\d+$/, '');
@@ -160,7 +161,9 @@
     EXCHANGE: 'Exchange',              // courses open to exchange students (both sites)
     ELEC_MSC_FIN: 'Electives in Finance',
     ELEC_MSC_MAN: 'Electives in Management',
-    MP_Fin: 'Masters in Finance',
+    MP_Fin: 'Masters in Finance',      // only the Semester 1 2026/27 groups (see programmeOf)
+    MP_Fin_Intl: 'Intl MSc Finance',
+    MP_Fin_MSc: 'MSc Finance',
     MP_Man_ICF: 'Intl MSc Management (Corporate Finance)',
     MP_Man_IEI: 'Intl MSc Management (Entrepreneurship & Innovation)',
     MP_Man_IMkt: 'Intl MSc Management (Marketing)',

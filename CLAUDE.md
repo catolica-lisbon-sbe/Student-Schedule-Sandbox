@@ -217,10 +217,10 @@ EndTime, Week, Annotations. Other columns are ignored. Headers match case-insens
   (kept, clipped in the grid), non-weekday rows (skipped), invalid times, missing values, duplicates,
   same code with different names. The missing-value warning names the course, section and time, so it can be found in Bullet (owner, 22 Dec 2026). Errors (missing columns, no usable rows) block applying.
 - Program filter: StudentGroup with the class/group suffix removed
-  (`MP_Man_SEI_S1_PA` → `MP_Man_SEI`, `MSc_Econ_1` → `MSc_Econ`; every Masters in Finance track, e.g. `MP_Fin_1_PE`,
-  `MP_Fin_2_Intl_A`, `MP_Fin_3_FinMkts` (Semester 2 2026/27) → `MP_Fin`, owner 9 Dec 2026; `ELEC_MSC_FIN` = "Electives in Finance",
+  (`MP_Man_SEI_S1_PA` → `MP_Man_SEI`, `MSc_Econ_1` → `MSc_Econ`; finance tracks are two programs (owner, 22 Dec 2026): `MP_Fin_2_Intl_A/_B` → `MP_Fin_Intl` "Intl MSc Finance", the others
+  (`MP_Fin_1_PE`, `MP_Fin_3_FinMkts`, `MP_Fin_4`, `MP_Fin_5_CorpFin`) → `MP_Fin_MSc` "MSc Finance"; Semester 1 groups like `MP_Fin_S1_PA` don't say which, so they stay `MP_Fin`; `ELEC_MSC_FIN` = "Electives in Finance",
   an elective group like every `ELEC_*`), shown with the full names in
-  `PROGRAM_NAMES` (`js/parser.js`, names given by the owner, e.g. `MP_Fin` → "Masters in Finance").
+  `PROGRAM_NAMES` (`js/parser.js`, names given by the owner, e.g. `MSc_Econ` → "MSc Economics").
   A code not in that list shows as the code and the admin gets a warning to send its name.
   Period filter = Unit (`S1` → "Semester 1 (S1)", `T1` → "Trimester 1 (T1)").
 
