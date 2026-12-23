@@ -1422,7 +1422,7 @@ a { color: var(--blue-ink); }
 [data-site] .list-panel .filters { border-bottom: 0; }
 .step1-fields .step-tip { margin: 0 2px 2px; }
 .step1-period { padding-top: 0; padding-bottom: 4px; }
-/* Step 2: the tip, the arrows, Period, Search, then Suggest an elective (owner, 23 Dec 2026). */
+/* Step 2: the tip, the arrows, Suggest an elective, Period, then Search (owner, 23 Dec 2026). */
 [data-site] .list-panel .filters:not(.filters-period) { padding-top: 4px; padding-bottom: 6px; }
 [data-site] .list-panel .filters-period { padding-top: 0; padding-bottom: 4px; }
 .sidebar:not(.step-1) .step-tip { margin: 10px 14px 0; }
@@ -1483,12 +1483,12 @@ a { color: var(--blue-ink); }
 .sidebar.exchange .step1-fields .step-tip { margin-bottom: 10px; }
 
 /* The Suggest button and its box stay in place above the course list; only the list scrolls (owner, 22 Dec 2026). */
-.suggest-bar { flex: none; padding: 6px 12px 8px; }
+.suggest-bar { flex: none; padding: 0 12px 12px; }
 .suggest-bar:empty { display: none; }
 .suggest-bar .suggest { margin: 0; }
 /* Phones: the page itself scrolls, so the button sticks under the Course list / Timetable tabs. */
 @media screen and (max-width: 860px) {
-  .suggest-bar { position: sticky; top: 55px; z-index: 4; background: var(--surface); }
+  .suggest-bar { padding-block: 6px 8px; position: sticky; top: 55px; z-index: 4; background: var(--surface); }
 }
 
 /* No timetable published: only a sentence in the course panel (owner, 22 Dec 2026). */
