@@ -2,8 +2,8 @@
  * To publish a new timetable, replace this file with the one downloaded
  * from the admin page (admin.html). Do not edit by hand. */
 window.SCHEDULE_DATA = {
- "generatedAt": "2026-12-22T15:43:15.853Z",
- "source": "Bullet API · Semester 2 2026/27 (fetched 22 Dec 2026, 15:42)",
+ "generatedAt": "2026-12-23T17:18:29.793Z",
+ "source": "Bullet API · Semester 2 2026/27 (fetched 23 Dec 2026, 15:01)",
  "referenceWeeks": {
   "T3": "2027-02-01",
   "T4": "2027-04-12"
@@ -1732,6 +1732,36 @@ window.SCHEDULE_DATA = {
    "StartTime": "11:00",
    "EndTime": "12:30",
    "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
+   "Annotations": ""
+  },
+  {
+   "ModuleName": "Economics of Education",
+   "ModuleAcronym": "Econ Educ",
+   "ModuleCode": "L15.4300",
+   "Typology": "TP",
+   "SectionName": "TP1",
+   "StudentGroup": "ELEC_UG,Exchange Ug",
+   "Unit": "T3",
+   "Classroom": "",
+   "WeekdayName": "Monday",
+   "StartTime": "15:30",
+   "EndTime": "17:00",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
+   "Annotations": ""
+  },
+  {
+   "ModuleName": "Economics of Education",
+   "ModuleAcronym": "Econ Educ",
+   "ModuleCode": "L15.4300",
+   "Typology": "TP",
+   "SectionName": "TP1",
+   "StudentGroup": "ELEC_UG,Exchange Ug",
+   "Unit": "T3",
+   "Classroom": "",
+   "WeekdayName": "Wednesday",
+   "StartTime": "14:00",
+   "EndTime": "15:30",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
   {
