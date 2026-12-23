@@ -171,6 +171,10 @@ Undergraduate Programs. The root `index.html` and `admin.html` only redirect to 
 - `<site>/data/bullet-draft.js` – last fetch from Bullet, a draft for the admin page (written by the GitHub task).
 - `js/parser.js` – **all timetable data rules**, shared by both screens. Change rules here only.
 - `js/theme.js` – light/dark switch, shared by both screens.
+- `js/dialog.js` – the site's own small windows (owner, 23 Dec 2026), after the DS ConfirmDialog: `Dialog.confirm / ask / tell`.
+  Used for rename / delete draft, the 10-draft limit, and on admin Publish, Clear published data, remove token, preview not saved.
+  Never use the browser's `alert` / `confirm` / `prompt`. Removing = black button (red stays for overlaps); Cancel is focused first.
+  The browser's own Print window can't be restyled; the owner left Print / PDF as it is.
 - `js/exams.js` – **all exam rules** (reading the planner, name matching, clashes), shared by both screens.
 - `<site>/data/timetable-data.js` – the published timetable (cleaned rows). Replaced by the admin, never edited by hand.
 - `<site>/data/exam-data.js` – the published exam calendar (`window.EXAM_DATA`: periods + exams). Same rule.

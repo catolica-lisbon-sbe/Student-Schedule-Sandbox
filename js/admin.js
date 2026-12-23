@@ -230,7 +230,7 @@
     try {
       localStorage.setItem(PREVIEW_KEY, JSON.stringify(payload()));
     } catch (e) {
-      alert('This browser would not save the preview (storage blocked or full).');
+      Dialog.tell({ title: 'The preview could not be opened', text: 'This browser would not save the preview: its storage is blocked or full.' });
       return;
     }
     showPreviewStatus();
@@ -409,7 +409,7 @@
     try {
       localStorage.setItem(EXAM_PREVIEW_KEY, JSON.stringify(currentExams.payload));
     } catch (e) {
-      alert('This browser would not save the preview (storage blocked or full).');
+      Dialog.tell({ title: 'The preview could not be opened', text: 'This browser would not save the preview: its storage is blocked or full.' });
       return;
     }
     showExamPreviewStatus();
@@ -538,7 +538,12 @@
       return;
     }
     const what = isExam ? 'exam calendar' : 'timetable';
-    if (!confirm(`Publish this ${what} (“${item.source}”) to students?\n\nIt replaces the current ${what} on the live site, which shows the change within 1–2 minutes.`)) return;
+    const siteName = site.id === 'master' ? 'Master' : 'Undergraduate';
+    if (!await Dialog.confirm({
+      title: `Publish this ${what} to ${siteName} students?`,
+      text: `“${item.source}” replaces the current ${what} on the live ${siteName} site, which shows the change within 1–2 minutes.`,
+      action: 'Publish to students',
+    })) return;
     button.disabled = true;
     setStatus(statusId, 'busy', 'Publishing…');
     try {
@@ -580,7 +585,11 @@
       return;
     }
     const names = kinds.map(k => CLEAR[k].what).join(' and the ');
-    if (!confirm(`Clear the ${names} on the live ${siteName} site?\n\n${siteName} students will no longer see ${kinds.length > 1 ? 'them' : 'it'}, within 1–2 minutes, until you publish again.`)) return;
+    if (!await Dialog.confirm({
+      title: `Clear the ${names} on the live ${siteName} site?`,
+      text: `${siteName} students will no longer see ${kinds.length > 1 ? 'them' : 'it'}, within 1–2 minutes, until you publish again.`,
+      action: kinds.length > 1 ? 'Clear both' : `Clear ${names}`, danger: true,
+    })) return;
     const buttons = ['clear-timetable', 'clear-exams', 'clear-both'].map($);
     buttons.forEach(b => { b.disabled = true; });
     setStatus('clear-status', 'busy', 'Clearing…');
@@ -644,8 +653,11 @@
     }
   });
 
-  $('pub-forget').addEventListener('click', () => {
-    if (!confirm('Remove the GitHub token from this browser? You will need to paste it again to publish.')) return;
+  $('pub-forget').addEventListener('click', async () => {
+    if (!await Dialog.confirm({
+      title: 'Remove the GitHub token from this browser?', text: 'You will need to paste it again to publish.',
+      action: 'Remove token', danger: true,
+    })) return;
     try { localStorage.removeItem(PUBLISH_KEY); } catch (e) { /* ignore */ }
     showPublishSettings();
     setStatus('pub-status', 'ok', 'Token removed from this browser.');

@@ -1494,3 +1494,24 @@ a { color: var(--blue-ink); }
 /* No timetable published: only a sentence in the course panel (owner, 22 Dec 2026). */
 .sidebar.no-data :is(.filters, .step1-fields, .step-tip, .stepper, .suggest-bar) { display: none !important; }
 .no-data-note { margin: 4px 2px; }
+
+/* The site's own small windows (js/dialog.js), after the design system's ConfirmDialog (owner, 23 Dec 2026).
+   Actions that remove something are black like every other removal here; red stays for overlaps. */
+.btn.danger { background: var(--remove); border-color: var(--remove); color: var(--on-remove); }
+.btn.danger:hover { background: color-mix(in srgb, var(--remove) 85%, var(--surface)); }
+.dlg {
+  width: min(440px, calc(100vw - 32px)); max-width: none; box-sizing: border-box; margin: auto; padding: 24px;
+  border: 1px solid var(--border); border-radius: var(--radius-card);
+  background: var(--surface); color: var(--text); box-shadow: var(--shadow-popover);
+}
+.dlg::backdrop { background: rgba(19, 19, 19, .45); }
+.dlg-title { margin: 0 0 8px; font-size: 18px; line-height: 24px; font-weight: 700; color: var(--text); overflow-wrap: anywhere; }
+.dlg-text { margin: 0; font-size: 14px; line-height: 20px; color: var(--muted); overflow-wrap: anywhere; }
+.dlg-field { margin-top: 16px; }
+.dlg-field input { width: 100%; box-sizing: border-box; font-size: 16px; }
+.dlg-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 24px; }
+@media (prefers-reduced-motion: no-preference) {
+  .dlg[open] { animation: dlg-in .15s var(--ease-studio); }
+  @keyframes dlg-in { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+}
+@media print { .dlg { display: none; } }

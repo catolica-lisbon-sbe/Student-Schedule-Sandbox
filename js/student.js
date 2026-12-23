@@ -450,9 +450,15 @@
     return name;
   }
 
+  // The draft windows (js/dialog.js) open from a menu that has just closed: the focus goes back to the stamp.
+  const backToStamp = answer => { $('draft-stamp').focus(); return answer; };
+
   // A new empty draft, or a copy of the current one.
   function newDraft(copy) {
-    if (state.drafts.length >= MAX_DRAFTS) { alert(`You can keep up to ${MAX_DRAFTS} drafts. Delete one first.`); return; }
+    if (state.drafts.length >= MAX_DRAFTS) {
+      Dialog.tell({ title: `You already have ${MAX_DRAFTS} drafts`, text: `You can keep up to ${MAX_DRAFTS} drafts. Delete one first, then create a new one.` }).then(backToStamp);
+      return;
+    }
     const selections = copy ? new Map([...state.selections].map(([k, v]) => [k, Object.assign({}, v)])) : new Map();
     const name = copy ? `${currentDraft().name} (copy)`.slice(0, 30) : nextDraftName();
     const id = 'd' + Date.now().toString(36);
@@ -460,17 +466,23 @@
     switchDraft(id);
   }
 
-  function renameDraft() {
+  async function renameDraft() {
     const draft = currentDraft();
-    const name = prompt('Name this draft (for example “Plan A” or “Finance electives”):', draft.name);
-    if (name === null || !name.trim()) return;
-    draft.name = name.trim().slice(0, 30);
+    const name = backToStamp(await Dialog.ask({
+      title: 'Rename this draft', text: 'For example “Plan A” or “Finance electives”.',
+      label: 'Draft name', value: draft.name, max: 30, action: 'Save name',
+    }));
+    if (!name) return;
+    draft.name = name.slice(0, 30);
     update();
   }
 
-  function deleteDraft() {
+  async function deleteDraft() {
     const draft = currentDraft();
-    if (!confirm(`Delete “${draft.name}” and its courses?`)) return;
+    if (!backToStamp(await Dialog.confirm({
+      title: `Delete “${draft.name}”?`, text: 'This draft and its courses are removed for good. Your other drafts are kept.',
+      action: 'Delete draft', danger: true,
+    }))) return;
     state.drafts = state.drafts.filter(d => d !== draft);
     if (!state.drafts.length) state.drafts.push({ id: 'd' + Date.now().toString(36), name: DEFAULT_DRAFT, selections: new Map() });
     switchDraft(state.drafts[0].id);

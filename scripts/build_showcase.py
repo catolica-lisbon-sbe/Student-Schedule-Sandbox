@@ -378,7 +378,7 @@ def build():
     shutil.copytree(ROOT / 'css', OUT / 'css', dirs_exist_ok=True)
     shutil.copytree(ROOT / 'assets', OUT / 'assets', dirs_exist_ok=True)
     (OUT / 'js').mkdir(exist_ok=True)
-    for f in ('site.js', 'theme.js', 'parser.js', 'exams.js', 'student.js'):
+    for f in ('site.js', 'theme.js', 'dialog.js', 'parser.js', 'exams.js', 'student.js'):
         shutil.copy2(ROOT / 'js' / f, OUT / 'js' / f)
     (OUT / 'vendor').mkdir(exist_ok=True)
     shutil.copytree(ROOT / 'vendor' / 'fonts', OUT / 'vendor' / 'fonts', dirs_exist_ok=True)
