@@ -2,7 +2,7 @@
  * To publish a new exam calendar, replace this file with the one downloaded
  * from the admin page (admin.html). Do not edit by hand. */
 window.EXAM_DATA = {
- "generatedAt": "2026-12-22T10:41:55.825Z",
+ "generatedAt": "2026-12-23T09:25:52.271Z",
  "source": "Exams Integrated Planner v2_1 S2_2026_27.xlsm",
  "periods": [
   {
@@ -317,12 +317,6 @@ window.EXAM_DATA = {
    "period": "MSC_END",
    "season": "Endterms",
    "date": "2027-05-26",
-   "course": "Business Cycles and Stabilization Policy"
-  },
-  {
-   "period": "MSC_END",
-   "season": "Endterms",
-   "date": "2027-05-26",
    "course": "Business Ethics & Social Responsibility"
   },
   {
@@ -341,7 +335,7 @@ window.EXAM_DATA = {
    "period": "MSC_END",
    "season": "Endterms",
    "date": "2027-05-28",
-   "course": "Advanced Topics in Predictive Analytics"
+   "course": "Database Management"
   },
   {
    "period": "MSC_END",
@@ -449,13 +443,13 @@ window.EXAM_DATA = {
    "period": "MSC_END",
    "season": "Endterms",
    "date": "2027-06-01",
-   "course": "Climate Finance"
+   "course": "Advanced Topics in Predictive Analytics"
   },
   {
    "period": "MSC_END",
    "season": "Endterms",
    "date": "2027-06-01",
-   "course": "Database Management"
+   "course": "Climate Finance"
   },
   {
    "period": "MSC_END",
@@ -600,6 +594,12 @@ window.EXAM_DATA = {
    "season": "Endterms",
    "date": "2027-06-04",
    "course": "The Family Business Advantage"
+  },
+  {
+   "period": "MSC_END",
+   "season": "Endterms",
+   "date": "2027-06-05",
+   "course": "Business Cycles and Stabilization Policy"
   }
  ]
 };
