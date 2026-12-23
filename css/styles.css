@@ -1414,18 +1414,18 @@ a { color: var(--blue-ink); }
   @keyframes suggest-in { from { opacity: 0; transform: translateY(-3px); } }
 }
 
-/* Step 1's Program and Period above the step arrows (owner, 7 Dec 2026); step 2's search and Period
-   (.filters) take the same place, so the arrows always sit under Period. */
+/* Step 1's Program and Period above the step arrows (owner, 7 Dec 2026); in step 2
+   Period and Search (.filters) sit under the arrows. */
 .step1-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 10px 12px 0; }
 .step1-fields:empty, .sidebar:not(.step-1) .step1-fields { display: none; }
 .step1-fields .field { min-width: 0; }
 [data-site] .list-panel .filters { border-bottom: 0; }
 .step1-fields .step-tip { margin: 0 2px 2px; }
 .step1-period { padding-top: 0; padding-bottom: 4px; }
-/* Step 2: Search, the tip, the arrows, then Period under them (owner, 9 Dec 2026). */
-[data-site] .list-panel .filters:not(.filters-period) { padding-bottom: 8px; }
+/* Step 2: the tip, the arrows, Period, Search, then Suggest an elective (owner, 23 Dec 2026). */
+[data-site] .list-panel .filters:not(.filters-period) { padding-top: 4px; padding-bottom: 6px; }
 [data-site] .list-panel .filters-period { padding-top: 0; padding-bottom: 4px; }
-.sidebar:not(.step-1) .step-tip { margin: 0 14px 8px; }
+.sidebar:not(.step-1) .step-tip { margin: 10px 14px 0; }
 
 /* ---------- Printout in line with the Sandbox design system (owner, 9 Dec 2026) ---------- */
 /* Same tokens as on screen: 8px containers, #DADADA lines, #595959 muted text, mono labels;

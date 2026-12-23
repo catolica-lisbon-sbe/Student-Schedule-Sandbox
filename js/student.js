@@ -635,7 +635,8 @@
     box.dataset.step = state.step;
     // The step's tip sits right under the arrows (owner): step 1 = how to tick, step 2 = Master's print tip.
     // Each step reads: its fields, its sentence, the arrows, Period (owner, 9 Dec 2026). Step 1's sentence
-    // sits right under "Your program" (renderStep1 puts it there); step 2's goes between Search and the arrows.
+    // sits right under "Your program" (renderStep1 puts it there); step 2's opens the panel, right above the arrows
+    // (then Period, Search, Suggest an elective; owner, 23 Dec 2026).
     const tip = stepTip;
     if (tip && !one && tip.nextElementSibling !== box) box.before(tip);
     if (tip) {
