@@ -2,8 +2,8 @@
  * To publish a new timetable, replace this file with the one downloaded
  * from the admin page (admin.html). Do not edit by hand. */
 window.SCHEDULE_DATA = {
- "generatedAt": "2026-12-23T18:38:20.434Z",
- "source": "Bullet API · Semester 2 2026/27 (fetched 23 Dec 2026, 18:37)",
+ "generatedAt": "2026-12-28T16:30:32.178Z",
+ "source": "Bullet API · Semester 2 2026/27 (fetched 28 Dec 2026, 16:25)",
  "referenceWeeks": {
   "T3": "2027-02-01",
   "T4": "2027-04-12"
@@ -1278,9 +1278,9 @@ window.SCHEDULE_DATA = {
    "StudentGroup": "MSc_Econ_1,Exchange MSc",
    "Unit": "T3",
    "Classroom": "Auditorium 520-B",
-   "WeekdayName": "Wednesday",
-   "StartTime": "14:00",
-   "EndTime": "15:30",
+   "WeekdayName": "Thursday",
+   "StartTime": "08:00",
+   "EndTime": "09:30",
    "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
@@ -4473,9 +4473,9 @@ window.SCHEDULE_DATA = {
    "StudentGroup": "MSc_Econ_1,Exchange MSc",
    "Unit": "T3",
    "Classroom": "Auditorium 520-B",
-   "WeekdayName": "Thursday",
-   "StartTime": "11:00",
-   "EndTime": "12:30",
+   "WeekdayName": "Tuesday",
+   "StartTime": "17:00",
+   "EndTime": "18:30",
    "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
