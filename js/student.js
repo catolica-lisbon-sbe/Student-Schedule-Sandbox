@@ -116,6 +116,7 @@
     // shared by every draft (code -> { option, color }), the student's program, and the step shown.
     fixed: new Map(),
     myProgram: '',
+    section: '',      // trial (site.bySection): the student group ('Y1_IUP_BA_SECTION_1'), 'Y3' (no sections) or '-' (none)
     step: 1,
   };
 
@@ -162,6 +163,38 @@
     state.fixed = restoreSelections(saved.fixed);
     if (saved.myProgram === ALL_PROGRAMS || ownPrograms.some(p => p.code === saved.myProgram)) state.myProgram = saved.myProgram;
     state.step = saved.step === 2 && !isExchange() ? 2 : 1;
+    if (site.bySection && sectionChoices().some(x => x.id === saved.section)) state.section = saved.section;
+  }
+  // Trial (site.bySection): what the student can choose in "Your section" for the chosen program: its sections
+  // (Y1_…_SECTION_1), a year without sections (Y3), or none. "Reoffer" groups (retaken courses) are ticked one by one.
+  function sectionChoices() {
+    if (!state.myProgram || state.myProgram === ALL_PROGRAMS || isExchange()) return [];
+    const groups = [...new Set(data.courses.flatMap(c => c.groups))]
+      .filter(g => S.programmeOf(g) === state.myProgram && /^Y\d+_/i.test(g));
+    const list = groups.map(g => ({ g, m: g.match(/^Y(\d+)_.*_SECTION_(\d+)$/i) })).filter(x => x.m)
+      .map(x => ({ id: x.g, year: Number(x.m[1]), n: Number(x.m[2]) }));
+    if (!list.length) return [];
+    const withSections = new Set(list.map(x => x.year));
+    [...new Set(groups.map(g => Number(g.match(/^Y(\d+)_/i)[1])))].filter(y => !withSections.has(y))
+      .forEach(y => list.push({ id: 'Y' + y, year: y, n: 0 }));
+    return list.sort((a, b) => a.year - b.year || a.n - b.n).concat({ id: '-', year: 0, n: 0 });
+  }
+  // The class of a course for the chosen section (the PL with its lecture), or undefined.
+  function sectionOption(course, group) {
+    return /_SECTION_\d+$/i.test(group) ? course.options.find(o => o.sections.every(s => s.groups.includes(group))) : undefined;
+  }
+  // Choosing a section replaces the previous section's courses; courses ticked one by one stay.
+  function chooseSection(group) {
+    data.courses.forEach(c => { if (sectionOption(c, state.section)) state.fixed.delete(c.code); });
+    state.section = group;
+    state.pickFixed = state.editFixed = '';
+    state.preview = null;
+    data.courses.forEach(c => {
+      const o = sectionOption(c, group);
+      if (!o) return;
+      state.drafts.forEach(d => d.selections.delete(c.code));
+      state.fixed.set(c.code, { option: o.id, color: freeColor() });
+    });
   }
   // Exchange students (program "Exchange", owner 17 Dec 2026): no Mandatory/Electives steps, only Period and the
   // list of courses open to them; they stay on the first screen.
@@ -179,6 +212,7 @@
       year: state.year || 0,
       fixed: [...state.fixed],
       myProgram: state.myProgram,
+      section: state.section,
       step: state.step,
     });
   }
@@ -378,6 +412,8 @@
   function toggleFixed(code, on) {
     const course = data.byCode.get(code);
     if (!course || !course.options.length) return;
+    const own = on && sectionOption(course, state.section);   // trial: a course of the chosen section comes back with its class
+    if (own) { addFixed(code, own.id); return; }
     if (on && !state.fixed.has(code) && course.options.length > 1) {
       state.pickFixed = code;          // added when the section is picked (addFixed)
       // The first section shows dashed on the timetable straight away, with the focus on it.
@@ -685,14 +721,22 @@
     const years = site.byYear && state.myProgram
       ? [...new Set(data.courses.filter(inMyProgram).flatMap(yearsOf))].sort((a, b) => a - b) : [];
     if (state.year && !years.includes(state.year)) state.year = 0;
-    const yearField = years.length > 1 ? `<label class="field">Year
+    // Trial (site.bySection): "Your section" under "Your program", with the names students find when they enroll.
+    const choices = site.bySection ? sectionChoices() : [];
+    if (choices.length) state.year = 0;
+    const opt = x => `<option value="${esc(x.id)}"${x.id === state.section ? ' selected' : ''}>${x.n ? `Section ${x.n} · ${esc(x.id)}` : x.year ? `${ordinal(x.year)} year: choose each course` : 'No section: choose each course'}</option>`;
+    const sectionField = choices.length ? `<label class="field">Your section
+        <select id="my-section"><option value="">Choose your section…</option>${[...new Set(choices.map(x => x.year))].map(y =>
+          y ? `<optgroup label="${ordinal(y)} year">${choices.filter(x => x.year === y).map(opt).join('')}</optgroup>` : choices.filter(x => !x.year).map(opt).join('')).join('')}</select>
+      </label>` : '';
+    const yearField = !choices.length && years.length > 1 ? `<label class="field">Year
         <select id="my-year"><option value="0">All years</option>${years.map(y =>
           `<option value="${y}"${y === state.year ? ' selected' : ''}>${ordinal(y)} year</option>`).join('')}</select>
       </label>` : '';
     const progs = `<label class="field">Your program
         <select id="my-program"><option value="">Choose your program…</option><option value="${ALL_PROGRAMS}"${state.myProgram === ALL_PROGRAMS ? ' selected' : ''}>All programs</option>${ownPrograms.map(p =>
           `<option value="${esc(p.code)}"${p.code === state.myProgram ? ' selected' : ''}>${esc(p.label)}</option>`).join('')}</select>
-      </label>`;
+      </label>` + sectionField;
     // Period filter in step 1 too (owner); the same choice as the Filter in step 2.
     const period = `<label class="field">Period
         <select id="my-period"><option value="">All periods</option>${data.units.map(u =>
@@ -703,23 +747,32 @@
     if (fields.dataset.html !== progs || !fields.contains(document.activeElement)) { fields.innerHTML = progs; fields.dataset.html = progs; }
     // Period sits under the arrows in step 1 (owner, 9 Dec 2026): Program, sentence, arrows, Period.
     const per = $('step1-period');
-    const perHtml = state.myProgram ? (yearField ? `<div class="year-period">${yearField}${period}</div>` : period) : '';
+    const perHtml = state.myProgram && (!choices.length || state.section) ? (yearField ? `<div class="year-period">${yearField}${period}</div>` : period) : '';
     if (per.dataset.html !== perHtml || !per.contains(document.activeElement)) { per.innerHTML = perHtml; per.dataset.html = perHtml; }
-    if (stepTip && stepTip.previousElementSibling !== fields.firstElementChild) fields.firstElementChild.after(stepTip);
+    const lastField = [...fields.querySelectorAll('.field')].pop();
+    if (stepTip && stepTip.previousElementSibling !== lastField) lastField.after(stepTip);
     if (!state.myProgram) {
       $('course-list').innerHTML = `<div class="step1"><p class="pc-intro">Choose your program to see its courses.</p>` +
         `<button type="button" class="pc-skip" data-act="skip">I have no program courses: go to Electives</button></div>`;
       return;
     }
+    if (choices.length && !state.section) {
+      $('course-list').innerHTML = `<div class="step1"><p class="pc-intro">Choose your section to add its courses.</p></div>`;
+      return;
+    }
+    // Trial: the section's courses (or the year's, when it has no sections) come first, then the program's others.
+    const chosen = choices.find(x => x.id === state.section && x.year);
+    const isOwn = c => !!chosen && (chosen.n ? !!sectionOption(c, chosen.id) : yearsOf(c).includes(chosen.year));
     const courses = data.courses.filter(c => inMyProgram(c) && (!state.unit || c.units.includes(state.unit))
       && (!state.year || yearsOf(c).includes(state.year)));
     const order = u => { const i = data.units.findIndex(x => x.code === u); return i < 0 ? 99 : i; };
     // By year first (the earliest when a course is in several), then by period: "1st year · Semester 2".
     const groups = new Map();
-    courses.slice().sort((a, b) => yearOf(a) - yearOf(b) || order(a.units[0]) - order(b.units[0]) || a.name.localeCompare(b.name)).forEach(c => {
+    courses.slice().sort((a, b) => isOwn(b) - isOwn(a) || yearOf(a) - yearOf(b) || order(a.units[0]) - order(b.units[0]) || a.name.localeCompare(b.name)).forEach(c => {
       const y = site.byYear ? (state.year || yearOf(c)) : 0;
       const period = c.units.map(u => unitNames.get(u) || u).join(' / ') || 'Other';
-      const key = (y && y < 99 ? ordinal(y) + ' year · ' : '') + period;
+      const key = isOwn(c) ? `${ordinal(chosen.year)} year${chosen.n ? ' · Section ' + chosen.n : ''}`
+        : (chosen ? 'Other courses · ' : '') + (y && y < 99 ? ordinal(y) + ' year · ' : '') + period;
       if (!groups.has(key)) groups.set(key, []);
       groups.get(key).push(c);
     });
@@ -728,7 +781,10 @@
       const picking = state.pickFixed === c.code;
       const on = !!sel || picking;
       let section = '';
-      if (picking || (sel && c.options.length > 1 && !sel.option)) {
+      const own = sectionOption(c, state.section);   // trial: the section decides the class, so it can't be changed
+      if (own && sel) {
+        section = `<span class="pc-one">${esc(own.label)} · ${esc(slotText(own))}</span>`;
+      } else if (picking || (sel && c.options.length > 1 && !sel.option)) {
         // Just ticked (or dropped on the timetable): the sections as a list, as in step 2; pointing
         // at one shows it dashed on the timetable.
         section = `<span class="dd-label">Choose your section</span>${optionsHtml(c, '', list.filter(e => e.course !== c))}`;
@@ -746,7 +802,7 @@
       // An unticked course can also be dragged onto the timetable to tick it.
       return `<div class="pc-row${on ? ' on' : ''}" data-code="${esc(c.code)}"${on ? '' : ' draggable="true"'}>
         <label><input type="checkbox" data-code="${esc(c.code)}"${on ? ' checked' : ''}>
-          <span><b>${esc(c.name)}</b><small>${esc([nameNote(c), n === 1 ? slotText(c.options[0]) : `${n} sections`].filter(Boolean).join(' · '))}</small></span></label>
+          <span><b>${esc(c.name)}</b><small>${esc([nameNote(c), own ? (sel ? '' : `${own.label} · ${slotText(own)}`) : n === 1 ? slotText(c.options[0]) : `${n} sections`].filter(Boolean).join(' · '))}</small></span></label>
         ${section}</div>`;
     };
     // No "Lock and add electives" button (owner): the step arrows lead on, the Electives one moves.
@@ -1314,6 +1370,7 @@
     // current section highlighted) instead of unticking it; only the tick box unticks (owner).
     const nameHit = !act && e.target.closest('.pc-row.on label') && !e.target.closest('input');
     const nameRow = nameHit && e.target.closest('.pc-row');
+    if (nameRow && sectionOption(data.byCode.get(nameRow.dataset.code), state.section)) { e.preventDefault(); return; }
     if (nameRow && state.fixed.has(nameRow.dataset.code) && data.byCode.get(nameRow.dataset.code).options.length > 1) {
       e.preventDefault();
       const code = nameRow.dataset.code;
@@ -1369,11 +1426,17 @@
     if (t.id === 'my-year') {
       state.year = Number(t.value) || 0;
       update();
+    } else if (t.id === 'my-section') {
+      chooseSection(t.value);
+      update();
+      $('course-list').scrollTop = 0;
+      $('my-section').focus({ preventScroll: true });
     } else if (t.id === 'my-period') {
       state.unit = t.value;
       if ($('unit')) $('unit').value = state.unit;
       update();
     } else if (t.id === 'my-program') {
+      if (site.bySection) chooseSection('');   // trial: another program, another section
       state.myProgram = t.value;
       // Courses of another program are unticked.
       [...state.fixed.keys()].forEach(code => { if (!inMyProgram(data.byCode.get(code))) state.fixed.delete(code); });
@@ -1600,10 +1663,10 @@
     hideUndo();
     const draft = currentDraft();
     const before = { draft, selections: new Map(draft.selections), fixed: withFixed ? new Map(state.fixed) : null,
-      step: state.step, myProgram: state.myProgram, year: state.year };
+      step: state.step, myProgram: state.myProgram, year: state.year, section: state.section };
     draft.selections.clear();
     if (withFixed) { state.fixed.clear(); state.step = 1; }
-    if (site.twoSteps) { state.myProgram = ''; state.step = 1; state.year = 0; state.editFixed = ''; }
+    if (site.twoSteps) { state.section = ''; state.myProgram = ''; state.step = 1; state.year = 0; state.editFixed = ''; }
     if (reset) {
       state.search = ''; $('search').value = '';
       state.unit = ''; state.year = 0; state.programme = '';
@@ -1632,7 +1695,7 @@
           u.fixed.forEach((sel, code) => { if (!state.fixed.has(code)) state.fixed.set(code, sel); });
           state.step = u.step;
         }
-        if (!state.myProgram && u.myProgram) { state.myProgram = u.myProgram; state.step = u.step; state.year = u.year || 0; }
+        if (!state.myProgram && u.myProgram) { state.myProgram = u.myProgram; state.step = u.step; state.year = u.year || 0; state.section = u.section || ''; }
         update();
       }
     });
@@ -1683,6 +1746,9 @@
     location.reload();
   });
 
+  if (site.bySection) {
+    document.querySelector('.th-beta').insertAdjacentHTML('afterend', '<span class="th-tag" title="Trial: enrollment by section. Students do not see this.">Trial</span>');
+  }
   renderFilters();
   update();
 

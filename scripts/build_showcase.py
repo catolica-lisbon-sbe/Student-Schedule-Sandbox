@@ -380,6 +380,10 @@ def build():
     (OUT / 'js').mkdir(exist_ok=True)
     for f in ('site.js', 'theme.js', 'dialog.js', 'parser.js', 'exams.js', 'student.js'):
         shutil.copy2(ROOT / 'js' / f, OUT / 'js' / f)
+    # The enrollment-by-section trial (28 Dec 2026) is not part of the demo: its switch in site.js is left out.
+    site_js = (OUT / 'js' / 'site.js').read_text(encoding='utf-8')
+    site_js = re.sub(r'  // TRIAL \(28 Dec 2026\).*?\n  }\n', '', site_js, flags=re.S)
+    (OUT / 'js' / 'site.js').write_text(site_js, encoding='utf-8')
     (OUT / 'vendor').mkdir(exist_ok=True)
     shutil.copytree(ROOT / 'vendor' / 'fonts', OUT / 'vendor' / 'fonts', dirs_exist_ok=True)
     # The demo opens in the light theme, not the device's (owner, 19 Dec 2026); a visitor's own choice is still kept.

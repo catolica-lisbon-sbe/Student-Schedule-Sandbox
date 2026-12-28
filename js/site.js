@@ -52,6 +52,14 @@
   };
 
   const site = SITES[document.documentElement.dataset.site] || SITES.master;
+  // TRIAL (28 Dec 2026), only with ?trial=sections in the undergraduate address: years 1 and 2 enroll by section,
+  // as in Fenix (Y1_IUP_BA_SECTION_1): the student picks the section and its courses are added. Its own saved
+  // data, so real drafts are untouched. Without ?trial=sections nothing changes.
+  if (site.id === 'undergraduate' && new URLSearchParams(location.search).get('trial') === 'sections') {
+    site.bySection = true;
+    site.keyPrefix += '.trialSections';
+    site.step1Intro = 'Choose your program and your section, as in Fenix. Your MANDATORY courses are added for you. Then go to ELECTIVES.';
+  }
   // Browser storage key for this site: key('student.v1') -> 'scheduleSandbox.student.v1' on master.
   site.key = name => site.keyPrefix + '.' + name;
   global.Site = site;
