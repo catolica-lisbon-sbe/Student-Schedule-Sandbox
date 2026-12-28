@@ -2,8 +2,8 @@
  * To publish a new exam calendar, replace this file with the one downloaded
  * from the admin page (admin.html). Do not edit by hand. */
 window.EXAM_DATA = {
- "generatedAt": "2026-12-23T09:25:52.271Z",
- "source": "Exams Integrated Planner v2_1 S2_2026_27.xlsm",
+ "generatedAt": "2026-12-28T16:30:18.493Z",
+ "source": "Exams Integrated Planner v3 S2_2026_27.xlsm",
  "periods": [
   {
    "id": "MSC_MID",
@@ -65,7 +65,7 @@ window.EXAM_DATA = {
    "period": "MSC_MID",
    "season": "Midterms",
    "date": "2027-03-20",
-   "course": "Debt Investments in Private Markets"
+   "course": "Debt Investments in the Private Markets"
   },
   {
    "period": "MSC_MID",
