@@ -180,7 +180,7 @@
     IUP_EF: 'IUP Economics & Finance',
     IUP_MDA: 'IUP Management & Data Analytics',
     LIC_ECON: 'Licenciatura em Economia',
-    LIC_GEST: 'Licenciatura em Gestão',
+    LIC_GEST: 'Licenciatura em Administração e Gestão de Empresas',
     PPE: 'Philosophy, Politics & Economics',
   };
 
