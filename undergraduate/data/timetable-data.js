@@ -2,8 +2,8 @@
  * To publish a new timetable, replace this file with the one downloaded
  * from the admin page (admin.html). Do not edit by hand. */
 window.SCHEDULE_DATA = {
- "generatedAt": "2026-12-28T12:40:17.282Z",
- "source": "Bullet API · Semester 2 2026/27 (fetched 23 Dec 2026, 18:37)",
+ "generatedAt": "2026-12-28T13:50:05.851Z",
+ "source": "Bullet API · Semester 2 2026/27 (fetched 28 Dec 2026, 12:49)",
  "referenceWeeks": {
   "T3": "2027-02-01",
   "T4": "2027-04-12"
