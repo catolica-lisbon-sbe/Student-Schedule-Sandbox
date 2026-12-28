@@ -1516,5 +1516,5 @@ a { color: var(--blue-ink); }
 }
 @media print { .dlg { display: none; } }
 
-/* Trial, 3rd year: every shift always shown, with all its times (two lines if needed). */
+/* 3rd year (site.bySection): every shift always shown, with all its times (two lines if needed). */
 .sec-list.shifts .sec .ol { white-space: normal; overflow: visible; text-overflow: clip; }

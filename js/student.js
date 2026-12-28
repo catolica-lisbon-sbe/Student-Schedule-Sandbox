@@ -116,7 +116,7 @@
     // shared by every draft (code -> { option, color }), the student's program, and the step shown.
     fixed: new Map(),
     myProgram: '',
-    section: '',      // trial (site.bySection): the student group ('Y1_IUP_BA_SECTION_1'), 'Y3' (no sections) or '-' (none)
+    section: '',      // by section (site.bySection): the student group ('Y1_IUP_BA_SECTION_1'), 'Y3' (no sections) or '-' (none)
     step: 1,
   };
 
@@ -163,9 +163,21 @@
     state.fixed = restoreSelections(saved.fixed);
     if (saved.myProgram === ALL_PROGRAMS || ownPrograms.some(p => p.code === saved.myProgram)) state.myProgram = saved.myProgram;
     state.step = saved.step === 2 && !isExchange() ? 2 : 1;
-    if (site.bySection && sectionChoices().some(x => x.id === saved.section)) state.section = saved.section;
+    if (site.bySection) {
+      const choices = sectionChoices();
+      if (choices.some(x => x.id === saved.section)) state.section = saved.section;
+      else if (choices.length && state.fixed.size) {
+        // Saved before sections existed (or the section is gone): the section whose courses are all ticked with
+        // its classes, otherwise "No section", so the student's courses stay as they were.
+        const match = choices.find(x => x.n && data.courses.every(c => {
+          const o = sectionOption(c, x.id);
+          return !o || (state.fixed.get(c.code) || {}).option === o.id;
+        }));
+        state.section = match ? match.id : '-';
+      }
+    }
   }
-  // Trial (site.bySection): what the student can choose in "Your section" for the chosen program: its sections
+  // By section (site.bySection): what the student can choose in "Your section" for the chosen program: its sections
   // (Y1_…_SECTION_1), a year without sections (Y3), or none. "Reoffer" groups (retaken courses) are ticked one by one.
   function sectionChoices() {
     if (!state.myProgram || state.myProgram === ALL_PROGRAMS || isExchange()) return [];
@@ -183,7 +195,7 @@
   function sectionOption(course, group) {
     return /_SECTION_\d+$/i.test(group) ? course.options.find(o => o.sections.every(s => s.groups.includes(group))) : undefined;
   }
-  // Trial, a year without sections (3rd year; owner, 28 Dec 2026): every shift of the course for the chosen program
+  // By section, a year without sections (3rd year; owner, 28 Dec 2026): every shift of the course for the chosen program
   // and year, all shown in the Mandatory list without ticking first. null for any other course.
   function yearShifts(course) {
     if (!/^Y\d+$/.test(state.section)) return null;
@@ -422,7 +434,7 @@
   function toggleFixed(code, on) {
     const course = data.byCode.get(code);
     if (!course || !course.options.length) return;
-    const own = on && sectionOption(course, state.section);   // trial: a course of the chosen section comes back with its class
+    const own = on && sectionOption(course, state.section);   // by section: a course of the chosen section comes back with its class
     if (own) { addFixed(code, own.id); return; }
     const shifts = on && yearShifts(course);
     if (shifts && shifts.length === 1) { addFixed(code, shifts[0].id); return; }
@@ -702,7 +714,8 @@
     if (tip) {
       // Exchange students get their own sentence under "Your program" (owner's words, 17 Dec 2026).
       const text = isExchange() ? 'Select your courses from the list below.'
-        : one && /^Y\d+$/.test(state.section) ? 'Choose your shift for each of your MANDATORY courses below, then go to ELECTIVES.'   // trial: 3rd year
+        : one && /^Y\d+$/.test(state.section) ? 'Choose your shift for each of your MANDATORY courses below, then go to ELECTIVES.'   // 3rd year
+        : one && site.bySection && state.myProgram !== ALL_PROGRAMS && state.section !== '-' ? site.sectionIntro
         : one ? (site.trim ? (site.step1Intro || 'Tick your courses and section, then go to Electives.') : '') : (site.step2Intro || '');
       // The words MANDATORY and ELECTIVES (in capitals in the text) become small buttons in the step
       // colours, linked to the arrows above: they underline in turn after the arrows slide in, pointing
@@ -735,7 +748,7 @@
     const years = site.byYear && state.myProgram
       ? [...new Set(data.courses.filter(inMyProgram).flatMap(yearsOf))].sort((a, b) => a - b) : [];
     if (state.year && !years.includes(state.year)) state.year = 0;
-    // Trial (site.bySection): "Your section" under "Your program", with the names students find when they enroll.
+    // By section (site.bySection): "Your section" under "Your program", with the names students find when they enroll.
     const choices = site.bySection ? sectionChoices() : [];
     if (choices.length) state.year = 0;
     const opt = x => `<option value="${esc(x.id)}"${x.id === state.section ? ' selected' : ''}>${x.n ? `Section ${x.n} · ${esc(x.id)}` : x.year ? `${ordinal(x.year)} year: choose your shifts` : 'No section: choose each course'}</option>`;
@@ -774,7 +787,7 @@
       $('course-list').innerHTML = `<div class="step1"><p class="pc-intro">Choose your section to add its courses.</p></div>`;
       return;
     }
-    // Trial: the section's courses (or the year's, when it has no sections) come first, then the program's others.
+    // By section: the section's courses (or the year's, when it has no sections) come first, then the program's others.
     const chosen = choices.find(x => x.id === state.section && x.year);
     const isOwn = c => !!chosen && (chosen.n ? !!sectionOption(c, chosen.id) : yearsOf(c).includes(chosen.year));
     const courses = data.courses.filter(c => inMyProgram(c) && (!state.unit || c.units.includes(state.unit))
@@ -795,8 +808,8 @@
       const picking = state.pickFixed === c.code;
       const on = !!sel || picking;
       let section = '';
-      const own = sectionOption(c, state.section);   // trial: the section decides the class, so it can't be changed
-      const shifts = yearShifts(c);                  // trial: 3rd year, every shift always shown
+      const own = sectionOption(c, state.section);   // by section: the section decides the class, so it can't be changed
+      const shifts = yearShifts(c);                  // by section: 3rd year, every shift always shown
       if (own && sel) {
         section = `<span class="pc-one">${esc(own.label)} · ${esc(slotText(own))}</span>`;
       } else if (shifts) {
@@ -832,7 +845,7 @@
 
   // The sections of a course as a list of one-line buttons. Pointing at one (or moving to it
   // with the keyboard) tries it on the timetable; clicking keeps it.
-  // only = just these sections (the trial's 3rd-year shifts), otherwise all of them.
+  // only = just these sections (the 3rd-year shifts), otherwise all of them.
   function optionsHtml(course, current, list, only) {
     return `<div class="sec-list${only ? ' shifts' : ''}" role="group" aria-label="Sections of ${esc(course.name)}">` +
       (only || course.options).map(o => {
@@ -1456,7 +1469,7 @@
       if ($('unit')) $('unit').value = state.unit;
       update();
     } else if (t.id === 'my-program') {
-      if (site.bySection) chooseSection('');   // trial: another program, another section
+      if (site.bySection) chooseSection('');   // by section: another program, another section
       state.myProgram = t.value;
       // Courses of another program are unticked.
       [...state.fixed.keys()].forEach(code => { if (!inMyProgram(data.byCode.get(code))) state.fixed.delete(code); });
@@ -1766,9 +1779,6 @@
     location.reload();
   });
 
-  if (site.bySection) {
-    document.querySelector('.th-beta').insertAdjacentHTML('afterend', '<span class="th-tag" title="Trial: enrollment by section. Students do not see this.">Trial</span>');
-  }
   renderFilters();
   update();
 

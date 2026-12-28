@@ -380,9 +380,10 @@ def build():
     (OUT / 'js').mkdir(exist_ok=True)
     for f in ('site.js', 'theme.js', 'dialog.js', 'parser.js', 'exams.js', 'student.js'):
         shutil.copy2(ROOT / 'js' / f, OUT / 'js' / f)
-    # The enrollment-by-section trial (28 Dec 2026) is not part of the demo: its switch in site.js is left out.
+    # Enrollment by section (undergraduate, 28 Dec 2026) is not in the demo: its made-up courses have no sections.
     site_js = (OUT / 'js' / 'site.js').read_text(encoding='utf-8')
-    site_js = re.sub(r'  // TRIAL \(28 Dec 2026\).*?\n  }\n', '', site_js, flags=re.S)
+    site_js, n = re.subn(r'      // Enrollment by section.*?\n      sectionIntro:[^\n]*\n', '', site_js, flags=re.S)
+    assert n == 1, 'enrollment by section not found in site.js'
     (OUT / 'js' / 'site.js').write_text(site_js, encoding='utf-8')
     (OUT / 'vendor').mkdir(exist_ok=True)
     shutil.copytree(ROOT / 'vendor' / 'fonts', OUT / 'vendor' / 'fonts', dirs_exist_ok=True)

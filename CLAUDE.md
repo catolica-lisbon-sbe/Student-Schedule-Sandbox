@@ -147,17 +147,17 @@ Undergraduate Programs. The root `index.html` and `admin.html` only redirect to 
   disclaimer. While printing, the page title (which the browser prints at the top of each page) is "Católica Lisbon School of Business and Economics" (owner). The course list has a "Your courses" heading ("Your courses and sections" on the new versions). New versions (owner, Dec 2026): mono "WEEKLY TIMETABLE" title over a thin blue line with the draft stamp at the right (no "My timetable" line, the draft name is only in the stamp); "Your courses" = one line per course with a 3px bar in its type colour, the section in a small mono box and day/time/room muted below. Printout in line with the Sandbox DS (owner, 9 Dec 2026, CSS block at the end of `styles.css`): exam list headings like the other section titles (mono over a thin blue line) and naming their trimester ("Exams · Trimester 1", `.print-term`, print only, since the grids are on page 1), 8px corners and `#DADADA` lines, an overlap box as readable as on screen (11px), and the disclaimer followed by the credit line (now only "© Católica-Lisbon SBE 2026") at the end of page 2. Checked with headless Chrome print-to-PDF: two pages on both sites. The phone rules also apply when printing, so the print CSS forces the timetable to show
   (it was hidden in Chrome, which printed only the header). Checked with Chrome "print to PDF".
 
-## Trial: undergraduate enrollment by section (28 Dec 2026, waiting for the owner's decision)
-- Only at `undergraduate/?trial=sections` (not linked anywhere; a "Trial" tag in the header; own saved data
-  `scheduleSandbox.ug.trialSections.*`). The normal address is unchanged. Switch: the `TRIAL` block in `js/site.js`
-  (`site.bySection`); code in `js/student.js`: `sectionChoices`, `sectionOption`, `chooseSection`, `#my-section`.
+## Undergraduate enrollment by section (live since 28 Dec 2026, owner)
+- `site.bySection` + `sectionIntro` in `js/site.js` (undergraduate only); code in `js/student.js`: `sectionChoices`,
+  `sectionOption`, `yearShifts`, `chooseSection`, `#my-section`; saved as `section`. Drafts saved before this open on the matching
+  section, or on "No section" with their courses untouched.
 - Years 1 and 2: "Your section" under "Your program" lists the groups `Y1_IUP_BA_SECTION_1`… by year; choosing one adds
   all its courses with that section's classes (fixed class, can be unticked, no change of section per course). Year 3 (no
   sections; owner, 28 Dec 2026) = every shift of the chosen program's 3rd-year courses is shown straight away, without ticking first
   (`yearShifts`: only shifts whose groups include `Y3_<program>`); clicking one adds it, clicking another changes it. "No section" = each course by hand, as today. Retaken courses (`_SECTION_REOFFER_`) sit under "Other courses".
   Not shown for All programs or Exchange. The Year filter is hidden when there is a section list.
-- To adopt: set `bySection: true` for undergraduate and remove the address check, the tag and the key prefix change.
-  To drop: revert the commits starting with "Trial:". The showcase build leaves the switch out.
+- To go back (the owner wanted this possible): remove the `bySection` and `sectionIntro` lines and bump the `?v=` version; the
+  Year filter and course-by-course ticking return and drafts keep working. The showcase build leaves both lines out.
 
 ## Showcase (demo version, owner 19 Dec 2026)
 - Public demo for the Automation Studio portfolio: repo `catolica-lisbon-sbe/schedule-sandbox-showcase`, live at

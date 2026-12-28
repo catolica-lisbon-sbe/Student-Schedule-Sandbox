@@ -45,6 +45,10 @@
       step1Intro: 'Choose your program above, then tick your MANDATORY courses and section, then go to ELECTIVES.',  // owner's words (no pre-enrolment on undergraduate)
       // Mandatory courses ordered by year (1st, 2nd, 3rd: the Y1_/Y2_/Y3_ of the student group), owner 9 Dec 2026.
       byYear: true,
+      // Enrollment by section, as in Fenix (owner, 28 Dec 2026): "Your section" under "Your program" (Y1_IUP_BA_SECTION_1);
+      // years 1 and 2 get all the section's courses, the 3rd year sees every shift. Remove these lines to go back.
+      bySection: true,
+      sectionIntro: 'Choose your program and your section, as in Fenix. Your MANDATORY courses are added for you. Then go to ELECTIVES.',
       step2Intro: 'After selecting the Electives, print your draft or save it as a PDF. Have several options ready for your enrollment day.',
       // Timetable blocks show the full course name, not the short one (owner, Dec 2026).
       fullNames: true,
@@ -52,14 +56,6 @@
   };
 
   const site = SITES[document.documentElement.dataset.site] || SITES.master;
-  // TRIAL (28 Dec 2026), only with ?trial=sections in the undergraduate address: years 1 and 2 enroll by section,
-  // as in Fenix (Y1_IUP_BA_SECTION_1): the student picks the section and its courses are added. Its own saved
-  // data, so real drafts are untouched. Without ?trial=sections nothing changes.
-  if (site.id === 'undergraduate' && new URLSearchParams(location.search).get('trial') === 'sections') {
-    site.bySection = true;
-    site.keyPrefix += '.trialSections';
-    site.step1Intro = 'Choose your program and your section, as in Fenix. Your MANDATORY courses are added for you. Then go to ELECTIVES.';
-  }
   // Browser storage key for this site: key('student.v1') -> 'scheduleSandbox.student.v1' on master.
   site.key = name => site.keyPrefix + '.' + name;
   global.Site = site;
