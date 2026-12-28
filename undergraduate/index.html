@@ -107,8 +107,10 @@
   <p class="studio-credit"><b class="sc-copy">© Católica-Lisbon SBE 2026</b></p>
 </footer>
 
-<script src="data/timetable-data.js"></script>
-<script src="data/exam-data.js"></script>
+<script>
+  // Always the latest published data: a new address every minute, so the browser never shows an old copy.
+  ['data/timetable-data.js', 'data/exam-data.js'].forEach(f => document.write('<script src="' + f + '?t=' + Math.floor(Date.now() / 60000) + '"><\/script>'));
+</script>
 <script src="../js/dialog.js?v=20261228d"></script>
 <script src="../js/parser.js?v=20261228d"></script>
 <script src="../js/exams.js?v=20261228d"></script>

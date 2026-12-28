@@ -365,7 +365,8 @@ git-ignored (`Bullet extraction*`). Only the cleaned `<site>/data/timetable-data
 GitHub Pages lets browsers keep files for 10 minutes, so a new page can load with an old stylesheet.
 Every page (`master/` and `undergraduate/`, `index.html` and `admin.html`) loads `../css/styles.css` and `../js/*.js` with `?v=YYYYMMDDx`.
 **Whenever CSS or JS changes, bump that version in both HTML files** (same value everywhere).
-Data files (`data/*.js`) are not versioned (the admin's Publish button can't edit the HTML).
+Data files (`data/*.js`) are loaded with `?t=<current minute>` (a small `document.write` in each page; owner's exams looked
+missing after a publish, 28 Dec 2026, because the browser kept the old file), so a publish shows on the next page load.
 
 ## Testing
 Start the preview server from `.claude/launch.json`, then test both sites' `index.html` and `admin.html`

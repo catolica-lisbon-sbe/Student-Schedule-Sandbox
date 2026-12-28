@@ -216,7 +216,10 @@
 <footer class="app-footer"><a href="index.html">Student view</a></footer>
 
 <script src="../vendor/xlsx.full.min.js"></script>
-<script src="data/timetable-data.js"></script>
+<script>
+  // Always the latest published data: a new address every minute, so the browser never shows an old copy.
+  ['data/timetable-data.js'].forEach(f => document.write('<script src="' + f + '?t=' + Math.floor(Date.now() / 60000) + '"><\/script>'));
+</script>
 <script src="../js/dialog.js?v=20261228d"></script>
 <script src="../js/parser.js?v=20261228d"></script>
 <script src="../js/exams.js?v=20261228d"></script>
