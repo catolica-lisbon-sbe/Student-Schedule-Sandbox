@@ -157,7 +157,8 @@ Undergraduate Programs. The root `index.html` and `admin.html` only redirect to 
   (`yearShifts`: only shifts whose groups include `Y3_<program>`); clicking one adds it, clicking another changes it. "No section" = each course by hand, as today. Retaken courses (`_SECTION_REOFFER_`) sit under "Other courses".
   Not shown for All programs or Exchange. The Year filter is hidden when there is a section list.
 - To go back (the owner wanted this possible): remove the `bySection` and `sectionIntro` lines and bump the `?v=` version; the
-  Year filter and course-by-course ticking return and drafts keep working. The showcase build leaves both lines out.
+  Year filter and course-by-course ticking return and drafts keep working. The showcase has it too (its `SCRUB` drops
+  "as in Fenix"; if you remove the lines, remove that entry).
 
 ## Showcase (demo version, owner 19 Dec 2026)
 - Public demo for the Automation Studio portfolio: repo `catolica-lisbon-sbe/schedule-sandbox-showcase`, live at
@@ -167,7 +168,8 @@ Undergraduate Programs. The root `index.html` and `admin.html` only redirect to 
   inside `Showcase/`. Rebuild after design changes so the demo matches the real tool.
 - Made-up data in the script: real course names, invented sections/times/rooms/exam dates, chosen so a visitor finds
   overlapping classes and same-day exams (e.g. MSc Business Analytics with FinTech or Strategy in the Age of AI TP1;
-  IUP Business Administration with Sports Economics TP1 or Building an AI-Native Company).
+  IUP Business Administration 2nd year Section 1 with Sports Economics TP1; 3rd-year shifts that overlap each other).
+  Undergraduate demo by section since 28 Dec 2026: 1st and 2nd year sections, 3rd-year shifts. Add new demo courses at the end of the list (codes follow the order).
 - Owner's choices: student pages only (no admin); a "Demo version" tag in the title row (white, after Beta); **starts
   empty** like the real Sandbox (the example draft was dropped); footer note "Demo version: …"; no Fenix sentence in the
   header; the Automation Studio footer of the other Studio tools (">_ AUTOMATION STUDIO   © Católica-Lisbon SBE 2026   ✉");

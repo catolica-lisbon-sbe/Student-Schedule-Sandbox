@@ -151,6 +151,8 @@ def ug(year, prog, *sections):
 UGE, EXC = 'ELEC_UG', 'Exchange Ug'
 BA1, BA2, BA12 = ug(2, 'IUP_BA', 1), ug(2, 'IUP_BA', 2), ug(2, 'IUP_BA', 1, 2)
 EF = ug(2, 'IUP_EF', 1)
+Y1A, Y1B = ug(1, 'IUP_BA', 1), ug(1, 'IUP_BA', 2)
+BA3, EF3 = 'Y3_IUP_BA', 'Y3_IUP_EF'   # the 3rd year has no sections: students see every shift
 
 UNDERGRADUATE = [
     # IUP Business Administration, 2nd year (mandatory)
@@ -167,12 +169,15 @@ UNDERGRADUATE = [
     course('International Management', 'Intl Mgmt', 'S2', [
         sec('TP1', BA1, ('Wed', '14:00', '15:30', 'Classroom 212')),
         sec('TP2', BA2, ('Thu', '11:00', '12:30', 'Classroom 212'))]),
+    # 3rd year: several shifts, some overlapping each other
     course('Cross Cultural Management', 'Cross-Cult Mgmt', 'T3', [
-        sec('TP1', BA1 + ',' + EXC, ('Tue', '11:00', '12:30', 'Classroom 213'), ('Thu', '11:00', '12:30', 'Classroom 213')),
-        sec('TP2', BA2 + ',' + EXC, ('Mon', '15:30', '17:00', 'Classroom 213'), ('Wed', '15:30', '17:00', 'Classroom 213'))]),
+        sec('TP1', BA3 + ',' + EXC, ('Tue', '11:00', '12:30', 'Classroom 213'), ('Thu', '11:00', '12:30', 'Classroom 213')),
+        sec('TP2', BA3 + ',' + EXC, ('Mon', '15:30', '17:00', 'Classroom 213'), ('Wed', '15:30', '17:00', 'Classroom 213')),
+        sec('TP3', BA3 + ',' + EXC, ('Wed', '09:30', '11:00', 'Classroom 213'), ('Fri', '09:30', '11:00', 'Classroom 213'))]),
     course('Ethics and Social Responsibility', 'Ethics Soc Resp', 'T4', [
-        sec('TP1', BA12 + ',' + EF, ('Tue', '11:00', '12:30', 'Auditorium Alfredo de Sousa'))]),
-    # IUP Business Administration, 1st year (so the Year filter shows)
+        sec('TP1', BA3 + ',' + EF3, ('Tue', '11:00', '12:30', 'Auditorium Alfredo de Sousa')),
+        sec('TP2', BA3 + ',' + EF3, ('Thu', '17:00', '18:30', 'Auditorium Alfredo de Sousa'))]),
+    # IUP Business Administration, 1st year (two more courses at the end of the list)
     course('Mathematics II', 'Mathematics II', 'S2', [
         sec('TP1', ug(1, 'IUP_BA', 1), ('Mon', '08:00', '09:30', 'Classroom 110'), ('Thu', '08:00', '09:30', 'Classroom 110')),
         sec('TP2', ug(1, 'IUP_BA', 2), ('Tue', '08:00', '09:30', 'Classroom 110'), ('Fri', '08:00', '09:30', 'Classroom 110'))]),
@@ -213,6 +218,25 @@ UNDERGRADUATE = [
         sec('TP1', UGE, ('Thu', '15:30', '17:00', 'Classroom 311'))]),
     course('Consumer Psychology', 'Cons Psychology', 'T4', [
         sec('TP1', UGE, ('Fri', '11:00', '12:30', 'Classroom 310'))]),
+    # Added 28 Dec 2026 for enrollment by section. New courses go at the END: the made-up codes follow the order
+    # of this list, and visitors' saved drafts use them.
+    course('Foundations of Macroeconomics', 'Found Macro', 'S2', [
+        sec('T1', Y1A + ',' + Y1B, ('Tue', '11:00', '12:30', 'Auditorium Cardinal Cerejeira')),
+        sec('PL1', Y1A, ('Wed', '09:30', '11:00', 'Classroom 112')),
+        sec('PL2', Y1B, ('Wed', '11:00', '12:30', 'Classroom 112'))]),
+    course('Economic and Business Law', 'Econ Bus Law', 'S2', [
+        sec('TP1', Y1A, ('Tue', '14:00', '15:30', 'Classroom 113')),
+        sec('TP2', Y1B, ('Wed', '14:00', '15:30', 'Classroom 113'))]),
+    course('Strategy', 'Strategy', 'S2', [
+        sec('TP1', BA3, ('Mon', '09:30', '11:00', 'Classroom 215'), ('Thu', '09:30', '11:00', 'Classroom 215')),
+        sec('TP2', BA3, ('Mon', '14:00', '15:30', 'Classroom 215'), ('Thu', '14:00', '15:30', 'Classroom 215')),
+        sec('TP3', BA3, ('Tue', '15:30', '17:00', 'Classroom 215'), ('Fri', '14:00', '15:30', 'Classroom 215'))]),
+    course('Data-Driven Decision-Making and Business Analytics', 'Data-Driven DM', 'T3', [
+        sec('TP1', BA3, ('Thu', '11:00', '12:30', 'Lab 1.05')),
+        sec('TP2', BA3, ('Mon', '15:30', '17:00', 'Lab 1.05'))]),
+    course('International Economics', 'Intl Economics', 'S2', [
+        sec('TP1', EF3, ('Mon', '11:00', '12:30', 'Classroom 216'), ('Wed', '11:00', '12:30', 'Classroom 216')),
+        sec('TP2', EF3, ('Tue', '09:30', '11:00', 'Classroom 216'), ('Thu', '09:30', '11:00', 'Classroom 216'))]),
 ]
 
 UG_PERIODS = [
@@ -224,15 +248,15 @@ UG_PERIODS = [
 UG_EXAMS = {
     'UG_MID': {
         '2027-03-15': ['Sports Economics', 'Mathematics II'],
-        '2027-03-16': ['Applied Data Analytics', 'Introduction to Python Programming'],   # same day
-        '2027-03-17': ['Entrepreneurship and Innovation', 'Finance II'],
+        '2027-03-16': ['Applied Data Analytics', 'Introduction to Python Programming', 'Foundations of Macroeconomics', 'International Economics'],   # same day
+        '2027-03-17': ['Entrepreneurship and Innovation', 'Finance II', 'Economic and Business Law', 'Strategy'],
         '2027-03-18': ['Operations Management', 'Statistics for Business and Economics'],
         '2027-03-19': ['International Management', 'Econometrics'],
     },
     'UG_END': {
         '2027-03-30': ['Cross Cultural Management'],
         '2027-03-31': ['Energy Transition Challenges', 'Negotiation'],
-        '2027-04-01': ['Fashion and Sustainability'],
+        '2027-04-01': ['Fashion and Sustainability', 'Data-Driven Decision-Making and Business Analytics'],
         '2027-06-01': ['Ethics and Social Responsibility', 'Building an AI-Native Company: From Idea to Live Product'],  # same day
         '2027-06-02': ['Luxury Branding and Sustainability', 'Consumer Psychology'],
         '2027-06-03': ['Behavioral Decision-Making'],
@@ -243,9 +267,9 @@ UG_EXAMS = {
         '2027-06-09': ['Entrepreneurship and Innovation', 'International Corporate Finance'],
         '2027-06-10': ['Operations Management', 'Sports Economics'],                       # same day
         '2027-06-11': ['International Management', 'Statistics for Business and Economics'],
-        '2027-06-14': ['Introduction to Python Programming', 'Finance II'],
+        '2027-06-14': ['Introduction to Python Programming', 'Finance II', 'Foundations of Macroeconomics', 'Strategy'],
         '2027-06-15': ['Social Entrepreneurship', 'Econometrics'],
-        '2027-06-16': ['Capital Markets and Institutions'],
+        '2027-06-16': ['Capital Markets and Institutions', 'Economic and Business Law', 'International Economics'],
     },
 }
 
@@ -380,11 +404,6 @@ def build():
     (OUT / 'js').mkdir(exist_ok=True)
     for f in ('site.js', 'theme.js', 'dialog.js', 'parser.js', 'exams.js', 'student.js'):
         shutil.copy2(ROOT / 'js' / f, OUT / 'js' / f)
-    # Enrollment by section (undergraduate, 28 Dec 2026) is not in the demo: its made-up courses have no sections.
-    site_js = (OUT / 'js' / 'site.js').read_text(encoding='utf-8')
-    site_js, n = re.subn(r'      // Enrollment by section.*?\n      sectionIntro:[^\n]*\n', '', site_js, flags=re.S)
-    assert n == 1, 'enrollment by section not found in site.js'
-    (OUT / 'js' / 'site.js').write_text(site_js, encoding='utf-8')
     (OUT / 'vendor').mkdir(exist_ok=True)
     shutil.copytree(ROOT / 'vendor' / 'fonts', OUT / 'vendor' / 'fonts', dirs_exist_ok=True)
     # The demo opens in the light theme, not the device's (owner, 19 Dec 2026); a visitor's own choice is still kept.
@@ -418,6 +437,7 @@ def build():
 
 # The public code names no real systems either, not even in comments (owner, 19 Dec 2026).
 SCRUB = {
+    'js/site.js': [(', as in Fenix', '')],   # the undergraduate section sentence and its comment
     'js/parser.js': [('a "Bullet extraction" export', 'a timetable export'),
                      ('(Bullet group "Exchange Ug"', '(student group "Exchange Ug"'),
                      ('// Bullet reuses section names', '// The timetabling system reuses section names')],
