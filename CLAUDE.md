@@ -153,10 +153,11 @@ Undergraduate Programs. The root `index.html` and `admin.html` only redirect to 
   (`site.bySection`); code in `js/student.js`: `sectionChoices`, `sectionOption`, `chooseSection`, `#my-section`.
 - Years 1 and 2: "Your section" under "Your program" lists the groups `Y1_IUP_BA_SECTION_1`… by year; choosing one adds
   all its courses with that section's classes (fixed class, can be unticked, no change of section per course). Year 3 (no
-  sections) and "No section" = each course by hand, as today. Retaken courses (`_SECTION_REOFFER_`) sit under "Other courses".
+  sections; owner, 28 Dec 2026) = every shift of the chosen program's 3rd-year courses is shown straight away, without ticking first
+  (`yearShifts`: only shifts whose groups include `Y3_<program>`); clicking one adds it, clicking another changes it. "No section" = each course by hand, as today. Retaken courses (`_SECTION_REOFFER_`) sit under "Other courses".
   Not shown for All programs or Exchange. The Year filter is hidden when there is a section list.
 - To adopt: set `bySection: true` for undergraduate and remove the address check, the tag and the key prefix change.
-  To drop: revert the commit "Trial: undergraduate enrollment by section". The showcase build leaves the switch out.
+  To drop: revert the commits starting with "Trial:". The showcase build leaves the switch out.
 
 ## Showcase (demo version, owner 19 Dec 2026)
 - Public demo for the Automation Studio portfolio: repo `catolica-lisbon-sbe/schedule-sandbox-showcase`, live at

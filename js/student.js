@@ -183,6 +183,16 @@
   function sectionOption(course, group) {
     return /_SECTION_\d+$/i.test(group) ? course.options.find(o => o.sections.every(s => s.groups.includes(group))) : undefined;
   }
+  // Trial, a year without sections (3rd year; owner, 28 Dec 2026): every shift of the course for the chosen program
+  // and year, all shown in the Mandatory list without ticking first. null for any other course.
+  function yearShifts(course) {
+    if (!/^Y\d+$/.test(state.section)) return null;
+    const groups = course.groups.filter(g => g.toUpperCase().startsWith(state.section + '_') && S.programmeOf(g) === state.myProgram);
+    if (!groups.length) return null;
+    const sel = state.fixed.get(course.code);
+    const list = course.options.filter(o => groups.some(g => o.sections.every(s => s.groups.includes(g))) || (sel && sel.option === o.id));
+    return list.length ? list : null;
+  }
   // Choosing a section replaces the previous section's courses; courses ticked one by one stay.
   function chooseSection(group) {
     data.courses.forEach(c => { if (sectionOption(c, state.section)) state.fixed.delete(c.code); });
@@ -414,10 +424,12 @@
     if (!course || !course.options.length) return;
     const own = on && sectionOption(course, state.section);   // trial: a course of the chosen section comes back with its class
     if (own) { addFixed(code, own.id); return; }
+    const shifts = on && yearShifts(course);
+    if (shifts && shifts.length === 1) { addFixed(code, shifts[0].id); return; }
     if (on && !state.fixed.has(code) && course.options.length > 1) {
       state.pickFixed = code;          // added when the section is picked (addFixed)
       // The first section shows dashed on the timetable straight away, with the focus on it.
-      state.preview = { code, option: course.options[0].id };
+      state.preview = { code, option: (shifts || course.options)[0].id };
       update();
       const first = document.querySelector(`.pc-row[data-code="${CSS.escape(code)}"] .sec`);
       if (first) {
@@ -689,7 +701,9 @@
     if (tip && !one && tip.nextElementSibling !== box) box.before(tip);
     if (tip) {
       // Exchange students get their own sentence under "Your program" (owner's words, 17 Dec 2026).
-      const text = isExchange() ? 'Select your courses from the list below.' : one ? (site.trim ? (site.step1Intro || 'Tick your courses and section, then go to Electives.') : '') : (site.step2Intro || '');
+      const text = isExchange() ? 'Select your courses from the list below.'
+        : one && /^Y\d+$/.test(state.section) ? 'Choose your shift for each of your MANDATORY courses below, then go to ELECTIVES.'   // trial: 3rd year
+        : one ? (site.trim ? (site.step1Intro || 'Tick your courses and section, then go to Electives.') : '') : (site.step2Intro || '');
       // The words MANDATORY and ELECTIVES (in capitals in the text) become small buttons in the step
       // colours, linked to the arrows above: they underline in turn after the arrows slide in, pointing
       // at one nudges its arrow, clicking it opens that step (owner, Dec 2026).
@@ -724,7 +738,7 @@
     // Trial (site.bySection): "Your section" under "Your program", with the names students find when they enroll.
     const choices = site.bySection ? sectionChoices() : [];
     if (choices.length) state.year = 0;
-    const opt = x => `<option value="${esc(x.id)}"${x.id === state.section ? ' selected' : ''}>${x.n ? `Section ${x.n} · ${esc(x.id)}` : x.year ? `${ordinal(x.year)} year: choose each course` : 'No section: choose each course'}</option>`;
+    const opt = x => `<option value="${esc(x.id)}"${x.id === state.section ? ' selected' : ''}>${x.n ? `Section ${x.n} · ${esc(x.id)}` : x.year ? `${ordinal(x.year)} year: choose your shifts` : 'No section: choose each course'}</option>`;
     const sectionField = choices.length ? `<label class="field">Your section
         <select id="my-section"><option value="">Choose your section…</option>${[...new Set(choices.map(x => x.year))].map(y =>
           y ? `<optgroup label="${ordinal(y)} year">${choices.filter(x => x.year === y).map(opt).join('')}</optgroup>` : choices.filter(x => !x.year).map(opt).join('')).join('')}</select>
@@ -782,8 +796,11 @@
       const on = !!sel || picking;
       let section = '';
       const own = sectionOption(c, state.section);   // trial: the section decides the class, so it can't be changed
+      const shifts = yearShifts(c);                  // trial: 3rd year, every shift always shown
       if (own && sel) {
         section = `<span class="pc-one">${esc(own.label)} · ${esc(slotText(own))}</span>`;
+      } else if (shifts) {
+        section = `${picking ? '<span class="dd-label">Choose your shift</span>' : ''}${optionsHtml(c, sel ? sel.option : '', list.filter(e => e.course !== c), shifts)}`;
       } else if (picking || (sel && c.options.length > 1 && !sel.option)) {
         // Just ticked (or dropped on the timetable): the sections as a list, as in step 2; pointing
         // at one shows it dashed on the timetable.
@@ -802,7 +819,7 @@
       // An unticked course can also be dragged onto the timetable to tick it.
       return `<div class="pc-row${on ? ' on' : ''}" data-code="${esc(c.code)}"${on ? '' : ' draggable="true"'}>
         <label><input type="checkbox" data-code="${esc(c.code)}"${on ? ' checked' : ''}>
-          <span><b>${esc(c.name)}</b><small>${esc([nameNote(c), own ? (sel ? '' : `${own.label} · ${slotText(own)}`) : n === 1 ? slotText(c.options[0]) : `${n} sections`].filter(Boolean).join(' · '))}</small></span></label>
+          <span><b>${esc(c.name)}</b><small>${esc([nameNote(c), own ? (sel ? '' : `${own.label} · ${slotText(own)}`) : shifts ? `${shifts.length} shift${shifts.length === 1 ? '' : 's'}` : n === 1 ? slotText(c.options[0]) : `${n} sections`].filter(Boolean).join(' · '))}</small></span></label>
         ${section}</div>`;
     };
     // No "Lock and add electives" button (owner): the step arrows lead on, the Electives one moves.
@@ -815,14 +832,15 @@
 
   // The sections of a course as a list of one-line buttons. Pointing at one (or moving to it
   // with the keyboard) tries it on the timetable; clicking keeps it.
-  function optionsHtml(course, current, list) {
-    return `<div class="sec-list" role="group" aria-label="Sections of ${esc(course.name)}">` +
-      course.options.map(o => {
+  // only = just these sections (the trial's 3rd-year shifts), otherwise all of them.
+  function optionsHtml(course, current, list, only) {
+    return `<div class="sec-list${only ? ' shifts' : ''}" role="group" aria-label="Sections of ${esc(course.name)}">` +
+      (only || course.options).map(o => {
         const on = o.id === current;
         const fits = optionFits(course, o, list);
         return `<button type="button" class="sec${on ? ' on' : ''}${fits ? '' : ' bad'}" data-opt="${esc(o.id)}" aria-pressed="${on}">` +
           `<span class="ol"><b>${esc(o.label)}</b> ${esc(slotText(o))}</span>` +
-          `<small>${on ? (site.trim ? 'Your section' : 'chosen') : fits ? '✓ fits' : '⚠ overlaps'}</small></button>`;
+          `<small>${on ? (only ? 'Your shift' : site.trim ? 'Your section' : 'chosen') : fits ? '✓ fits' : '⚠ overlaps'}</small></button>`;
       }).join('') + '</div>';
   }
 
@@ -1005,7 +1023,7 @@
     if (current && current.option === option) return null;
     const sel = state.fixed.get(course.code) || state.selections.get(course.code);
     // Dashed in the colour the course will take: mandatory while it is picked in step 1.
-    const color = colorFor(sel, (state.fixed.has(course.code) || state.pickFixed === course.code) && !isExchange());
+    const color = colorFor(sel, (state.fixed.has(course.code) || state.pickFixed === course.code || (state.step === 1 && !!yearShifts(course))) && !isExchange());
     return { course, option, color, fits: optionFits(course, option, list) };
   }
 
@@ -1370,7 +1388,7 @@
     // current section highlighted) instead of unticking it; only the tick box unticks (owner).
     const nameHit = !act && e.target.closest('.pc-row.on label') && !e.target.closest('input');
     const nameRow = nameHit && e.target.closest('.pc-row');
-    if (nameRow && sectionOption(data.byCode.get(nameRow.dataset.code), state.section)) { e.preventDefault(); return; }
+    if (nameRow && (sectionOption(data.byCode.get(nameRow.dataset.code), state.section) || yearShifts(data.byCode.get(nameRow.dataset.code)))) { e.preventDefault(); return; }
     if (nameRow && state.fixed.has(nameRow.dataset.code) && data.byCode.get(nameRow.dataset.code).options.length > 1) {
       e.preventDefault();
       const code = nameRow.dataset.code;
@@ -1405,7 +1423,9 @@
     }
     const pcSec = e.target.closest('.pc-row .sec');
     if (pcSec) {
-      addFixed(pcSec.closest('.pc-row').dataset.code, pcSec.dataset.opt);
+      const code = pcSec.closest('.pc-row').dataset.code;
+      addFixed(code, pcSec.dataset.opt);
+      if (yearShifts(data.byCode.get(code))) document.querySelector(`.pc-row[data-code="${CSS.escape(code)}"] .sec.on`).focus({ preventScroll: true });
       return;
     }
     const card = e.target.closest('.course-card');
