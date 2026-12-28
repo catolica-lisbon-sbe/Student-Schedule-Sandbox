@@ -2,8 +2,8 @@
  * To publish a new timetable, replace this file with the one downloaded
  * from the admin page (admin.html). Do not edit by hand. */
 window.SCHEDULE_DATA = {
- "generatedAt": "2026-12-28T13:50:05.851Z",
- "source": "Bullet API · Semester 2 2026/27 (fetched 28 Dec 2026, 12:49)",
+ "generatedAt": "2026-12-28T16:30:59.486Z",
+ "source": "Bullet API · Semester 2 2026/27 (fetched 28 Dec 2026, 16:25)",
  "referenceWeeks": {
   "T3": "2027-02-01",
   "T4": "2027-04-12"
@@ -1353,9 +1353,9 @@ window.SCHEDULE_DATA = {
    "StudentGroup": "ELEC_UG,Exchange Ug",
    "Unit": "T3",
    "Classroom": "Classroom 518",
-   "WeekdayName": "Friday",
-   "StartTime": "14:00",
-   "EndTime": "15:30",
+   "WeekdayName": "Monday",
+   "StartTime": "08:00",
+   "EndTime": "09:30",
    "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
@@ -1758,9 +1758,9 @@ window.SCHEDULE_DATA = {
    "StudentGroup": "ELEC_UG,Exchange Ug",
    "Unit": "T3",
    "Classroom": "",
-   "WeekdayName": "Wednesday",
-   "StartTime": "14:00",
-   "EndTime": "15:30",
+   "WeekdayName": "Thursday",
+   "StartTime": "08:00",
+   "EndTime": "09:30",
    "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
@@ -3989,7 +3989,7 @@ window.SCHEDULE_DATA = {
    "ModuleAcronym": "Mktg New Era",
    "ModuleCode": "L15.4071",
    "Typology": "TP",
-   "SectionName": "TP",
+   "SectionName": "TP1",
    "StudentGroup": "ELEC_UG,Exchange Ug",
    "Unit": "S2",
    "Classroom": "Auditorium 520-A",
@@ -4007,9 +4007,24 @@ window.SCHEDULE_DATA = {
    "SectionName": "TP1",
    "StudentGroup": "ELEC_UG,Exchange Ug",
    "Unit": "S2",
-   "Classroom": "Classroom 516",
+   "Classroom": "Classroom 518",
    "WeekdayName": "Tuesday",
    "StartTime": "17:00",
+   "EndTime": "20:00",
+   "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
+   "Annotations": ""
+  },
+  {
+   "ModuleName": "Marketing in the New Era",
+   "ModuleAcronym": "Mktg New Era",
+   "ModuleCode": "L15.4071",
+   "Typology": "TP",
+   "SectionName": "TP2",
+   "StudentGroup": "ELEC_UG,Exchange Ug",
+   "Unit": "S2",
+   "Classroom": "Auditorium 520-A",
+   "WeekdayName": "Monday",
+   "StartTime": "18:30",
    "EndTime": "20:00",
    "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15,2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
    "Annotations": ""
@@ -5583,9 +5598,9 @@ window.SCHEDULE_DATA = {
    "StudentGroup": "ELEC_UG,Exchange Ug",
    "Unit": "T3",
    "Classroom": "Auditorium 520-B",
-   "WeekdayName": "Thursday",
-   "StartTime": "11:00",
-   "EndTime": "12:30",
+   "WeekdayName": "Tuesday",
+   "StartTime": "17:00",
+   "EndTime": "18:30",
    "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
@@ -5631,8 +5646,38 @@ window.SCHEDULE_DATA = {
    "WeekdayName": "Thursday",
    "StartTime": "17:00",
    "EndTime": "20:00",
-   "Week": "2027-04-12,2027-04-19,2027-04-26,2027-05-03,2027-05-10,2027-05-17",
-   "Annotations": ""
+   "Week": "2027-04-12",
+   "Annotations": "Workshops on April 15 (17.00-20.00), April 20 (17.00-20.00), April 22 (18.00-20.00) and May 6 (18.00-20.00)."
+  },
+  {
+   "ModuleName": "Social Impact and Volunteering",
+   "ModuleAcronym": "Soc Impact & Vol",
+   "ModuleCode": "L15.4352",
+   "Typology": "S",
+   "SectionName": "S1",
+   "StudentGroup": "ELEC_UG,Exchange Ug",
+   "Unit": "T4",
+   "Classroom": "Classroom 528",
+   "WeekdayName": "Thursday",
+   "StartTime": "18:00",
+   "EndTime": "20:00",
+   "Week": "2027-04-19,2027-05-03",
+   "Annotations": "Workshops on April 15 (17.00-20.00), April 20 (17.00-20.00), April 22 (18.00-20.00) and May 6 (18.00-20.00)."
+  },
+  {
+   "ModuleName": "Social Impact and Volunteering",
+   "ModuleAcronym": "Soc Impact & Vol",
+   "ModuleCode": "L15.4352",
+   "Typology": "S",
+   "SectionName": "S1",
+   "StudentGroup": "ELEC_UG,Exchange Ug",
+   "Unit": "T4",
+   "Classroom": "Classroom 528",
+   "WeekdayName": "Tuesday",
+   "StartTime": "17:00",
+   "EndTime": "20:00",
+   "Week": "2027-04-19",
+   "Annotations": "Workshops on April 15 (17.00-20.00), April 20 (17.00-20.00), April 22 (18.00-20.00) and May 6 (18.00-20.00)."
   },
   {
    "ModuleName": "Sports Economics",
