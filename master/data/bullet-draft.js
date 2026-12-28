@@ -2,7 +2,7 @@
  * A draft: students see it only after the admin loads it and clicks
  * "Publish to students". Replaced by every fetch; do not edit by hand. */
 window.BULLET_DRAFT = {
- "fetchedAt": "2026-12-28T12:49:05Z",
+ "fetchedAt": "2026-12-28T16:25:17Z",
  "semester": 2,
  "academicYear": "2026/2027",
  "source": "Bullet API · Semester 2 2026/27",
@@ -4471,9 +4471,9 @@ window.BULLET_DRAFT = {
    "StudentGroup": "MSc_Econ_1,Exchange MSc",
    "Unit": "T3",
    "Classroom": "Auditorium 520-B",
-   "WeekdayName": "Thursday",
-   "StartTime": "11:00",
-   "EndTime": "12:30",
+   "WeekdayName": "Tuesday",
+   "StartTime": "17:00",
+   "EndTime": "18:30",
    "Week": "2027-02-01,2027-02-08,2027-02-15,2027-02-22,2027-03-01,2027-03-08,2027-03-15",
    "Annotations": ""
   },
