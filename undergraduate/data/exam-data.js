@@ -2,7 +2,7 @@
  * To publish a new exam calendar, replace this file with the one downloaded
  * from the admin page (admin.html). Do not edit by hand. */
 window.EXAM_DATA = {
- "generatedAt": "2026-12-28T16:30:45.273Z",
+ "generatedAt": "2026-12-29T18:44:44.354Z",
  "source": "Exams Integrated Planner v3 S2_2026_27.xlsm",
  "periods": [
   {
@@ -118,6 +118,12 @@ window.EXAM_DATA = {
    "season": "Midterms",
    "date": "2027-03-31",
    "course": "Business Analysis and Valuation"
+  },
+  {
+   "period": "UG_MID",
+   "season": "Midterms",
+   "date": "2027-03-31",
+   "course": "Economics of Education"
   },
   {
    "period": "UG_MID",
