@@ -2,7 +2,7 @@
  * To publish a new exam calendar, replace this file with the one downloaded
  * from the admin page (admin.html). Do not edit by hand. */
 window.EXAM_DATA = {
- "generatedAt": "2026-12-28T16:30:18.493Z",
+ "generatedAt": "2026-12-29T18:13:56.574Z",
  "source": "Exams Integrated Planner v3 S2_2026_27.xlsm",
  "periods": [
   {
@@ -96,6 +96,12 @@ window.EXAM_DATA = {
    "season": "Midterms",
    "date": "2027-03-20",
    "course": "Social Doctrine of the Church"
+  },
+  {
+   "period": "MSC_MID",
+   "season": "Midterms",
+   "date": "2027-03-31",
+   "course": "Economics of Education"
   },
   {
    "period": "MSC_MID",
@@ -306,6 +312,12 @@ window.EXAM_DATA = {
    "season": "Endterms",
    "date": "2027-05-26",
    "course": "Advanced Fixed Income"
+  },
+  {
+   "period": "MSC_END",
+   "season": "Endterms",
+   "date": "2027-05-26",
+   "course": "Banking and Finance"
   },
   {
    "period": "MSC_END",
@@ -546,12 +558,6 @@ window.EXAM_DATA = {
    "season": "Endterms",
    "date": "2027-06-03",
    "course": "The Macroeconomics of Artificial Intelligence"
-  },
-  {
-   "period": "MSC_END",
-   "season": "Endterms",
-   "date": "2027-06-04",
-   "course": "Banking and Finance"
   },
   {
    "period": "MSC_END",
