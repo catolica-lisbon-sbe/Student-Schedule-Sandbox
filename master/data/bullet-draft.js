@@ -2,7 +2,7 @@
  * A draft: students see it only after the admin loads it and clicks
  * "Publish to students". Replaced by every fetch; do not edit by hand. */
 window.BULLET_DRAFT = {
- "fetchedAt": "2026-12-29T12:00:41Z",
+ "fetchedAt": "2026-12-29T18:40:15Z",
  "semester": 2,
  "academicYear": "2026/2027",
  "source": "Bullet API · Semester 2 2026/27",
