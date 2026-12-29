@@ -2,7 +2,7 @@
  * To publish a new exam calendar, replace this file with the one downloaded
  * from the admin page (admin.html). Do not edit by hand. */
 window.EXAM_DATA = {
- "generatedAt": "2026-12-29T18:13:56.574Z",
+ "generatedAt": "2026-12-29T18:44:26.835Z",
  "source": "Exams Integrated Planner v3 S2_2026_27.xlsm",
  "periods": [
   {
